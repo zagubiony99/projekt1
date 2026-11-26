@@ -18,7 +18,7 @@ export const GET: APIRoute = () => {
     '',
     `> ${en.meta.description}`,
     '',
-    `${site.name} is an independent Technical SEO and AI search consultant with 9 years of experience, working in Polish and English. ` +
+    `${site.name} is an independent Technical SEO and AI search consultant with 9 years of experience, managing SEO across 130+ markets, working in Polish and English. ` +
       `Experience includes Philip Morris International (Manager SEO & AI Search Operations), Accenture Song and IG. ` +
       `Industries: ${en.experience.industries.join(', ')}. Tools: ${en.tools.items.join(', ')}. Contact: ${site.email}.`,
     '',

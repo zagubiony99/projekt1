@@ -8,7 +8,7 @@ const t = getDict(Astro.props.lang);
 
 <section class="section stats-sec" aria-label={t.stats.label}>
   <div class="wrap wrap--wide">
-    <dl class="stats">
+    <dl class="stats" style={`--n:${t.stats.items.length}`}>
       {t.stats.items.map((s, i) => (
         <div data-reveal style={`--d:${i}`}>
           <dt>{s.k}</dt>
@@ -41,10 +41,11 @@ const t = getDict(Astro.props.lang);
 </section>
 
 <style>
+  /* as many equal columns as there are numbers (set inline), wrapping on smaller screens */
   .stats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 40px 32px;
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    gap: 40px 28px;
     text-align: center;
   }
   .stats div {
@@ -54,7 +55,7 @@ const t = getDict(Astro.props.lang);
     gap: 10px;
   }
   dd {
-    font-size: clamp(3rem, 2rem + 3vw, 5rem);
+    font-size: clamp(2.5rem, 1.4rem + 2.3vw, 3.875rem);
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1;
@@ -133,8 +134,13 @@ const t = getDict(Astro.props.lang);
   .tools li.icon:hover img {
     filter: none;
   }
+  @media (max-width: 1100px) {
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   @media (max-width: 860px) {
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* an odd last number takes the whole row instead of sitting alone on the left */
+    .stats div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   @media (max-width: 520px) {
     .stats { gap: 36px 16px; }

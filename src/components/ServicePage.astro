@@ -266,7 +266,7 @@ const extraLd = [
         <Portrait size={96} ring reveal class="me" />
         <p class="eyebrow" data-reveal>{u.proofTitle}</p>
         <p class="quote" id="proof-h" data-reveal>{s.proof}</p>
-        {!local && <dl class="mini">
+        {!local && <dl class="mini" style={`--n:${t.stats.items.length}`}>
           {t.stats.items.map((st, i) => (
             <div data-reveal style={`--d:${i}`}>
               <dt>{st.k}</dt>
@@ -651,7 +651,7 @@ const extraLd = [
   }
   .mini {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
     gap: 24px;
     width: 100%;
     margin-top: clamp(32px, 5vw, 56px);

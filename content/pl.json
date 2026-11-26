@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Konsultant Technical SEO i AI search | Maciej Zięciak",
-    "description": "Konsultant Technical SEO z 9-letnim doświadczeniem. Audyty, migracje i widoczność w ChatGPT dla dużych serwisów, sklepów internetowych i marek enterprise."
+    "description": "Konsultant Technical SEO z 9-letnim doświadczeniem i ponad 130 rynkami pod opieką. Audyty, migracje i widoczność w AI dla dużych serwisów i marek."
   },
   "hero": {
-    "pill": "Technical SEO i AI search · 9 lat w branży",
+    "pill": "Technical SEO i AI search · 9 lat · 130+ rynków",
     "titleA": "Widoczna w Google.",
     "titleB": "Cytowana przez AI.",
     "lead": "Pomagam dużym serwisom, sklepom i markom enterprise rosnąć w Google i w odpowiedziach ChatGPT. Znajduję to, co blokuje ruch, i zamieniam to w konkretne zadania dla Twoich programistów.",
@@ -101,6 +101,10 @@
       {
         "v": "9 lat",
         "k": "w SEO: agencja, własny serwis, doradztwo i korporacje"
+      },
+      {
+        "v": "130+",
+        "k": "rynków, na których dziś zarządzam SEO"
       },
       {
         "v": "1,1 mln",
@@ -201,7 +205,7 @@
   "experience": {
     "label": "Doświadczenie",
     "title": "9 lat w SEO",
-    "intro": "Od agencji i własnego serwisu, przez własną działalność, po zespoły w Accenture Song i Philip Morris International.",
+    "intro": "Od agencji i własnego serwisu, przez własną działalność, po zespoły w Accenture Song i Philip Morris International, gdzie dziś zarządzam SEO na ponad 130 rynkach.",
     "more": "Więcej o mnie",
     "industriesLabel": "Branże, z którymi pracowałem",
     "industries": [
