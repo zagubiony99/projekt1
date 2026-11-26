@@ -3,6 +3,8 @@
 import { parseRobots, check } from '../src/lib/robots.ts';
 import { generateRobots } from '../src/lib/robots-gen.ts';
 import { parseInput, checkHreflang, codeProblem } from '../src/lib/hreflang.ts';
+import { analyse, summary, visibleText, jsonLdTypes } from '../src/lib/ai-ready.ts';
+import { safeUrl } from '../src/lib/ai-ready-fetch.ts';
 let pass = 0, fail = 0;
 const eq = (name: string, got: unknown, want: unknown) => {
   const ok = JSON.stringify(got) === JSON.stringify(want);
@@ -51,5 +53,36 @@ eq('encoded allow longer wins', check(pe, 'X', '/ścieżka/publiczne').allowed, 
 // unquoted attributes (minified HTML)
 const uq = parseInput('<link rel=alternate hreflang=en href=https://a.com/en/><link rel="alternate" hreflang=pl href=https://a.com/>', 'https://a.com/');
 eq('unquoted parsed', uq.pages[0].alts, [{ code: 'en', href: 'https://a.com/en/' }, { code: 'pl', href: 'https://a.com/' }]);
+
+// AI readiness check
+const words = Array.from({ length: 300 }, (_, i) => 'słowo' + i).join(' ');
+const good = `<!doctype html><html lang="pl"><head><title>Buty do biegania – poradnik dla początkujących</title>
+<meta name="description" content="Jak wybrać buty do biegania na pierwszy maraton: amortyzacja, rozmiar i trening przed startem.">
+<link rel="canonical" href="https://x.pl/buty/"><meta property="og:title" content="t"><meta property="og:description" content="d"><meta property="og:image" content="https://x.pl/i.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article"},{"@type":"Organization"}]}</script></head>
+<body><h1>Buty</h1><p>${words}</p><script>var x = "${words}";</script></body></html>`;
+const base = { url: 'https://x.pl/buty/', status: 200, redirects: 0, xRobotsTag: '', html: good, robotsTxt: 'User-agent: GPTBot\nDisallow: /\n', llmsTxt: false, sitemapFound: true };
+const ag = analyse(base); const st = (rs: any[], id: string) => rs.find((r) => r.id === id)?.status;
+eq('ai good: no fails', summary(ag).fail, 0);
+eq('ai good: text pass', st(ag, 'text'), 'pass');
+eq('ai good: jsonld types', jsonLdTypes(good).types, ['Article', 'Organization']);
+eq('ai good: training info', st(ag, 'robotsTraining'), 'info');
+eq('ai script text ignored', visibleText('<body><script>a b c d</script><p>hi there</p></body>'), 'hi there');
+const bad = analyse({ ...base, html: '<html><head><meta name="robots" content="noindex"></head><body><div id="app"></div><script src="/app.js"></script></body></html>', robotsTxt: 'User-agent: OAI-SearchBot\nDisallow: /\n', sitemapFound: false });
+eq('ai bad: noindex fail', st(bad, 'noindex'), 'fail');
+eq('ai bad: js-only text fail', st(bad, 'text'), 'fail');
+eq('ai bad: ai search blocked', bad.find((r) => r.id === 'robotsAi')?.values?.bots, 'OAI-SearchBot');
+eq('ai bad: no h1 warn', st(bad, 'h1'), 'warn');
+eq('ai x-robots noindex', st(analyse({ ...base, xRobotsTag: 'noindex, nofollow' }), 'noindex'), 'fail');
+eq('ai broken jsonld', st(analyse({ ...base, html: good.replace('"Organization"}]}', '"Organization"}]') }), 'jsonld'), 'fail');
+// URL guard
+const blocked = (u: string) => { try { safeUrl(u); return 'ok'; } catch (e: any) { return e.code; } };
+eq('url: bare domain ok', safeUrl('example.com').href, 'https://example.com/');
+eq('url: localhost blocked', blocked('http://localhost:8080/'), 'blocked');
+eq('url: ip blocked', blocked('http://169.254.169.254/latest'), 'blocked');
+eq('url: ipv6 blocked', blocked('http://[::1]/'), 'blocked');
+eq('url: odd port blocked', blocked('https://example.com:8443/'), 'blocked');
+eq('url: ftp invalid', blocked('ftp://example.com/'), 'invalidUrl');
+eq('url: internal name blocked', blocked('http://intranet/'), 'blocked');
 console.log(`unit: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

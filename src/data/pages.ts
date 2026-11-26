@@ -5,6 +5,7 @@ import robotsCopy from '../../content/tools/robots-ai.json';
 import robotsGenCopy from '../../content/tools/robots-gen.json';
 import hreflangCopy from '../../content/tools/hreflang.json';
 import mcpCopy from '../../content/tools/mcp-server.json';
+import aiReadyCopy from '../../content/tools/ai-ready.json';
 import { guideRoutes, pageRoutes } from './routes';
 
 // Copy for the standalone pages (About, guides, the robots.txt tool). It lives in content/
@@ -14,6 +15,7 @@ export const robotsTool = { pl: polishTypo(robotsCopy.pl), en: robotsCopy.en };
 export const robotsGen = { pl: polishTypo(robotsGenCopy.pl), en: robotsGenCopy.en };
 export const hreflangTool = { pl: polishTypo(hreflangCopy.pl), en: hreflangCopy.en };
 export const mcpServer = { pl: polishTypo(mcpCopy.pl), en: mcpCopy.en };
+export const aiReady = { pl: polishTypo(aiReadyCopy.pl), en: aiReadyCopy.en };
 
 export type GuideCopy = {
   metaTitle: string;

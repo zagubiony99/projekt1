@@ -495,6 +495,38 @@ SERVICE_LOCAL = SERVICE + [
 ]
 LOCAL_SERVICES = {'ha'}
 
+# ---- AI readiness checker (content/tools/ai-ready.json) -----------------------------
+AIR_MSG_KEYS = ['httpOk', 'httpBad', 'httpsOk', 'httpsBad', 'redirectChain', 'noindexOk', 'noindexBad', 'robotsMissing', 'searchOk', 'searchBlocked',
+    'aiSearchOk', 'aiSearchBlocked', 'trainingBlocked', 'trainingAllowed', 'textOk', 'textThin', 'textMissing', 'titleOk', 'titleLong', 'titleShort',
+    'titleMissing', 'descOk', 'descLong', 'descShort', 'descMissing', 'h1Ok', 'h1Many', 'h1Missing', 'langOk', 'langMissing', 'canonicalSelf',
+    'canonicalOther', 'canonicalMissing', 'jsonldOk', 'jsonldMissing', 'jsonldBroken', 'hreflangOk', 'hreflangIssues', 'sitemapOk', 'sitemapMissing',
+    'ogOk', 'ogMissing', 'llmsOk', 'llmsMissing']
+AIR = [
+    s('metaTitle', 'SEO: tytuł', 'Do 60 znaków.'),
+    t('metaDescription', 'SEO: opis', 'Do 155 znaków.'),
+    s('eyebrow', 'Nadtytuł'),
+    s('title', 'Nagłówek (H1)'),
+    t('lead', 'Tekst pod nagłówkiem'),
+    s('inputLabel', 'Pole adresu: etykieta (dla czytników ekranu)'),
+    s('placeholder', 'Pole adresu: przykład'),
+    s('check', 'Przycisk „sprawdź”'),
+    s('checking', 'Napis w trakcie sprawdzania'),
+    s('empty', 'Komunikat przed sprawdzeniem'),
+    s('summary', 'Podsumowanie', 'Zostaw {pass}, {scored}, {warn} i {fail}: w ich miejsce wstawiają się liczby.'),
+    s('checked', 'Etykieta „sprawdzona strona”'),
+    obj('groups', 'Grupy wyników', [s('access', 'Dostęp'), s('content', 'Treść'), s('data', 'Dane i oznaczenia'), s('ai', 'Asystenci AI')]),
+    obj('statuses', 'Oznaczenia', [s('pass', 'OK'), s('warn', 'Do poprawy'), s('fail', 'Problem'), s('info', 'Informacja')]),
+    obj('errors', 'Błędy', [s('invalidUrl', 'Zły adres'), s('blocked', 'Adres niedozwolony'), s('fetchFailed', 'Nie udało się pobrać'), s('notHtml', 'To nie strona HTML'), s('tooManyRedirects', 'Za dużo przekierowań')]),
+    obj('messages', 'Komunikaty (zostaw słowa w {nawiasach}: wstawiają się w nie wartości)', [s(k, k) for k in AIR_MSG_KEYS]),
+    s('howTitle', 'Nagłówek „co sprawdza”'),
+    {'name': 'how', 'label': 'Co sprawdza (punkty)', 'type': 'text', 'list': True},
+    t('note', 'Dopisek pod polem adresu'),
+    items('faq', 'FAQ', [s('q', 'Pytanie'), t('a', 'Odpowiedź')]),
+    s('serviceTitle', 'Ramka usługi: nagłówek'),
+    t('serviceText', 'Ramka usługi: tekst'),
+    s('serviceCta', 'Ramka usługi: przycisk'),
+]
+
 SERVICES = [  # key, label in the CMS menu
     ('audit', 'Technical SEO (audyty)'),
     ('ai', 'Widoczność w odpowiedziach AI'),
@@ -537,6 +569,9 @@ config = {
              'fields': [obj('pl', 'Po polsku', GEN), obj('en', 'Po angielsku', GEN)]},
             {'name': 'tool-hreflang', 'label': 'Narzędzie: tester hreflang', 'type': 'file', 'path': 'content/tools/hreflang.json', 'format': 'json',
              'fields': [obj('pl', 'Po polsku', HL), obj('en', 'Po angielsku', HL)]},
+            {'name': 'tool-ai-ready', 'label': 'Narzędzie: gotowość strony na AI', 'type': 'file', 'path': 'content/tools/ai-ready.json', 'format': 'json',
+             'description': 'Logika sprawdzania jest w kodzie (src/lib/ai-ready.ts). Tu zmieniasz tylko teksty.',
+             'fields': [obj('pl', 'Po polsku', AIR), obj('en', 'Po angielsku', AIR)]},
             {'name': 'tool-mcp', 'label': 'Narzędzie: serwer MCP', 'type': 'file', 'path': 'content/tools/mcp-server.json', 'format': 'json',
              'description': 'Same narzędzia i ich logika są w kodzie (functions/mcp.ts). Tu zmieniasz tylko treść strony.',
              'fields': [obj('pl', 'Po polsku', MCPS), obj('en', 'Po angielsku', MCPS)]},

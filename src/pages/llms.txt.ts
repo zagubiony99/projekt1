@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { site } from '../config';
 import { getDict } from '../i18n';
 import { services } from '../data/services';
-import { guides, about, robotsTool, robotsGen, hreflangTool, mcpServer } from '../data/pages';
+import { guides, about, robotsTool, robotsGen, hreflangTool, mcpServer, aiReady } from '../data/pages';
 import { pageRoutes } from '../data/routes';
 
 // /llms.txt: a plain-text map of the site for AI assistants (llmstxt.org format),
@@ -36,6 +36,7 @@ export const GET: APIRoute = () => {
     '',
     '## Tools',
     ...([
+      [aiReady, pageRoutes.aiReady],
       [robotsTool, pageRoutes.robotsTool],
       [robotsGen, pageRoutes.robotsGen],
       [hreflangTool, pageRoutes.hreflangTool],

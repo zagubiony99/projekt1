@@ -63,6 +63,7 @@ python3 scripts/cms/check.py          # sprawdza, że zapis w CMS niczego nie sk
 | Logika sprawdzania robots.txt (RFC 9309) i generatora | `src/lib/robots.ts`, `src/lib/robots-gen.ts` |
 | Logika testera hreflang | `src/lib/hreflang.ts` |
 | Serwer MCP (narzędzia dla ChatGPT i Claude) | `functions/mcp.ts`, dane: `src/pages/mcp-data.json.ts` |
+| Test „Czy strona jest gotowa na AI?”: sprawdzenia, pobieranie strony, API | `src/lib/ai-ready.ts`, `src/lib/ai-ready-fetch.ts`, `functions/api/ai-check.ts` |
 | Szablony: „O mnie”, poradnik, lista poradników, narzędzia | `src/components/AboutPage.astro`, `GuidePage.astro`, `GuidesIndex.astro`, `RobotsTool.astro`, `RobotsGen.astro`, `HreflangTool.astro`, `McpServerPage.astro` |
 | Szablon podstrony usługi | `src/components/ServicePage.astro` |
 | Kolory (biel, kremowe tło `--gray`, prawie czarny tekst, czarne przyciski, kobaltowe linki + własny gradient: zmienne `--a1`–`--a4`), font Inter Tight, zaokrąglenia, strzałki sliderów | `src/styles/global.css` (zmienne w `:root`) |
@@ -104,6 +105,7 @@ W CMS (**Ustawienia i kontakt**) albo w `content/site.json`:
 - `/poradniki/` i `/en/guides/` to lista poradników, a `/poradniki/<slug>/` i `/en/guides/<slug>/` same poradniki (Article, BreadcrumbList, FAQPage)
 - `/narzedzia/…` i `/en/tools/…` to darmowe narzędzia (WebApplication): tester robots.txt, generator robots.txt, tester hreflang i strona serwera MCP
 - `/mcp` to serwer MCP (JSON-RPC przez POST, bez logowania), `/mcp-data.json` to treści, z których korzysta (generowane przy buildzie)
+- `/api/ai-check?url=…` sprawdza jedną publiczną stronę dla narzędzia „Czy strona jest gotowa na AI?” i serwera MCP (tylko publiczne adresy: bez IP, hostów wewnętrznych i niestandardowych portów; zwraca wynik analizy, nie treść strony)
 
 Strona ma `hreflang` (pl, en, x-default), canonical, sitemapę z alternatywnymi wersjami językowymi, `robots.txt` i dane strukturalne JSON-LD (Person, ProfessionalService, WebSite, WebPage, FAQPage).
 
@@ -128,7 +130,7 @@ Pliki dla wyszukiwarek i AI generują się same przy buildzie: `sitemap-index.xm
 
 Folder `dist/` to zwykłe pliki statyczne, więc strona działa też na Netlify, Vercel albo GitHub Pages (bez `/mcp`).
 
-**Serwer MCP (`/mcp`) wymaga Cloudflare Pages.** Plik `functions/mcp.ts` to funkcja Cloudflare Pages: wdraża się sama razem ze stroną, bez dodatkowej konfiguracji. Na innym hostingu strona zadziała, ale adres `/mcp` nie. Test lokalny:
+**Serwer MCP (`/mcp`) i test gotowości na AI (`/api/ai-check`) wymagają Cloudflare Pages.** Plik `functions/mcp.ts` to funkcja Cloudflare Pages: wdraża się sama razem ze stroną, bez dodatkowej konfiguracji. Na innym hostingu strona zadziała, ale adres `/mcp` nie. Test lokalny:
 
 ```bash
 npm run build

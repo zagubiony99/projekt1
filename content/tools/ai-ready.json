@@ -1,0 +1,218 @@
+{
+  "pl": {
+    "metaTitle": "Czy strona jest gotowa na AI? Darmowy test SEO i AI",
+    "metaDescription": "Darmowy test: czy Google, ChatGPT, Claude i Perplexity mogą pobrać, przeczytać i cytować stronę. Robots.txt, noindex, treść bez JS, dane strukturalne.",
+    "eyebrow": "Darmowe narzędzie",
+    "title": "Czy Twoja strona jest gotowa na AI?",
+    "lead": "Wpisz adres strony. Sprawdzę, czy Google i asystenci AI, jak ChatGPT, Claude i Perplexity, mogą ją pobrać, przeczytać i zacytować. Wynik dostaniesz w kilka sekund, z wyjaśnieniem każdego punktu.",
+    "inputLabel": "Adres strony",
+    "placeholder": "https://twojastrona.pl/",
+    "check": "Sprawdź stronę",
+    "checking": "Sprawdzam…",
+    "empty": "Wpisz adres strony, żeby zobaczyć wynik.",
+    "summary": "{pass} z {scored} sprawdzeń bez zastrzeżeń · ostrzeżenia: {warn} · problemy: {fail}",
+    "checked": "Sprawdzona strona",
+    "groups": {
+      "access": "Dostęp dla Google i botów",
+      "content": "Treść",
+      "data": "Dane i oznaczenia",
+      "ai": "Asystenci AI"
+    },
+    "statuses": {
+      "pass": "OK",
+      "warn": "Do poprawy",
+      "fail": "Problem",
+      "info": "Informacja"
+    },
+    "errors": {
+      "invalidUrl": "To nie wygląda na poprawny adres strony. Wpisz np. https://twojastrona.pl/.",
+      "blocked": "Mogę sprawdzić tylko publiczne strony: bez adresów IP, serwerów wewnętrznych i niestandardowych portów.",
+      "fetchFailed": "Nie udało się pobrać strony (brak odpowiedzi, błąd DNS albo strona blokuje automatyczne pobieranie). Spróbuj ponownie za chwilę.",
+      "notHtml": "Pod tym adresem nie ma strony HTML (np. jest plik albo obrazek).",
+      "tooManyRedirects": "Za dużo przekierowań. Wpisz adres docelowej strony."
+    },
+    "messages": {
+      "httpOk": "Strona odpowiada kodem 200 OK.",
+      "httpBad": "Strona odpowiada kodem HTTP {status}, a nie 200.",
+      "httpsOk": "Strona działa przez HTTPS.",
+      "httpsBad": "Strona nie działa przez HTTPS.",
+      "redirectChain": "Adres przechodzi przez {n} przekierowania. Linkuj bezpośrednio do adresu docelowego.",
+      "noindexOk": "Brak noindex: strona może trafić do indeksu.",
+      "noindexBad": "Strona ma noindex (meta robots albo nagłówek X-Robots-Tag): wyszukiwarki i AI ją pominą.",
+      "robotsMissing": "Brak pliku robots.txt: wszystkie boty mogą pobierać stronę.",
+      "searchOk": "Googlebot i Bingbot mogą pobierać tę stronę.",
+      "searchBlocked": "Robots.txt blokuje wyszukiwarki: {bots}.",
+      "aiSearchOk": "Boty wyszukiwania AI (OAI-SearchBot, Claude-SearchBot, PerplexityBot) mogą pobierać tę stronę.",
+      "aiSearchBlocked": "Robots.txt blokuje boty wyszukiwania AI, więc strona nie trafi do ich odpowiedzi: {bots}.",
+      "trainingBlocked": "Zablokowane boty treningowe: {bots}. To nie wpływa na cytowanie w odpowiedziach AI.",
+      "trainingAllowed": "Boty treningowe (np. GPTBot, ClaudeBot) mają dostęp. To decyzja biznesowa, nie błąd.",
+      "textOk": "Około {words} słów treści jest w HTML bez JavaScriptu: boty AI mogą je przeczytać.",
+      "textThin": "Tylko około {words} słów treści bez JavaScriptu. Boty AI, które nie uruchamiają JavaScriptu, widzą niewiele.",
+      "textMissing": "Prawie brak treści bez JavaScriptu ({words} słów). Większość botów AI jej nie zobaczy.",
+      "titleOk": "Tytuł strony: {len} znaków.",
+      "titleLong": "Tytuł ma {len} znaków i pewnie zostanie ucięty w wynikach.",
+      "titleShort": "Tytuł ma tylko {len} znaków.",
+      "titleMissing": "Brak tytułu strony (<title>).",
+      "descOk": "Opis (meta description): {len} znaków.",
+      "descLong": "Opis ma {len} znaków i pewnie zostanie ucięty.",
+      "descShort": "Opis ma tylko {len} znaków.",
+      "descMissing": "Brak opisu strony (meta description).",
+      "h1Ok": "Dokładnie jeden nagłówek H1.",
+      "h1Many": "Nagłówków H1 jest {n}. Lepiej mieć jeden wyraźny nagłówek główny.",
+      "h1Missing": "Brak nagłówka H1.",
+      "langOk": "Zadeklarowany język strony: {lang}.",
+      "langMissing": "Brak atrybutu lang w znaczniku <html>.",
+      "canonicalSelf": "Canonical wskazuje tę stronę.",
+      "canonicalOther": "Canonical wskazuje inny adres ({href}), więc ta strona może nie trafić do indeksu.",
+      "canonicalMissing": "Brak linku canonical.",
+      "jsonldOk": "Dane strukturalne: {types}.",
+      "jsonldMissing": "Brak danych strukturalnych (JSON-LD).",
+      "jsonldBroken": "Bloki JSON-LD z błędami: {n}. Wyszukiwarki ich nie odczytają.",
+      "hreflangOk": "Tagi hreflang: {n}, bez problemów na tej stronie.",
+      "hreflangIssues": "Tagi hreflang: {n}, problemy: {issues}. Sprawdź je w testerze hreflang.",
+      "sitemapOk": "Znaleziono mapę witryny.",
+      "sitemapMissing": "Nie znaleziono mapy witryny ani w robots.txt, ani pod /sitemap.xml.",
+      "ogOk": "Tagi Open Graph są ustawione (tytuł, opis, obrazek).",
+      "ogMissing": "Brak tagów Open Graph: {missing}. Linki udostępniane w czatach i mediach społecznościowych wyglądają gorzej.",
+      "llmsOk": "Jest plik llms.txt.",
+      "llmsMissing": "Brak pliku llms.txt. To opcjonalne: na razie czyta go niewiele narzędzi AI."
+    },
+    "howTitle": "Co sprawdza narzędzie",
+    "how": [
+      "Czy strona odpowiada poprawnie, działa przez HTTPS i nie ma noindex.",
+      "Czy robots.txt wpuszcza Google, Binga i boty wyszukiwania AI (ChatGPT, Claude, Perplexity).",
+      "Czy treść jest w HTML bez JavaScriptu. Większość botów AI nie uruchamia JavaScriptu, więc strona budowana tylko w przeglądarce jest dla nich pusta.",
+      "Tytuł, opis, nagłówek H1, język, canonical, dane strukturalne, hreflang, mapę witryny, tagi Open Graph i llms.txt."
+    ],
+    "note": "Sprawdzam jedną stronę, tak jak widzi ją bot: bez logowania i bez uruchamiania JavaScriptu. Nie zapisuję adresów ani wyników.",
+    "faq": [
+      {
+        "q": "Czy wynik oznacza, że AI będzie cytować moją stronę?",
+        "a": "Nie. Test sprawdza warunki techniczne: czy boty mogą stronę pobrać i przeczytać. O cytowaniu decydują też treść, autorytet marki i to, czy strona odpowiada na pytania użytkowników."
+      },
+      {
+        "q": "Dlaczego treść bez JavaScriptu jest tak ważna?",
+        "a": "Google uruchamia JavaScript, ale większość botów AI tego nie robi. Jeśli treść pojawia się dopiero po uruchomieniu skryptów, asystenci AI jej nie widzą."
+      },
+      {
+        "q": "Czy mogę sprawdzić cały serwis?",
+        "a": "To narzędzie sprawdza jedną stronę naraz. Przy dużych serwisach sprawdzam szablony i tysiące adresów w ramach audytu."
+      },
+      {
+        "q": "Czy mogę użyć tego testu w ChatGPT albo Claude?",
+        "a": "Tak. To samo sprawdzenie jest w moim darmowym serwerze MCP, który podłączysz do ChatGPT albo Claude."
+      }
+    ],
+    "serviceTitle": "Chcesz, żeby AI cytowało Twoją stronę?",
+    "serviceText": "Sprawdzę cały serwis, nie tylko jedną stronę: dostęp botów, renderowanie, dane strukturalne i to, jak Twoja marka wypada w odpowiedziach ChatGPT, Perplexity i AI Overviews.",
+    "serviceCta": "Zobacz usługę"
+  },
+  "en": {
+    "metaTitle": "Is Your Site Ready for AI? Free SEO & AI Check",
+    "metaDescription": "Free page check: can Google, ChatGPT, Claude and Perplexity fetch, read and cite it? Robots.txt, noindex, content without JavaScript, structured data.",
+    "eyebrow": "Free tool",
+    "title": "Is your website ready for AI?",
+    "lead": "Enter a page URL. I check whether Google and AI assistants such as ChatGPT, Claude and Perplexity can fetch, read and cite it. You get the result in seconds, with every point explained.",
+    "inputLabel": "Page URL",
+    "placeholder": "https://yoursite.com/",
+    "check": "Check the page",
+    "checking": "Checking…",
+    "empty": "Enter a page URL to see the result.",
+    "summary": "{pass} of {scored} checks passed · warnings: {warn} · problems: {fail}",
+    "checked": "Checked page",
+    "groups": {
+      "access": "Access for Google and bots",
+      "content": "Content",
+      "data": "Data and markup",
+      "ai": "AI assistants"
+    },
+    "statuses": {
+      "pass": "OK",
+      "warn": "To improve",
+      "fail": "Problem",
+      "info": "Note"
+    },
+    "errors": {
+      "invalidUrl": "That doesn’t look like a valid page URL. Try e.g. https://yoursite.com/.",
+      "blocked": "Only public websites can be checked: no IP addresses, internal servers or custom ports.",
+      "fetchFailed": "The page could not be fetched (no response, a DNS error, or the site blocks automated requests). Try again in a moment.",
+      "notHtml": "This URL does not return an HTML page (it may be a file or an image).",
+      "tooManyRedirects": "Too many redirects. Enter the final page URL."
+    },
+    "messages": {
+      "httpOk": "The page responds with 200 OK.",
+      "httpBad": "The page responds with HTTP {status}, not 200.",
+      "httpsOk": "The page is served over HTTPS.",
+      "httpsBad": "The page is not served over HTTPS.",
+      "redirectChain": "The URL goes through {n} redirects. Link to the final URL directly.",
+      "noindexOk": "No noindex: the page can be indexed.",
+      "noindexBad": "noindex is set (meta robots or X-Robots-Tag): search engines and AI will skip this page.",
+      "robotsMissing": "No robots.txt: every bot may crawl the site.",
+      "searchOk": "Googlebot and Bingbot may crawl this page.",
+      "searchBlocked": "robots.txt blocks search engines: {bots}.",
+      "aiSearchOk": "AI search bots (OAI-SearchBot, Claude-SearchBot, PerplexityBot) may crawl this page.",
+      "aiSearchBlocked": "robots.txt blocks AI search bots, so the page cannot appear in their answers: {bots}.",
+      "trainingBlocked": "Training bots blocked: {bots}. This does not affect citations in AI answers.",
+      "trainingAllowed": "Training bots (e.g. GPTBot, ClaudeBot) are allowed. A business choice, not an error.",
+      "textOk": "About {words} words of text are in the HTML without JavaScript: AI bots can read them.",
+      "textThin": "Only about {words} words of text without JavaScript. AI bots that don’t run JavaScript see little.",
+      "textMissing": "Almost no text without JavaScript ({words} words). Most AI bots won’t see the content.",
+      "titleOk": "Page title: {len} characters.",
+      "titleLong": "The title is {len} characters and will likely be cut off in results.",
+      "titleShort": "The title is only {len} characters.",
+      "titleMissing": "No page title (<title>).",
+      "descOk": "Meta description: {len} characters.",
+      "descLong": "The description is {len} characters and will likely be cut off.",
+      "descShort": "The description is only {len} characters.",
+      "descMissing": "No meta description.",
+      "h1Ok": "Exactly one H1 heading.",
+      "h1Many": "There are {n} H1 headings. One clear main heading is better.",
+      "h1Missing": "No H1 heading.",
+      "langOk": "Declared page language: {lang}.",
+      "langMissing": "No lang attribute on <html>.",
+      "canonicalSelf": "The canonical points to this page.",
+      "canonicalOther": "The canonical points elsewhere ({href}), so this page may not be indexed itself.",
+      "canonicalMissing": "No canonical link.",
+      "jsonldOk": "Structured data: {types}.",
+      "jsonldMissing": "No structured data (JSON-LD).",
+      "jsonldBroken": "JSON-LD blocks with errors: {n}. Search engines can’t read them.",
+      "hreflangOk": "Hreflang tags: {n}, no problems on this page.",
+      "hreflangIssues": "Hreflang tags: {n}, problems: {issues}. Check them in the hreflang checker.",
+      "sitemapOk": "A sitemap was found.",
+      "sitemapMissing": "No sitemap found, neither in robots.txt nor at /sitemap.xml.",
+      "ogOk": "Open Graph tags are set (title, description, image).",
+      "ogMissing": "Missing Open Graph tags: {missing}. Links shared in chats and social media look worse.",
+      "llmsOk": "llms.txt is present.",
+      "llmsMissing": "No llms.txt. Optional: few AI tools read it today."
+    },
+    "howTitle": "What the tool checks",
+    "how": [
+      "Whether the page responds correctly, runs on HTTPS and has no noindex.",
+      "Whether robots.txt lets in Google, Bing and AI search bots (ChatGPT, Claude, Perplexity).",
+      "Whether the content is in the HTML without JavaScript. Most AI bots don’t run JavaScript, so a page built only in the browser looks empty to them.",
+      "Title, description, H1, language, canonical, structured data, hreflang, sitemap, Open Graph tags and llms.txt."
+    ],
+    "note": "I check one page the way a bot sees it: no login and no JavaScript. I don’t store URLs or results.",
+    "faq": [
+      {
+        "q": "Does a good result mean AI will cite my page?",
+        "a": "No. The test covers the technical conditions: whether bots can fetch and read the page. Citations also depend on the content, your brand’s authority and whether the page answers what people ask."
+      },
+      {
+        "q": "Why does content without JavaScript matter so much?",
+        "a": "Google runs JavaScript, but most AI bots don’t. If the content appears only after scripts run, AI assistants don’t see it."
+      },
+      {
+        "q": "Can I check a whole website?",
+        "a": "This tool checks one page at a time. For large websites I check templates and thousands of URLs as part of an audit."
+      },
+      {
+        "q": "Can I use this check in ChatGPT or Claude?",
+        "a": "Yes. The same check is in my free MCP server, which you can connect to ChatGPT or Claude."
+      }
+    ],
+    "serviceTitle": "Want AI assistants to cite your site?",
+    "serviceText": "I check the whole website, not just one page: bot access, rendering, structured data and how your brand shows up in ChatGPT, Perplexity and AI Overviews answers.",
+    "serviceCta": "See the service"
+  }
+}

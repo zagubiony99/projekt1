@@ -5079,6 +5079,533 @@ content:
       - name: serviceCta
         label: 'Ramka usługi: przycisk'
         type: string
+  - name: tool-ai-ready
+    label: 'Narzędzie: gotowość strony na AI'
+    type: file
+    path: content/tools/ai-ready.json
+    format: json
+    description: Logika sprawdzania jest w kodzie (src/lib/ai-ready.ts). Tu zmieniasz tylko teksty.
+    fields:
+    - name: pl
+      label: Po polsku
+      type: object
+      fields:
+      - name: metaTitle
+        label: 'SEO: tytuł'
+        type: string
+        description: Do 60 znaków.
+      - name: metaDescription
+        label: 'SEO: opis'
+        type: text
+        description: Do 155 znaków.
+      - name: eyebrow
+        label: Nadtytuł
+        type: string
+      - name: title
+        label: Nagłówek (H1)
+        type: string
+      - name: lead
+        label: Tekst pod nagłówkiem
+        type: text
+      - name: inputLabel
+        label: 'Pole adresu: etykieta (dla czytników ekranu)'
+        type: string
+      - name: placeholder
+        label: 'Pole adresu: przykład'
+        type: string
+      - name: check
+        label: Przycisk „sprawdź”
+        type: string
+      - name: checking
+        label: Napis w trakcie sprawdzania
+        type: string
+      - name: empty
+        label: Komunikat przed sprawdzeniem
+        type: string
+      - name: summary
+        label: Podsumowanie
+        type: string
+        description: 'Zostaw {pass}, {scored}, {warn} i {fail}: w ich miejsce wstawiają się liczby.'
+      - name: checked
+        label: Etykieta „sprawdzona strona”
+        type: string
+      - name: groups
+        label: Grupy wyników
+        type: object
+        fields:
+        - name: access
+          label: Dostęp
+          type: string
+        - name: content
+          label: Treść
+          type: string
+        - name: data
+          label: Dane i oznaczenia
+          type: string
+        - name: ai
+          label: Asystenci AI
+          type: string
+      - name: statuses
+        label: Oznaczenia
+        type: object
+        fields:
+        - name: pass
+          label: OK
+          type: string
+        - name: warn
+          label: Do poprawy
+          type: string
+        - name: fail
+          label: Problem
+          type: string
+        - name: info
+          label: Informacja
+          type: string
+      - name: errors
+        label: Błędy
+        type: object
+        fields:
+        - name: invalidUrl
+          label: Zły adres
+          type: string
+        - name: blocked
+          label: Adres niedozwolony
+          type: string
+        - name: fetchFailed
+          label: Nie udało się pobrać
+          type: string
+        - name: notHtml
+          label: To nie strona HTML
+          type: string
+        - name: tooManyRedirects
+          label: Za dużo przekierowań
+          type: string
+      - name: messages
+        label: 'Komunikaty (zostaw słowa w {nawiasach}: wstawiają się w nie wartości)'
+        type: object
+        fields:
+        - name: httpOk
+          label: httpOk
+          type: string
+        - name: httpBad
+          label: httpBad
+          type: string
+        - name: httpsOk
+          label: httpsOk
+          type: string
+        - name: httpsBad
+          label: httpsBad
+          type: string
+        - name: redirectChain
+          label: redirectChain
+          type: string
+        - name: noindexOk
+          label: noindexOk
+          type: string
+        - name: noindexBad
+          label: noindexBad
+          type: string
+        - name: robotsMissing
+          label: robotsMissing
+          type: string
+        - name: searchOk
+          label: searchOk
+          type: string
+        - name: searchBlocked
+          label: searchBlocked
+          type: string
+        - name: aiSearchOk
+          label: aiSearchOk
+          type: string
+        - name: aiSearchBlocked
+          label: aiSearchBlocked
+          type: string
+        - name: trainingBlocked
+          label: trainingBlocked
+          type: string
+        - name: trainingAllowed
+          label: trainingAllowed
+          type: string
+        - name: textOk
+          label: textOk
+          type: string
+        - name: textThin
+          label: textThin
+          type: string
+        - name: textMissing
+          label: textMissing
+          type: string
+        - name: titleOk
+          label: titleOk
+          type: string
+        - name: titleLong
+          label: titleLong
+          type: string
+        - name: titleShort
+          label: titleShort
+          type: string
+        - name: titleMissing
+          label: titleMissing
+          type: string
+        - name: descOk
+          label: descOk
+          type: string
+        - name: descLong
+          label: descLong
+          type: string
+        - name: descShort
+          label: descShort
+          type: string
+        - name: descMissing
+          label: descMissing
+          type: string
+        - name: h1Ok
+          label: h1Ok
+          type: string
+        - name: h1Many
+          label: h1Many
+          type: string
+        - name: h1Missing
+          label: h1Missing
+          type: string
+        - name: langOk
+          label: langOk
+          type: string
+        - name: langMissing
+          label: langMissing
+          type: string
+        - name: canonicalSelf
+          label: canonicalSelf
+          type: string
+        - name: canonicalOther
+          label: canonicalOther
+          type: string
+        - name: canonicalMissing
+          label: canonicalMissing
+          type: string
+        - name: jsonldOk
+          label: jsonldOk
+          type: string
+        - name: jsonldMissing
+          label: jsonldMissing
+          type: string
+        - name: jsonldBroken
+          label: jsonldBroken
+          type: string
+        - name: hreflangOk
+          label: hreflangOk
+          type: string
+        - name: hreflangIssues
+          label: hreflangIssues
+          type: string
+        - name: sitemapOk
+          label: sitemapOk
+          type: string
+        - name: sitemapMissing
+          label: sitemapMissing
+          type: string
+        - name: ogOk
+          label: ogOk
+          type: string
+        - name: ogMissing
+          label: ogMissing
+          type: string
+        - name: llmsOk
+          label: llmsOk
+          type: string
+        - name: llmsMissing
+          label: llmsMissing
+          type: string
+      - name: howTitle
+        label: Nagłówek „co sprawdza”
+        type: string
+      - name: how
+        label: Co sprawdza (punkty)
+        type: text
+        list: true
+      - name: note
+        label: Dopisek pod polem adresu
+        type: text
+      - name: faq
+        label: FAQ
+        type: object
+        fields:
+        - name: q
+          label: Pytanie
+          type: string
+        - name: a
+          label: Odpowiedź
+          type: text
+        list: true
+      - name: serviceTitle
+        label: 'Ramka usługi: nagłówek'
+        type: string
+      - name: serviceText
+        label: 'Ramka usługi: tekst'
+        type: text
+      - name: serviceCta
+        label: 'Ramka usługi: przycisk'
+        type: string
+    - name: en
+      label: Po angielsku
+      type: object
+      fields:
+      - name: metaTitle
+        label: 'SEO: tytuł'
+        type: string
+        description: Do 60 znaków.
+      - name: metaDescription
+        label: 'SEO: opis'
+        type: text
+        description: Do 155 znaków.
+      - name: eyebrow
+        label: Nadtytuł
+        type: string
+      - name: title
+        label: Nagłówek (H1)
+        type: string
+      - name: lead
+        label: Tekst pod nagłówkiem
+        type: text
+      - name: inputLabel
+        label: 'Pole adresu: etykieta (dla czytników ekranu)'
+        type: string
+      - name: placeholder
+        label: 'Pole adresu: przykład'
+        type: string
+      - name: check
+        label: Przycisk „sprawdź”
+        type: string
+      - name: checking
+        label: Napis w trakcie sprawdzania
+        type: string
+      - name: empty
+        label: Komunikat przed sprawdzeniem
+        type: string
+      - name: summary
+        label: Podsumowanie
+        type: string
+        description: 'Zostaw {pass}, {scored}, {warn} i {fail}: w ich miejsce wstawiają się liczby.'
+      - name: checked
+        label: Etykieta „sprawdzona strona”
+        type: string
+      - name: groups
+        label: Grupy wyników
+        type: object
+        fields:
+        - name: access
+          label: Dostęp
+          type: string
+        - name: content
+          label: Treść
+          type: string
+        - name: data
+          label: Dane i oznaczenia
+          type: string
+        - name: ai
+          label: Asystenci AI
+          type: string
+      - name: statuses
+        label: Oznaczenia
+        type: object
+        fields:
+        - name: pass
+          label: OK
+          type: string
+        - name: warn
+          label: Do poprawy
+          type: string
+        - name: fail
+          label: Problem
+          type: string
+        - name: info
+          label: Informacja
+          type: string
+      - name: errors
+        label: Błędy
+        type: object
+        fields:
+        - name: invalidUrl
+          label: Zły adres
+          type: string
+        - name: blocked
+          label: Adres niedozwolony
+          type: string
+        - name: fetchFailed
+          label: Nie udało się pobrać
+          type: string
+        - name: notHtml
+          label: To nie strona HTML
+          type: string
+        - name: tooManyRedirects
+          label: Za dużo przekierowań
+          type: string
+      - name: messages
+        label: 'Komunikaty (zostaw słowa w {nawiasach}: wstawiają się w nie wartości)'
+        type: object
+        fields:
+        - name: httpOk
+          label: httpOk
+          type: string
+        - name: httpBad
+          label: httpBad
+          type: string
+        - name: httpsOk
+          label: httpsOk
+          type: string
+        - name: httpsBad
+          label: httpsBad
+          type: string
+        - name: redirectChain
+          label: redirectChain
+          type: string
+        - name: noindexOk
+          label: noindexOk
+          type: string
+        - name: noindexBad
+          label: noindexBad
+          type: string
+        - name: robotsMissing
+          label: robotsMissing
+          type: string
+        - name: searchOk
+          label: searchOk
+          type: string
+        - name: searchBlocked
+          label: searchBlocked
+          type: string
+        - name: aiSearchOk
+          label: aiSearchOk
+          type: string
+        - name: aiSearchBlocked
+          label: aiSearchBlocked
+          type: string
+        - name: trainingBlocked
+          label: trainingBlocked
+          type: string
+        - name: trainingAllowed
+          label: trainingAllowed
+          type: string
+        - name: textOk
+          label: textOk
+          type: string
+        - name: textThin
+          label: textThin
+          type: string
+        - name: textMissing
+          label: textMissing
+          type: string
+        - name: titleOk
+          label: titleOk
+          type: string
+        - name: titleLong
+          label: titleLong
+          type: string
+        - name: titleShort
+          label: titleShort
+          type: string
+        - name: titleMissing
+          label: titleMissing
+          type: string
+        - name: descOk
+          label: descOk
+          type: string
+        - name: descLong
+          label: descLong
+          type: string
+        - name: descShort
+          label: descShort
+          type: string
+        - name: descMissing
+          label: descMissing
+          type: string
+        - name: h1Ok
+          label: h1Ok
+          type: string
+        - name: h1Many
+          label: h1Many
+          type: string
+        - name: h1Missing
+          label: h1Missing
+          type: string
+        - name: langOk
+          label: langOk
+          type: string
+        - name: langMissing
+          label: langMissing
+          type: string
+        - name: canonicalSelf
+          label: canonicalSelf
+          type: string
+        - name: canonicalOther
+          label: canonicalOther
+          type: string
+        - name: canonicalMissing
+          label: canonicalMissing
+          type: string
+        - name: jsonldOk
+          label: jsonldOk
+          type: string
+        - name: jsonldMissing
+          label: jsonldMissing
+          type: string
+        - name: jsonldBroken
+          label: jsonldBroken
+          type: string
+        - name: hreflangOk
+          label: hreflangOk
+          type: string
+        - name: hreflangIssues
+          label: hreflangIssues
+          type: string
+        - name: sitemapOk
+          label: sitemapOk
+          type: string
+        - name: sitemapMissing
+          label: sitemapMissing
+          type: string
+        - name: ogOk
+          label: ogOk
+          type: string
+        - name: ogMissing
+          label: ogMissing
+          type: string
+        - name: llmsOk
+          label: llmsOk
+          type: string
+        - name: llmsMissing
+          label: llmsMissing
+          type: string
+      - name: howTitle
+        label: Nagłówek „co sprawdza”
+        type: string
+      - name: how
+        label: Co sprawdza (punkty)
+        type: text
+        list: true
+      - name: note
+        label: Dopisek pod polem adresu
+        type: text
+      - name: faq
+        label: FAQ
+        type: object
+        fields:
+        - name: q
+          label: Pytanie
+          type: string
+        - name: a
+          label: Odpowiedź
+          type: text
+        list: true
+      - name: serviceTitle
+        label: 'Ramka usługi: nagłówek'
+        type: string
+      - name: serviceText
+        label: 'Ramka usługi: tekst'
+        type: text
+      - name: serviceCta
+        label: 'Ramka usługi: przycisk'
+        type: string
   - name: tool-mcp
     label: 'Narzędzie: serwer MCP'
     type: file

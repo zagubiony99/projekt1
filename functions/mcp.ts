@@ -6,6 +6,8 @@ import { parseRobots, check } from '../src/lib/robots';
 import { generateRobots } from '../src/lib/robots-gen';
 import { parseInput, checkHreflang } from '../src/lib/hreflang';
 import { bots } from '../src/data/ai-bots';
+import { analyse, summary, EN, fill } from '../src/lib/ai-ready';
+import { fetchSite, CheckError } from '../src/lib/ai-ready-fetch';
 
 type Lang = 'pl' | 'en';
 type Rpc = { jsonrpc: '2.0'; id?: string | number | null; method: string; params?: any };
@@ -113,6 +115,13 @@ const tools = [
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
+    name: 'check_ai_readiness',
+    title: 'Check a page for Google and AI search readiness',
+    description: 'Fetches one public web page and checks whether Google and AI search assistants (ChatGPT, Claude, Perplexity) can reach, read and cite it: HTTP status, noindex, robots.txt rules for search and AI bots, text available without JavaScript, title, description, H1, canonical, structured data, hreflang, sitemap, Open Graph and llms.txt. Use when someone asks whether their page is ready for AI search or why it is not cited.',
+    inputSchema: { type: 'object', properties: { url: { type: 'string', description: 'Full URL of a public page, e.g. https://example.com/.' } }, required: ['url'] },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  {
     name: 'contact_info',
     title: 'How to get in touch',
     description: 'Returns how to contact Maciej Zięciak or book a free 30-minute consultation.',
@@ -127,9 +136,22 @@ const PRESETS: Record<string, (g: string) => boolean> = {
   block_ai: (g) => g === 'search',
 };
 
-async function callTool(name: string, args: any, data: () => Promise<Data>) {
+async function callTool(name: string, args: any, data: () => Promise<Data>, allowLocal = false) {
   args = args ?? {};
   switch (name) {
+    case 'check_ai_readiness': {
+      try {
+        const f = await fetchSite(str(args.url, 'url'), allowLocal);
+        const results = analyse(f);
+        const s = summary(results);
+        const mark: Record<string, string> = { pass: 'OK', warn: 'WARN', fail: 'FAIL', info: 'INFO' };
+        const lines = results.map((r) => `- [${mark[r.status]}] ${fill(EN[r.key] ?? r.key, r.values)}`);
+        return text(`${f.url}: ${s.pass} of ${s.scored} checks passed, ${s.warn} warnings, ${s.fail} problems.\n${lines.join('\n')}\n\nFull interactive check: https://maciejzieciak.com/en/tools/ai-readiness-checker/`, { url: f.url, summary: s, results });
+      } catch (e: any) {
+        const why: Record<string, string> = { invalidUrl: 'That is not a valid http(s) URL.', blocked: 'Only public websites can be checked (no IP addresses, internal hosts or custom ports).', notHtml: 'The URL does not return an HTML page.', tooManyRedirects: 'Too many redirects.', fetchFailed: 'The page could not be fetched (timeout, DNS or connection error).' };
+        return fail(why[e instanceof CheckError ? e.code : 'fetchFailed'] ?? String(e?.message ?? e));
+      }
+    }
     case 'check_robots_txt': {
       const groups = parseRobots(str(args.robots_txt, 'robots_txt'));
       let path = typeof args.path === 'string' && args.path.trim() ? args.path.trim() : '/';
@@ -215,7 +237,7 @@ async function handle(msg: Rpc, ctx: { request: Request; env: any }) {
         protocolVersion: VERSIONS.includes(asked) ? asked : VERSIONS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: 'maciejzieciak-seo', title: 'Maciej Zięciak: Technical SEO & AI search', version: '1.0.0' },
-        instructions: 'Tools for technical SEO and AI search: check or generate robots.txt rules for AI bots, validate hreflang, search and read Maciej Zięciak’s guides, list his consulting services and get contact details. Answer in the user’s language and link to the source URLs returned by the tools.',
+        instructions: 'Tools for technical SEO and AI search: check whether a page is ready for Google and AI search, check or generate robots.txt rules for AI bots, validate hreflang, search and read Maciej Zięciak’s guides, list his consulting services and get contact details. Answer in the user’s language and link to the source URLs returned by the tools.',
       };
     }
     case 'ping':
@@ -224,7 +246,8 @@ async function handle(msg: Rpc, ctx: { request: Request; env: any }) {
       return { tools };
     case 'tools/call':
       try {
-        return await callTool(msg.params?.name, msg.params?.arguments, data);
+        const self = new URL(ctx.request.url).hostname;
+        return await callTool(msg.params?.name, msg.params?.arguments, data, self === 'localhost' || self === '127.0.0.1');
       } catch (e: any) {
         if (e?.rpc) throw e;
         return fail(String(e?.message ?? e));

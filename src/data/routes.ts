@@ -26,6 +26,7 @@ export const pageRoutes = {
   robotsGen: { pl: '/narzedzia/generator-robots-txt/', en: '/en/tools/robots-txt-generator/' },
   hreflangTool: { pl: '/narzedzia/tester-hreflang/', en: '/en/tools/hreflang-checker/' },
   mcpServer: { pl: '/narzedzia/serwer-mcp/', en: '/en/tools/mcp-server/' },
+  aiReady: { pl: '/narzedzia/gotowosc-strony-na-ai/', en: '/en/tools/ai-readiness-checker/' },
 } as const;
 
 // Guides: key, URL slugs and the service each guide leads to.

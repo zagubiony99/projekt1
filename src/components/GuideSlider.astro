@@ -2,13 +2,14 @@
 // Homepage slider: the free tools first, then every guide, on soft tinted cards.
 // Arrows, drag and the progress bar come from the [data-slider] script in main.ts.
 import { getDict, type Lang } from '../i18n';
-import { guides, robotsTool, robotsGen, hreflangTool, mcpServer } from '../data/pages';
+import { guides, robotsTool, robotsGen, hreflangTool, mcpServer, aiReady } from '../data/pages';
 import { pageRoutes } from '../data/routes';
 interface Props { lang: Lang; title: string; lead: string; eyebrow: string }
 const { lang, title, lead, eyebrow } = Astro.props;
 const t = getDict(lang);
 const u = t.guidesUi;
 const tools = [
+  { href: pageRoutes.aiReady[lang], title: aiReady[lang].title, d: aiReady[lang].metaDescription },
   { href: pageRoutes.mcpServer[lang], title: mcpServer[lang].title, d: mcpServer[lang].metaDescription },
   { href: pageRoutes.robotsTool[lang], title: robotsTool[lang].title, d: robotsTool[lang].metaDescription },
   { href: pageRoutes.robotsGen[lang], title: robotsGen[lang].title, d: robotsGen[lang].metaDescription },
