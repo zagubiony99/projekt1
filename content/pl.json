@@ -263,6 +263,11 @@
       }
     ]
   },
+  "reviews": {
+    "label": "Opinie",
+    "title": "Co mówią ludzie, z którymi pracowałem.",
+    "items": []
+  },
   "process": {
     "label": "Proces",
     "title": "Jak pracuję",

@@ -380,6 +380,36 @@ content:
           label: Wyróżnij (kolorowa nazwa)
           type: boolean
         list: true
+    - name: reviews
+      label: Opinie
+      type: object
+      fields:
+      - name: label
+        label: Etykieta
+        type: string
+      - name: title
+        label: Nagłówek
+        type: string
+      - name: items
+        label: Opinie
+        type: object
+        fields:
+        - name: text
+          label: Treść opinii
+          type: text
+          description: Tylko słowa zatwierdzone przez tę osobę.
+        - name: name
+          label: Imię i nazwisko
+          type: string
+        - name: role
+          label: Stanowisko, firma
+          type: string
+        - name: url
+          label: Strona tej osoby
+          type: string
+          description: Pełny adres. Puste = bez linku.
+        description: Pusta lista = sekcja się nie pokazuje.
+        list: true
     - name: process
       label: Proces
       type: object
@@ -1075,6 +1105,36 @@ content:
         - name: highlight
           label: Wyróżnij (kolorowa nazwa)
           type: boolean
+        list: true
+    - name: reviews
+      label: Opinie
+      type: object
+      fields:
+      - name: label
+        label: Etykieta
+        type: string
+      - name: title
+        label: Nagłówek
+        type: string
+      - name: items
+        label: Opinie
+        type: object
+        fields:
+        - name: text
+          label: Treść opinii
+          type: text
+          description: Tylko słowa zatwierdzone przez tę osobę.
+        - name: name
+          label: Imię i nazwisko
+          type: string
+        - name: role
+          label: Stanowisko, firma
+          type: string
+        - name: url
+          label: Strona tej osoby
+          type: string
+          description: Pełny adres. Puste = bez linku.
+        description: Pusta lista = sekcja się nie pokazuje.
         list: true
     - name: process
       label: Proces

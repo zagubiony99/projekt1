@@ -263,6 +263,11 @@
       }
     ]
   },
+  "reviews": {
+    "label": "Testimonials",
+    "title": "What people I’ve worked with say.",
+    "items": []
+  },
   "process": {
     "label": "Process",
     "title": "How I work",
