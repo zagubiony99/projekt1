@@ -1,6 +1,9 @@
 ---
 import { getDict, otherLang, type Lang } from '../i18n';
 import { pageRoutes } from '../data/routes';
+import { services, ui } from '../data/services';
+import { aiReady } from '../data/pages';
+import { site } from '../config';
 interface Props { lang: Lang; altHref?: string; contactHref?: string }
 const { lang } = Astro.props;
 const t = getDict(lang);
@@ -17,6 +20,9 @@ const links = [
   [h(`#${t.ids.process}`), t.nav.process],
   [h(`#${t.ids.faq}`), t.nav.faq],
 ] as const;
+// the phone menu shows the services people ask for most; the rest are one tap away on the homepage
+const top = ['audit', 'ai', 'migration', 'ecom'].flatMap((k) => services.filter((x) => x.key === k));
+const [svcLink, ...rest] = links;
 // the current page's own link is marked for screen readers and styling
 const here = Astro.url.pathname;
 ---
@@ -38,10 +44,24 @@ const here = Astro.url.pathname;
   </div>
 
   <div class="sheet" id="mobile-menu" data-sheet hidden>
-    <nav class="wrap sheet__in" aria-label={lang === 'pl' ? 'Menu mobilne' : 'Mobile menu'}>
-      {[...links, [contactHref, t.nav.contact]].map(([href, label]) => <a href={href}>{label}</a>)}
-      <a class="sw" href={altHref} hreflang={alt.lang}>{t.nav.switchLabel}</a>
-    </nav>
+    <div class="wrap sheet__in">
+      <nav aria-label={lang === 'pl' ? 'Menu mobilne' : 'Mobile menu'}>
+        <a class="big" href={svcLink[0]}>{svcLink[1]}</a>
+        <ul class="tiles">
+          {top.map((x) => <li><a href={`${ui[lang].base}${x[lang].slug}/`} aria-current={here === `${ui[lang].base}${x[lang].slug}/` ? 'page' : undefined}><span>{x[lang].name.split(/(\S*-\S*)/).map((w) => (w.includes('-') ? <span class="nb">{w}</span> : w))}</span></a></li>)}
+        </ul>
+        {rest.map(([href, label]) => <a class="big" href={href} aria-current={here.startsWith(href) && !href.includes('#') ? 'page' : undefined}>{label}</a>)}
+        <a class="tool" href={pageRoutes.aiReady[lang]}><span>{t.guidesUi.toolEyebrow}</span>{aiReady[lang].title}</a>
+      </nav>
+      <div class="end-row">
+        <a class="btn" href={contactHref}>{t.hero.ctaPrimary}</a>
+        <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="lang">
+          <span aria-current="true">{lang.toUpperCase()}</span>
+          <a href={altHref} hreflang={alt.lang} aria-label={t.nav.switchLabel}>{alt.lang.toUpperCase()}</a>
+        </p>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -160,22 +180,137 @@ const here = Astro.url.pathname;
     overflow: auto;
     overscroll-behavior: contain;
   }
+  .nav:has([aria-expanded='true']) .cta { display: none; }
   .sheet__in {
     display: grid;
-    padding-block: 16px 40px;
+    gap: 24px;
+    /* room for the phone browser's floating toolbar */
+    padding-block: 8px calc(96px + env(safe-area-inset-bottom, 0px));
   }
-  .sheet__in a {
-    padding: 8px 0;
-    font-size: 1.75rem;
+  .big {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    border-top: 1px solid var(--line);
+    font-size: 1.5rem;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.018em;
   }
-  .sheet__in .sw {
-    margin-top: 16px;
+  .big:first-child { border-top: 0; }
+  .big::after,
+  .tool::after {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border: solid var(--faint);
+    border-width: 1.75px 1.75px 0 0;
+    transform: rotate(45deg);
+  }
+  .big[aria-current='page'] { color: var(--link); }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .tiles a {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    min-height: 76px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--gray);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .nb { white-space: nowrap; } /* keeps "e-commerce" in one piece */
+  .tiles a:active,
+  .tiles a[aria-current='page'] { background: var(--gray-2); }
+  .tool {
+    position: relative;
+    display: block;
+    margin-top: 8px;
+    padding: 16px 44px 16px 18px;
+    border-radius: 18px;
+    background: var(--dark);
+    color: var(--on-dark);
     font-size: 1.0625rem;
-    font-weight: 400;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .tool::after {
+    position: absolute;
+    right: 18px;
+    top: calc(50% - 4px);
+    border-color: var(--on-dark);
+  }
+  .tool span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--dark-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .end-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .end-row .btn {
+    width: 100%;
+    min-height: 54px;
+  }
+  .mail {
+    padding-block: 10px;
     color: var(--link);
   }
+  .lang {
+    display: flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--gray);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .lang > * {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 36px;
+    border-radius: 999px;
+    color: var(--muted);
+  }
+  .lang [aria-current] {
+    background: var(--white);
+    color: var(--ink);
+  }
+  /* opens from the top, one row after another */
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet { animation: sheet-in 0.25s var(--ease-out); }
+    .sheet nav > *,
+    .end-row { animation: row-in 0.45s var(--ease-out) backwards; }
+    .sheet nav > :nth-child(2) { animation-delay: 0.03s; }
+    .sheet nav > :nth-child(3) { animation-delay: 0.06s; }
+    .sheet nav > :nth-child(4) { animation-delay: 0.09s; }
+    .sheet nav > :nth-child(5) { animation-delay: 0.12s; }
+    .sheet nav > :nth-child(6) { animation-delay: 0.15s; }
+    .sheet nav > :nth-child(7) { animation-delay: 0.18s; }
+    .end-row { animation-delay: 0.21s; }
+  }
+  @keyframes sheet-in { from { opacity: 0; } }
+  @keyframes row-in { from { opacity: 0; transform: translateY(-10px); } }
   @media (max-width: 760px) {
     .links { display: none; }
     .burger { display: block; }
