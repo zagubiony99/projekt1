@@ -1,0 +1,414 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import PageHero from './PageHero.astro';
+import FaqList from './FaqList.astro';
+import { site } from '../config';
+import { getDict, otherLang, type Lang } from '../i18n';
+import { aiReady, mcpServer, hreflangTool } from '../data/pages';
+import { services, ui } from '../data/services';
+import { pageRoutes } from '../data/routes';
+import { ogPath } from '../data/og';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const r = aiReady[lang];
+const path = pageRoutes.aiReady[lang];
+const altPath = pageRoutes.aiReady[otherLang(lang)];
+const url = new URL(path, site.url).href;
+const home = new URL(t.path, site.url).href;
+const contactHref = `${t.path}#${t.ids.contact}`;
+const svc = services.find((s) => s.key === 'ai');
+const pl = lang === 'pl';
+const groupOrder = ['access', 'content', 'data', 'ai'] as const;
+const clientData = { summary: r.summary, groups: r.groups, statuses: r.statuses, errors: r.errors, messages: r.messages, checking: r.checking, check: r.check, checked: r.checked, hreflangHref: pageRoutes.hreflangTool[lang], hreflangLabel: hreflangTool[lang].title, groupOrder };
+
+const extraLd = [
+  {
+    '@type': 'WebApplication',
+    '@id': `${url}#app`,
+    name: r.title,
+    description: r.metaDescription,
+    url,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: pl ? 'PLN' : 'EUR' },
+    inLanguage: pl ? 'pl-PL' : 'en-GB',
+    author: { '@id': `${site.url}/#person` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: r.metaTitle,
+    description: r.metaDescription,
+    inLanguage: pl ? 'pl-PL' : 'en-GB',
+    isPartOf: { '@id': `${site.url}/#website` },
+    mainEntity: { '@id': `${url}#app` },
+    breadcrumb: { '@id': `${url}#breadcrumb` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.serviceUi.home, item: home },
+      { '@type': 'ListItem', position: 2, name: r.title, item: url },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: r.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<Base lang={lang} title={r.metaTitle} description={r.metaDescription} path={path} altPath={altPath} extraLd={extraLd} ogImage={ogPath(lang, 'tool-ai-ready')}>
+  <Nav lang={lang} altHref={altPath} contactHref={contactHref} />
+  <main id="main">
+    <PageHero compact eyebrowInH1={false} crumbs={[{ href: t.path, label: t.serviceUi.home }, { label: r.title }]} eyebrow={r.eyebrow} title={r.title} lead={r.lead}>
+      <form class="ask intro" data-air novalidate>
+        <label class="sr-only" for="air-url">{r.inputLabel}</label>
+        <input id="air-url" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder={r.placeholder} required />
+        <button class="btn" type="submit">{r.check}</button>
+      </form>
+      <p class="note intro">{r.note}</p>
+    </PageHero>
+
+    <section class="tool-sec" aria-label={r.title}>
+      <div class="wrap wrap--wide">
+        <div class="out" aria-live="polite" data-out>
+          <p class="empty" data-empty>{r.empty}</p>
+          <p class="err" data-err hidden role="alert"></p>
+          <div data-result hidden>
+            <div class="top">
+              <p class="checked"><span data-checked-l>{r.checked}</span>: <b data-url></b></p>
+              <div class="meter" aria-hidden="true"><i data-meter></i></div>
+              <p class="sum" data-sum></p>
+            </div>
+            <div class="groups" data-groups></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--gray" aria-labelledby="how-h">
+      <div class="wrap">
+        <header class="head">
+          <h2 class="h2" id="how-h" data-reveal>{r.howTitle}</h2>
+        </header>
+        <ul class="how">{r.how.map((x, i) => <li data-reveal style={`--d:${i}`}>{x}</li>)}</ul>
+        <p class="links" data-reveal><a class="more" href={pageRoutes.mcpServer[lang]}>{mcpServer[lang].demoCta}</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="afaq-h">
+      <div class="wrap">
+        <header class="head">
+          <h2 class="h2" id="afaq-h" data-reveal>{t.guidesUi.faqTitle}</h2>
+        </header>
+        <FaqList items={r.faq} />
+        {svc && (
+          <aside class="svc" data-reveal>
+            <p class="svc-h">{r.serviceTitle}</p>
+            <p class="svc-d">{r.serviceText}</p>
+            <div class="svc-ctas">
+              <a class="btn" href={`${ui[lang].base}${svc[lang].slug}/`}>{r.serviceCta}</a>
+              <a class="more" href={contactHref}>{t.nav.cta}</a>
+            </div>
+          </aside>
+        )}
+      </div>
+    </section>
+    <script type="application/json" id="air-data" set:html={JSON.stringify(clientData)} />
+  </main>
+  <Footer lang={lang} altHref={altPath} contactHref={contactHref} />
+</Base>
+
+<script>
+  import '../scripts/main.ts';
+
+  type R = { id: string; group: string; status: 'pass' | 'warn' | 'fail' | 'info'; key: string; values?: Record<string, string | number> };
+  type D = {
+    summary: string; groups: Record<string, string>; statuses: Record<string, string>; errors: Record<string, string>;
+    messages: Record<string, string>; checking: string; check: string; checked: string; hreflangHref: string; hreflangLabel: string; groupOrder: string[];
+  };
+  const form = document.querySelector<HTMLFormElement>('[data-air]');
+  const raw = document.getElementById('air-data')?.textContent;
+  if (form && raw) {
+    const d: D = JSON.parse(raw);
+    const input = form.querySelector<HTMLInputElement>('input')!;
+    const btn = form.querySelector<HTMLButtonElement>('button')!;
+    const out = document.querySelector<HTMLElement>('[data-out]')!;
+    const empty = out.querySelector<HTMLElement>('[data-empty]')!;
+    const err = out.querySelector<HTMLElement>('[data-err]')!;
+    const result = out.querySelector<HTMLElement>('[data-result]')!;
+    const fill = (s: string, v: Record<string, string | number> = {}) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+    const el = (tag: string, cls: string, text?: string) => {
+      const n = document.createElement(tag);
+      n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    };
+    const show = (which: 'empty' | 'err' | 'result') => {
+      empty.hidden = which !== 'empty';
+      err.hidden = which !== 'err';
+      result.hidden = which !== 'result';
+    };
+    const render = (url: string, rs: R[], s: { pass: number; warn: number; fail: number; scored: number }) => {
+      out.querySelector('[data-url]')!.textContent = url;
+      out.querySelector('[data-sum]')!.textContent = fill(d.summary, s);
+      out.querySelector<HTMLElement>('[data-meter]')!.style.setProperty('--p', String(s.scored ? s.pass / s.scored : 0));
+      const groups = out.querySelector<HTMLElement>('[data-groups]')!;
+      groups.replaceChildren(
+        ...d.groupOrder.map((g) => {
+          const items = rs.filter((x) => x.group === g);
+          if (!items.length) return el('span', 'hidden-group');
+          const box = el('section', 'group');
+          box.append(el('h3', 'gh', d.groups[g] ?? g));
+          const ul = el('ul', 'list');
+          for (const x of items) {
+            const li = el('li', `is-${x.status}`);
+            li.append(el('span', `pill ${x.status}`, d.statuses[x.status]));
+            const msg = el('span', 'msg', fill(d.messages[x.key] ?? x.key, x.values));
+            if (x.key === 'hreflangIssues') {
+              const a = el('a', 'more', '') as HTMLAnchorElement;
+              a.href = d.hreflangHref;
+              a.textContent = d.hreflangLabel;
+              msg.append(' ', a);
+            }
+            li.append(msg);
+            ul.append(li);
+          }
+          box.append(ul);
+          return box;
+        }),
+      );
+      show('result');
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const value = input.value.trim();
+      if (!value) { show('empty'); return; }
+      btn.disabled = true;
+      btn.textContent = d.checking;
+      try {
+        const res = await fetch(`/api/ai-check?url=${encodeURIComponent(value)}`);
+        const data = await res.json().catch(() => ({ error: 'fetchFailed' }));
+        if (data.error || !data.results) {
+          err.textContent = d.errors[data.error] ?? d.errors.fetchFailed;
+          show('err');
+        } else render(data.url, data.results, data.summary);
+      } catch {
+        err.textContent = d.errors.fetchFailed;
+        show('err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = d.check;
+      }
+    });
+    // a link like ?url=example.com runs the check straight away
+    const pre = new URLSearchParams(location.search).get('url');
+    if (pre) { input.value = pre; form.requestSubmit(); }
+  }
+</script>
+
+<style>
+  .ask {
+    display: flex;
+    gap: 10px;
+    width: min(640px, 100%);
+    margin: 28px auto 0;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: 0 14px 34px -22px color-mix(in srgb, var(--a1) 60%, transparent);
+  }
+  .ask input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.0625rem;
+  }
+  .ask input:focus {
+    outline: none;
+  }
+  .ask:focus-within {
+    outline: 2px solid var(--a1);
+    outline-offset: 2px;
+  }
+  .ask .btn {
+    flex: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+  }
+  .ask .btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .note {
+    max-width: 640px;
+    margin: 12px auto 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  .tool-sec {
+    padding-bottom: clamp(64px, 8vw, 112px);
+  }
+  .out {
+    max-width: 980px;
+    margin-inline: auto;
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: var(--r-lg);
+    background: var(--gray);
+  }
+  .empty:not([hidden]),
+  .err:not([hidden]) {
+    display: grid;
+    place-items: center;
+    min-height: 140px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .err:not([hidden]) {
+    color: #b3261e;
+  }
+  .top {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .checked {
+    color: var(--muted);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .checked b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .meter {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--gray-2);
+    overflow: hidden;
+  }
+  .meter i {
+    display: block;
+    height: 100%;
+    background: var(--ai);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+    transition: transform 0.8s var(--ease-out);
+  }
+  .sum {
+    font-size: 1.1875rem;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+  }
+  /* result rows are built by the script, so they are styled via :global */
+  .out :global(.groups) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .out :global(.hidden-group) {
+    display: none;
+  }
+  .out :global(.group) {
+    padding: 18px;
+    border-radius: var(--r);
+    background: var(--white);
+  }
+  .out :global(.gh) {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    font-weight: 650;
+  }
+  .out :global(.list) {
+    display: grid;
+    gap: 8px;
+  }
+  .out :global(.list li) {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .out :global(.pill) {
+    flex: none;
+    min-width: 74px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .out :global(.pill.pass) { background: color-mix(in srgb, var(--ok) 16%, white); color: #0f6b3d; }
+  .out :global(.pill.warn) { background: color-mix(in srgb, var(--warn) 18%, white); color: #8a4b00; }
+  .out :global(.pill.fail) { background: color-mix(in srgb, var(--err) 14%, white); color: #b3261e; }
+  .out :global(.pill.info) { background: color-mix(in srgb, var(--a1) 12%, white); color: #1d3fbf; }
+  .out :global(.msg) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .how {
+    display: grid;
+    gap: 12px;
+    max-width: 760px;
+    margin-inline: auto;
+    padding-left: 1.3em;
+    list-style: disc;
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+  }
+  .links {
+    max-width: 760px;
+    margin: 28px auto 0;
+  }
+  .svc {
+    max-width: 860px;
+    margin: clamp(48px, 6vw, 72px) auto 0;
+    padding: clamp(28px, 4vw, 40px);
+    border-radius: var(--r-lg);
+    background: var(--dark);
+    background-image: radial-gradient(110% 90% at 100% 0%, color-mix(in srgb, var(--a2) 28%, transparent), transparent 60%);
+    color: #fff;
+  }
+  .svc-h {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .svc-d {
+    margin-top: 10px;
+    max-width: 56ch;
+    color: var(--dark-muted);
+  }
+  .svc-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin-top: 22px;
+  }
+  .svc .more {
+    color: #fff;
+  }
+  @media (max-width: 760px) {
+    .out :global(.groups) { grid-template-columns: 1fr; }
+    .ask { flex-wrap: wrap; border-radius: 22px; }
+    .ask input { padding: 10px 12px; }
+    .ask .btn { width: 100%; }
+  }
+</style>

@@ -1,0 +1,172 @@
+{
+  "published": "2026-12-22",
+  "updated": "2026-12-22",
+  "pl": {
+    "metaTitle": "Jak dodać własny serwer MCP do Microsoft Teams",
+    "metaDescription": "Jak podłączyć serwer MCP do agenta w Copilot Studio i udostępnić go w firmowym Teams: kroki, licencje, zgoda administratora i typowe problemy.",
+    "title": "Jak dodać własny serwer MCP do firmowego Teams",
+    "lead": "Masz serwer MCP i chcesz, żeby zespół korzystał z niego w Teams. Technicznie to kilka ekranów w Copilot Studio, bez programowania. Trudniejsze bywają licencja, zasady bezpieczeństwa i zgoda administratora. Oto cała droga, krok po kroku.",
+    "sections": [
+      {
+        "h": "Czy to trudne",
+        "body": "<p>Serwera MCP nie dodaje się do Teams bezpośrednio. Między nimi stoi <strong>agent z Copilot Studio</strong>: korzysta z narzędzi serwera, a w Teams rozmawia z ludźmi.</p><table><thead><tr><th>Etap</th><th>Trudność</th><th>Od kogo zależy</th></tr></thead><tbody><tr><td>Podłączenie serwera do agenta</td><td>Łatwe</td><td>Od Ciebie</td></tr><tr><td>Udostępnienie kilku osobom</td><td>Łatwe</td><td>Od Ciebie, jeśli pozwalają na to zasady firmy</td></tr><tr><td>Licencja do publikowania</td><td>Zależy od firmy</td><td>Od administratora</td></tr><tr><td>Udostępnienie całej firmie</td><td>Wymaga akceptacji</td><td>Od administratora</td></tr></tbody></table><p>Dlatego zacznij od rozmowy z IT, a nie od klikania.</p>"
+      },
+      {
+        "h": "Co przygotować",
+        "body": "<ul><li><strong>Działający serwer MCP</strong> pod adresem, do którego Copilot Studio ma dostęp. Musi używać transportu Streamable HTTP. Starszy transport SSE nie jest już obsługiwany.</li><li><strong>Dostęp do Copilot Studio</strong> na koncie firmowym lub szkolnym. Rejestracja prywatnym adresem e-mail może zostać odrzucona.</li><li><strong>Licencję, która pozwala publikować:</strong> Copilot Studio User License albo Microsoft 365 Copilot. Bezpłatna wersja próbna trwa 60 dni i wystarczy do zbudowania oraz przetestowania agenta, ale nie pozwala go opublikować.</li><li><strong>Zgodę IT.</strong> Wyjaśnij, kto prowadzi serwer, jakie dane do niego trafiają i czy coś zapisuje.</li></ul><p>Osoby, które będą tylko rozmawiać z agentem, zwykle nie potrzebują osobnej licencji Copilot Studio.</p>"
+      },
+      {
+        "h": "Krok 1: podłącz serwer do agenta",
+        "body": "<ol><li>Otwórz agenta w Copilot Studio albo utwórz nowego. W ustawieniach musi być włączona <strong>orkiestracja generatywna</strong> (generative orchestration), bo bez niej MCP nie działa.</li><li>Przejdź do <strong>Tools → Add a tool → New tool</strong> i wybierz <strong>Model Context Protocol</strong>.</li><li>Wpisz nazwę, opis i adres serwera.</li><li>Wybierz uwierzytelnianie: <strong>None</strong>, <strong>API key</strong> albo <strong>OAuth 2.0</strong>.</li><li>Utwórz połączenie i kliknij <strong>Add to agent</strong>.</li></ol><p>Opis jest ważniejszy, niż się wydaje: na jego podstawie agent decyduje, kiedy sięgnąć po serwer. Napisz konkretnie, co serwer potrafi. Przykład dla mojego serwera:</p><pre><code>Name: SEO tools\nURL: https://maciejzieciak.com/mcp\nAuthentication: None\nDescription: Checks robots.txt, hreflang tags and whether\na page is ready for AI search. Use it for questions about\ntechnical SEO and AI bots.</code></pre>"
+      },
+      {
+        "h": "Krok 2: ogranicz narzędzia i przetestuj",
+        "body": "<p>Po podłączeniu włączone są wszystkie narzędzia serwera. Jeśli agent ma używać tylko części, wyłącz przełącznik <strong>Allow all</strong> i zostaw te, których potrzebujesz. Narzędzia dodane do serwera później też będą wtedy domyślnie wyłączone, więc nic nowego nie pojawi się bez Twojej wiedzy.</p><p>Potem sprawdź agenta w panelu testowym:</p><ul><li>pytanie, na które powinien odpowiedzieć z pomocą serwera,</li><li>pytanie spoza tematu, przy którym nie powinien go używać,</li><li>błędne dane, na przykład adres, który nie istnieje.</li></ul>"
+      },
+      {
+        "h": "Krok 3: opublikuj agenta w Teams",
+        "body": "<ol><li>Kliknij <strong>Publish</strong>. Agent musi być opublikowany co najmniej raz, zanim ktokolwiek użyje go w Teams.</li><li>Wejdź w <strong>Channels</strong> i wybierz kanał Teams i Microsoft Copilot.</li><li>Zdecyduj, czy agent ma działać także w Microsoft Copilot. Jeśli tego nie zaznaczysz, będzie dostępny tylko w Teams.</li><li>Kliknij <strong>Add channel</strong>, a potem <strong>See agent in Teams</strong>, żeby zainstalować go u siebie.</li></ol>"
+      },
+      {
+        "h": "Krok 4: udostępnij go zespołowi albo całej firmie",
+        "body": "<p>W kanale Teams otwórz <strong>Availability options</strong>. Masz trzy możliwości:</p><ul><li><strong>Link:</strong> kliknij <strong>Copy link</strong> i wyślij go osobom, które mają dostęp do agenta. Link nie działa w aplikacji mobilnej Teams.</li><li><strong>Zespół:</strong> wybierz <strong>Show to my teammates and shared users</strong>. Agent pojawi się u nich w sekcji udostępnionych.</li><li><strong>Cała firma:</strong> wybierz <strong>Show to everyone in my org</strong>, a potem <strong>Submit to org catalog</strong>. Agent będzie widoczny dopiero po akceptacji administratora.</li></ul><p>Administrator znajdzie zgłoszenie w Microsoft 365 admin center: <strong>Agents → All agents → Requests</strong>. Po wysłaniu zgłoszenia nie zawężaj dostępu do agenta, bo ludzie go zainstalują, ale nie będą mogli z nim rozmawiać.</p><p>Zmiana ikony, nazwy lub opisu wymaga ponownej akceptacji. Zmiana samej treści agenta nie: wystarczy ponownie kliknąć Publish.</p>"
+      },
+      {
+        "h": "Gdy coś nie działa",
+        "body": "<table><thead><tr><th>Objaw</th><th>Prawdopodobna przyczyna</th></tr></thead><tbody><tr><td>Nie da się opublikować agenta</td><td>Wersja próbna albo brak licencji</td></tr><tr><td>Kanał Teams jest wyszarzony</td><td>Blokuje go polityka danych (DLP) firmy</td></tr><tr><td>Narzędzia MCP są niedostępne</td><td>Polityka danych blokuje konektory Power Platform, przez które działa MCP</td></tr><tr><td>Agent nie używa serwera</td><td>Wyłączona orkiestracja generatywna albo zbyt ogólny opis</td></tr><tr><td>Serwer nie odpowiada</td><td>Stary transport SSE albo adres dostępny tylko w sieci wewnętrznej</td></tr></tbody></table><p>Blokady wynikające z polityki danych może zmienić tylko administrator. Nie obchodź ich prywatnym kontem.</p>"
+      },
+      {
+        "h": "Bezpieczeństwo: o co zapyta IT",
+        "body": "<ul><li><strong>Jakie dane wychodzą z firmy.</strong> Agent wysyła do serwera to, czego potrzebuje narzędzie, często fragment pytania użytkownika.</li><li><strong>Kto prowadzi serwer</strong> i kto odpowiada za jego aktualizacje.</li><li><strong>Co serwer może zrobić.</strong> Zacznij od narzędzi, które tylko odczytują dane. Narzędzia zapisujące lub wysyłające coś wymagają osobnej zgody.</li><li><strong>Logowanie.</strong> Dostęp bez logowania pasuje tylko do danych publicznych. Dane firmowe wymagają OAuth 2.0 albo przynajmniej klucza API.</li></ul><p>Jeśli chcesz najpierw zobaczyć prosty serwer MCP w działaniu, wypróbuj <a href='/narzedzia/serwer-mcp/'>mój darmowy serwer z narzędziami SEO</a>. A jeśli planujesz własny, zobacz usługę <a href='/uslugi/aplikacja-chatgpt-mcp/'>aplikacje w ChatGPT (MCP)</a>.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy muszę umieć programować?",
+        "a": "Nie, jeśli serwer MCP już istnieje. Podłączenie i publikacja to praca w przeglądarce. Programista jest potrzebny do zbudowania samego serwera."
+      },
+      {
+        "q": "Czy mogę to przetestować za darmo?",
+        "a": "Częściowo. Wersja próbna Copilot Studio trwa 60 dni i pozwala zbudować agenta oraz sprawdzić go w panelu testowym. Do publikacji w Teams potrzebna jest licencja."
+      },
+      {
+        "q": "Czy mogę podłączyć prywatny serwer MCP do firmowego Teams?",
+        "a": "Technicznie tak, ale najpierw uzyskaj zgodę IT. Treść z rozmów będzie trafiać na serwer poza kontrolą firmy, a to może naruszać jej zasady."
+      },
+      {
+        "q": "Czy ten sam serwer zadziała w ChatGPT i Claude?",
+        "a": "Tak. MCP to otwarty standard, więc jeden serwer może obsługiwać kilku asystentów. Różni się tylko sposób podłączenia."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Microsoft: podłączanie serwera MCP do agenta",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent"
+      },
+      {
+        "label": "Microsoft: wybór narzędzi z serwera MCP",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-components-to-agent"
+      },
+      {
+        "label": "Microsoft: agent w Teams i Microsoft Copilot",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams"
+      },
+      {
+        "label": "Microsoft: dostęp i licencje Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions"
+      },
+      {
+        "label": "Microsoft: polityki danych (DLP) dla agentów",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention"
+      },
+      {
+        "label": "Microsoft: przewodnik po agentach dla administratorów",
+        "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/agent-essentials/m365-agents-admin-guide"
+      }
+    ]
+  },
+  "en": {
+    "metaTitle": "How to Add Your Own MCP Server to Microsoft Teams",
+    "metaDescription": "Connect an MCP server to a Copilot Studio agent and share it in your company’s Teams: the steps, licences, admin approval and common problems.",
+    "title": "How to add your own MCP server to your company’s Teams",
+    "lead": "You have an MCP server and want your team to use it in Teams. Technically it takes a few screens in Copilot Studio and no code. The licence, security rules and admin approval tend to be harder. Here is the whole path, step by step.",
+    "sections": [
+      {
+        "h": "Is it hard?",
+        "body": "<p>You don’t add an MCP server to Teams directly. A <strong>Copilot Studio agent</strong> sits in between: it uses the server’s tools and talks to people in Teams.</p><table><thead><tr><th>Stage</th><th>Difficulty</th><th>Who decides</th></tr></thead><tbody><tr><td>Connecting the server to an agent</td><td>Easy</td><td>You</td></tr><tr><td>Sharing it with a few people</td><td>Easy</td><td>You, if company rules allow it</td></tr><tr><td>A licence that lets you publish</td><td>Depends on the company</td><td>The admin</td></tr><tr><td>Sharing it with the whole company</td><td>Needs approval</td><td>The admin</td></tr></tbody></table><p>So start by talking to IT, not by clicking.</p>"
+      },
+      {
+        "h": "What you need",
+        "body": "<ul><li><strong>A working MCP server</strong> at an address Copilot Studio can reach. It has to use the Streamable HTTP transport. The older SSE transport is no longer supported.</li><li><strong>Access to Copilot Studio</strong> with a work or school account. Signing up with a personal email address may be rejected.</li><li><strong>A licence that lets you publish:</strong> a Copilot Studio User License or Microsoft 365 Copilot. The free trial lasts 60 days and is enough to build and test an agent, but it doesn’t let you publish one.</li><li><strong>Approval from IT.</strong> Explain who runs the server, what data it receives and whether it stores anything.</li></ul><p>People who only chat with the agent generally don’t need a Copilot Studio licence of their own.</p>"
+      },
+      {
+        "h": "Step 1: connect the server to an agent",
+        "body": "<ol><li>Open an agent in Copilot Studio or create a new one. <strong>Generative orchestration</strong> has to be on in its settings, because MCP doesn’t work without it.</li><li>Go to <strong>Tools → Add a tool → New tool</strong> and choose <strong>Model Context Protocol</strong>.</li><li>Enter the server name, description and URL.</li><li>Choose the authentication: <strong>None</strong>, <strong>API key</strong> or <strong>OAuth 2.0</strong>.</li><li>Create a connection and select <strong>Add to agent</strong>.</li></ol><p>The description matters more than it seems: the agent uses it to decide when to call the server. Say exactly what the server can do. An example for my server:</p><pre><code>Name: SEO tools\nURL: https://maciejzieciak.com/mcp\nAuthentication: None\nDescription: Checks robots.txt, hreflang tags and whether\na page is ready for AI search. Use it for questions about\ntechnical SEO and AI bots.</code></pre>"
+      },
+      {
+        "h": "Step 2: limit the tools and test",
+        "body": "<p>All of the server’s tools are on once it is connected. If the agent should use only some of them, turn off <strong>Allow all</strong> and keep the ones you need. Tools added to the server later will then be off by default too, so nothing new appears without your knowledge.</p><p>Then check the agent in the test panel:</p><ul><li>a question it should answer with the server’s help,</li><li>an off-topic question where it shouldn’t use the server,</li><li>bad input, such as an address that doesn’t exist.</li></ul>"
+      },
+      {
+        "h": "Step 3: publish the agent to Teams",
+        "body": "<ol><li>Select <strong>Publish</strong>. An agent has to be published at least once before anyone can use it in Teams.</li><li>Go to <strong>Channels</strong> and choose the Teams and Microsoft Copilot channel.</li><li>Decide whether the agent should also work in Microsoft Copilot. If you leave that off, it is available only in Teams.</li><li>Select <strong>Add channel</strong>, then <strong>See agent in Teams</strong> to install it for yourself.</li></ol>"
+      },
+      {
+        "h": "Step 4: share it with your team or the whole company",
+        "body": "<p>Open <strong>Availability options</strong> in the Teams channel. You have three choices:</p><ul><li><strong>A link:</strong> select <strong>Copy link</strong> and send it to people who have access to the agent. The link doesn’t work in the Teams mobile app.</li><li><strong>Your team:</strong> choose <strong>Show to my teammates and shared users</strong>. The agent appears in their shared section.</li><li><strong>The whole company:</strong> choose <strong>Show to everyone in my org</strong>, then <strong>Submit to org catalog</strong>. The agent becomes visible only after an admin approves it.</li></ul><p>The admin finds the request in the Microsoft 365 admin center under <strong>Agents → All agents → Requests</strong>. Don’t narrow access to the agent after submitting it: people could install it but not chat with it.</p><p>Changing the icon, name or description needs a new approval. Changing only the agent’s content doesn’t: just publish again.</p>"
+      },
+      {
+        "h": "When something doesn’t work",
+        "body": "<table><thead><tr><th>Symptom</th><th>Likely cause</th></tr></thead><tbody><tr><td>The agent can’t be published</td><td>A trial, or no licence</td></tr><tr><td>The Teams channel is greyed out</td><td>A company data policy (DLP) blocks it</td></tr><tr><td>The MCP tools are unavailable</td><td>A data policy blocks the Power Platform connectors MCP relies on</td></tr><tr><td>The agent doesn’t use the server</td><td>Generative orchestration is off, or the description is too vague</td></tr><tr><td>The server doesn’t respond</td><td>The old SSE transport, or an address that works only on the internal network</td></tr></tbody></table><p>Only an admin can change blocks that come from a data policy. Don’t work around them with a personal account.</p>"
+      },
+      {
+        "h": "Security: what IT will ask",
+        "body": "<ul><li><strong>What data leaves the company.</strong> The agent sends the server whatever a tool needs, often part of the user’s question.</li><li><strong>Who runs the server</strong> and who keeps it up to date.</li><li><strong>What the server can do.</strong> Start with tools that only read data. Tools that write or send something need separate approval.</li><li><strong>Sign-in.</strong> Access without sign-in only suits public data. Company data needs OAuth 2.0, or at least an API key.</li></ul><p>To see a simple MCP server in action first, try <a href='/en/tools/mcp-server/'>my free server with SEO tools</a>. If you are planning your own, see the <a href='/en/services/chatgpt-app-mcp/'>ChatGPT apps (MCP)</a> service.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need to know how to code?",
+        "a": "Not if the MCP server already exists. Connecting and publishing happen in the browser. You need a developer to build the server itself."
+      },
+      {
+        "q": "Can I test it for free?",
+        "a": "Partly. The Copilot Studio trial lasts 60 days and lets you build an agent and check it in the test panel. Publishing to Teams needs a licence."
+      },
+      {
+        "q": "Can I connect a personal MCP server to my company’s Teams?",
+        "a": "Technically yes, but get approval from IT first. Content from conversations will reach a server the company doesn’t control, which may break its rules."
+      },
+      {
+        "q": "Will the same server work in ChatGPT and Claude?",
+        "a": "Yes. MCP is an open standard, so one server can serve several assistants. Only the way you connect it differs."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Microsoft: connect an agent to an MCP server",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent"
+      },
+      {
+        "label": "Microsoft: choose tools from an MCP server",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-components-to-agent"
+      },
+      {
+        "label": "Microsoft: agents in Teams and Microsoft Copilot",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams"
+      },
+      {
+        "label": "Microsoft: Copilot Studio access and licences",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions"
+      },
+      {
+        "label": "Microsoft: data policies (DLP) for agents",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention"
+      },
+      {
+        "label": "Microsoft: agents guide for admins",
+        "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/agent-essentials/m365-agents-admin-guide"
+      }
+    ]
+  }
+}

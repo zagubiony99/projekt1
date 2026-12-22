@@ -1,0 +1,80 @@
+---
+// Home page: check any URL straight away. A plain GET form, so it also works without JavaScript;
+// the tool page reads ?url= and runs the check.
+import type { Lang } from '../i18n';
+import { aiReady } from '../data/pages';
+import { pageRoutes } from '../data/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const r = aiReady[lang];
+---
+
+<section class="section--black check" data-dark aria-labelledby="check-h">
+  <div class="wrap in" data-reveal>
+    <h2 class="t" id="check-h">{r.title}</h2>
+    <p class="d">{r.bandText}</p>
+    <form class="ask" action={pageRoutes.aiReady[lang]} method="get">
+      <label class="sr-only" for="band-url">{r.inputLabel}</label>
+      <input id="band-url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder={r.placeholder} required />
+      <button class="btn" type="submit">{r.check}</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .check {
+    padding-block: clamp(40px, 6vw, 80px) clamp(72px, 9vw, 128px);
+  }
+  .in {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  .t {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .d {
+    max-width: 52ch;
+    color: var(--dark-muted);
+    font-size: 1.0625rem;
+    text-wrap: balance;
+  }
+  .ask {
+    display: flex;
+    gap: 10px;
+    width: min(620px, 100%);
+    margin-top: 14px;
+    padding: 8px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.06);
+    transition: border-color 0.2s;
+  }
+  .ask:focus-within {
+    border-color: var(--link-dark);
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 18px;
+    border: 0;
+    background: none;
+    color: var(--on-dark);
+    font: inherit;
+    font-size: 1.0625rem;
+    outline: none;
+  }
+  input::placeholder {
+    color: var(--dark-muted);
+  }
+  @media (max-width: 520px) {
+    .ask { flex-direction: column; border-radius: 26px; }
+    input { min-height: 46px; text-align: center; }
+    .btn { width: 100%; }
+  }
+</style>

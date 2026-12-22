@@ -5,7 +5,7 @@
       "desc": "Wiele rynków, języków i zespołów, na każdym CMS-ie: od WordPressa, przez Sitecore i Adobe Experience Manager, po systemy autorskie. Pilnuję hreflangów i wpisuję SEO w procesy firmy, żeby poprawki naprawdę trafiały na produkcję.",
       "tags": [
         "Hreflang",
-        "Wiele rynków",
+        "130+ rynków",
         "Każdy CMS",
         "Procesy wdrożeń"
       ]
@@ -14,7 +14,7 @@
     "metaDescription": "SEO dla marek enterprise i serwisów wielojęzycznych: hreflang, struktura rynków, Sitecore, AEM, WordPress i systemy autorskie, praca z zespołami IT.",
     "eyebrow": "Enterprise i SEO międzynarodowe",
     "title": "Jedna marka, wiele rynków. Zero chaosu w wynikach.",
-    "lead": "Przy wielu rynkach i językach SEO to przede wszystkim proces: hreflang, szablony, wydania i ludzie w różnych zespołach. Pracuję w takim środowisku na co dzień, na różnych platformach: WordPress, Sitecore, Adobe Experience Manager i systemy autorskie.",
+    "lead": "Przy wielu rynkach i językach SEO to przede wszystkim proces: hreflang, szablony, wydania i ludzie w różnych zespołach. Pracuję w takim środowisku na co dzień, na różnych platformach: WordPressie, Sitecore, Adobe Experience Manager i systemach autorskich.",
     "painTitle": "Brzmi znajomo?",
     "pains": [
       "Google pokazuje użytkownikom w Niemczech wersję brytyjską albo odwrotnie.",
@@ -32,7 +32,7 @@
       },
       {
         "t": "Strategię struktury rynków",
-        "d": "Domeny, subdomeny czy katalogi, oraz jak to wpływa na SEO, utrzymanie i koszty."
+        "d": "Domeny, subdomeny czy katalogi oraz to, jak ten wybór wpływa na SEO, utrzymanie i koszty."
       },
       {
         "t": "Wytyczne SEO dla Twojego CMS-a",
@@ -84,7 +84,7 @@
     "forNo": [
       "Firmy działające na jednym rynku, w jednym języku"
     ],
-    "proof": "Od 2019 roku pracuję przy serwisach międzynarodowych marek: w IG, potem w Accenture Song (strategie Technical SEO dla odbiorców międzynarodowych), dziś w Philip Morris International. Na różnych platformach: WordPress, Sitecore, Adobe Experience Manager i systemy autorskie.",
+    "proof": "Dziś zarządzam SEO na ponad 130 rynkach w Philip Morris International. Wcześniej pracowałem przy serwisach międzynarodowych marek w IG i w Accenture Song (strategie Technical SEO dla odbiorców międzynarodowych). Na różnych platformach: WordPress, Sitecore, Adobe Experience Manager i systemy autorskie.",
     "faq": [
       {
         "q": "Czy pracujesz z naszą agencją i programistami?",
@@ -92,7 +92,7 @@
       },
       {
         "q": "Na jakich CMS-ach pracujesz?",
-        "a": "Na różnych: WordPress, Sitecore, Adobe Experience Manager i systemy autorskie, a w e-commerce na platformach sklepowych. Zasady SEO międzynarodowego są wspólne, różni się konfiguracja, a tę dopasowuję do Twojego systemu."
+        "a": "Na różnych: WordPressie, Sitecore, Adobe Experience Manager i systemach autorskich, a w e-commerce na platformach sklepowych. Zasady SEO międzynarodowego są wspólne, różni się konfiguracja, a tę dopasowuję do Twojego systemu."
       },
       {
         "q": "W jakich językach pracujesz?",
@@ -106,7 +106,7 @@
       "desc": "Multiple markets, languages and teams, on any CMS: from WordPress through Sitecore and Adobe Experience Manager to custom builds. I keep hreflang in order and build SEO into your processes so fixes actually reach production.",
       "tags": [
         "Hreflang",
-        "Multi-market",
+        "130+ markets",
         "Any CMS",
         "Release processes"
       ]
@@ -119,7 +119,7 @@
     "painTitle": "Sound familiar?",
     "pains": [
       "Google shows German users the UK version, or the other way round.",
-      "Hreflang is in place, but Search Console shows errors and nobody knows which matter.",
+      "Hreflang is in place, but a crawl shows hundreds of errors and nobody knows which matter.",
       "Every market does SEO its own way and results can’t be compared.",
       "SEO fixes wait months in the release queue.",
       "A global template breaks local pages that used to rank well.",
@@ -141,7 +141,7 @@
       },
       {
         "t": "Standards for markets and agencies",
-        "d": "One set of SEO rules across markets, so results are comparable and scalable."
+        "d": "One set of SEO rules across markets, so results are comparable and good solutions can be reused."
       },
       {
         "t": "SEO in the release process",
@@ -161,12 +161,12 @@
       },
       {
         "t": "Audit",
-        "when": "Week 1–3",
+        "when": "Weeks 1–3",
         "d": "Hreflang, canonicals, templates and CMS configuration on representative markets."
       },
       {
         "t": "Standards",
-        "when": "Week 3–4",
+        "when": "Weeks 3–4",
         "d": "Guidelines and SEO acceptance criteria for teams and agencies."
       },
       {
@@ -185,7 +185,7 @@
     "forNo": [
       "Single-market, single-language businesses"
     ],
-    "proof": "Since 2019 I have worked on international brand sites: at IG, then at Accenture Song (technical SEO strategy for international audiences), and today at Philip Morris International. Across platforms: WordPress, Sitecore, Adobe Experience Manager and custom builds.",
+    "proof": "Today I manage SEO across more than 130 markets at Philip Morris International. Before that I worked on international brand sites at IG and Accenture Song (technical SEO strategy for international audiences). Across platforms: WordPress, Sitecore, Adobe Experience Manager and custom builds.",
     "faq": [
       {
         "q": "Will you work with our agency and dev team?",

@@ -51,7 +51,7 @@ const c = t.compare;
     padding-bottom: 18px;
     font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
     font-weight: 700;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.02em;
     line-height: 1.1;
   }
   .cols .ai {
@@ -59,7 +59,7 @@ const c = t.compare;
     padding-bottom: 0.06em;
   }
   .them-h {
-    color: #aeaeb2;
+    color: var(--faint);
   }
   .row {
     align-items: baseline;
@@ -75,7 +75,7 @@ const c = t.compare;
     margin: 0;
     font-size: clamp(1.25rem, 1.02rem + 0.9vw, 1.875rem);
     line-height: 1.22;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.014em;
     text-wrap: balance;
   }
   /* column name repeated per row: only shown on phones, where the header row is hidden */
@@ -88,7 +88,7 @@ const c = t.compare;
   }
   .them {
     font-weight: 500;
-    color: #aeaeb2;
+    color: var(--faint);
   }
   /* the strike is a drawn line, so it can sweep across */
   s {
@@ -115,7 +115,7 @@ const c = t.compare;
       transition: background-size 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
     }
     :global(.js) .row.hit .me { color: var(--ink); }
-    :global(.js) .row.hit .them { color: #aeaeb2; }
+    :global(.js) .row.hit .them { color: var(--faint); }
     :global(.js) .row.hit s { background-size: 100% 2px; }
   }
 
@@ -131,9 +131,9 @@ const c = t.compare;
       margin-bottom: 2px;
       font-size: 0.8125rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.005em;
     }
-    .them .ml { color: #aeaeb2; }
+    .them .ml { color: var(--faint); }
     .them { font-size: 1.125rem; }
   }
 </style>
