@@ -12,49 +12,53 @@ const altHref = Astro.props.altHref ?? alt.path;
 // pages without their own contact form pass the homepage form here
 const contactHref = Astro.props.contactHref ?? `#${t.ids.contact}`;
 const year = new Date().getFullYear();
+const cols = [
+  { name: ui[lang].services, links: services.map((p) => [`${ui[lang].base}${p[lang].slug}/`, p[lang].name]) },
+  { name: t.nav.guides, links: [...guides.map((g) => [g[lang].path, g[lang].title]), [pageRoutes.guides[lang], t.guidesUi.all]] },
+  {
+    name: t.nav.tools,
+    links: [
+      [pageRoutes.aiReady[lang], aiReady[lang].title],
+      [pageRoutes.robotsTool[lang], robotsTool[lang].title],
+      [pageRoutes.robotsGen[lang], robotsGen[lang].title],
+      [pageRoutes.hreflangTool[lang], hreflangTool[lang].title],
+      [pageRoutes.mcpServer[lang], mcpServer[lang].title],
+    ],
+  },
+  {
+    name: t.nav.about,
+    links: [
+      [pageRoutes.about[lang], site.name],
+      [`${t.path}#${t.ids.experience}`, t.nav.experience],
+      [`${t.path}#${t.ids.process}`, t.nav.process],
+      [`${t.path}#${t.ids.faq}`, t.nav.faq],
+      [contactHref, t.nav.contact],
+    ],
+  },
+];
 ---
 
 <footer class="foot">
   <div class="wrap wrap--wide">
-    <div class="cols">
-      <div>
-        <p class="ch">{ui[lang].services}</p>
-        <ul>{services.map((p) => <li><a href={`${ui[lang].base}${p[lang].slug}/`}>{p[lang].name}</a></li>)}</ul>
-      </div>
-      <div>
-        <p class="ch"><a href={pageRoutes.guides[lang]}>{t.nav.guides}</a></p>
-        <ul>
-          {guides.map((g) => <li><a href={g[lang].path}>{g[lang].title}</a></li>)}
-          <li><a href={pageRoutes.guides[lang]}>{t.guidesUi.all}</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="ch">{t.nav.tools}</p>
-        <ul>
-          <li><a href={pageRoutes.aiReady[lang]}>{aiReady[lang].title}</a></li>
-          <li><a href={pageRoutes.robotsTool[lang]}>{robotsTool[lang].title}</a></li>
-          <li><a href={pageRoutes.robotsGen[lang]}>{robotsGen[lang].title}</a></li>
-          <li><a href={pageRoutes.hreflangTool[lang]}>{hreflangTool[lang].title}</a></li>
-          <li><a href={pageRoutes.mcpServer[lang]}>{mcpServer[lang].title}</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="ch">{site.name}</p>
-        <ul>
-          <li><a href={pageRoutes.about[lang]}>{t.nav.about}</a></li>
-          <li><a href={`${t.path}#${t.ids.experience}`}>{t.nav.experience}</a></li>
-          <li><a href={`${t.path}#${t.ids.process}`}>{t.nav.process}</a></li>
-          <li><a href={`${t.path}#${t.ids.faq}`}>{t.nav.faq}</a></li>
-          <li><a href={contactHref}>{t.nav.contact}</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="note">{t.footer.built}</p>
-    <div class="row">
-      <span>Copyright © {year} {site.name}. {t.footer.rights}</span>
-      <nav aria-label={lang === 'pl' ? 'Stopka' : 'Footer'}>
+    <div class="brand">
+      <p class="name">{site.name}<span>Technical SEO &amp; AI Search</span></p>
+      <p class="reach">
         <a href={`mailto:${site.email}`}>{site.email}</a>
         {site.linkedin && <a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>}
+      </p>
+    </div>
+    {/* open in the HTML, so every link works without JavaScript; the script below folds the lists on phones */}
+    <div class="cols" data-foot-cols>
+      {cols.map((c) => (
+        <details open>
+          <summary>{c.name}</summary>
+          <ul>{c.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </details>
+      ))}
+    </div>
+    <div class="row">
+      <span>© {year} {site.name}</span>
+      <nav aria-label={lang === 'pl' ? 'Stopka' : 'Footer'}>
         <a href={t.privacy.path}>{t.privacy.label}</a>
         {(site.gtmId || site.ga4Id) && <a href="#" data-consent-open>{t.consent.settings}</a>}
         <a href={altHref} hreflang={alt.lang}>{t.nav.switchLabel}</a>
@@ -64,72 +68,169 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
+<script is:inline>
+  // runs while the page is parsed, so the page height does not jump later
+  (function () {
+    var phone = matchMedia('(max-width: 759px)');
+    function fold() {
+      document.querySelectorAll('[data-foot-cols] details').forEach(function (d) {
+        d.open = !phone.matches;
+        d.firstElementChild.tabIndex = phone.matches ? 0 : -1;
+      });
+    }
+    fold();
+    phone.addEventListener('change', fold);
+  })();
+</script>
+
 <style>
   .foot {
-    background: var(--gray);
-    padding-block: 18px 22px;
-    color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: -0.005em;
+    background: var(--dark);
+    color: var(--dark-muted);
+    padding-block: 56px 28px;
+    font-size: 0.9375rem;
   }
-  .cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 24px 48px;
-    padding: 14px 0 22px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 14px;
+  .foot a {
+    color: var(--on-dark-2);
   }
-  .cols .ch a {
-    min-height: 0;
-    padding-block: 0;
-    color: inherit;
-  }
-  .ch a:hover {
+  .foot a:hover {
+    color: #fff;
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
-  .ch {
-    color: var(--ink);
+  .foot :focus-visible {
+    outline: 2px solid var(--link-dark);
+    outline-offset: 3px;
+  }
+  .brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px 40px;
+    padding-bottom: 36px;
+  }
+  .name {
+    color: #fff;
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .name span {
+    display: block;
+    color: var(--dark-muted);
+  }
+  .reach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    font-size: 1.0625rem;
     font-weight: 600;
-    margin-bottom: 8px;
   }
-  .cols a {
-    display: inline-block;
-    padding-block: 3px;
-    min-height: 24px;
-    color: var(--ink-2);
+  .reach a {
+    padding-block: 8px;
   }
-  .cols a:hover {
-    text-decoration: underline;
+  summary {
+    list-style: none;
+    color: #fff;
+    font-weight: 600;
   }
-  .note {
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
+  summary::-webkit-details-marker {
+    display: none;
   }
   .row {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px 32px;
-    padding-top: 14px;
+    padding-top: 22px;
+    border-top: 1px solid var(--dark-line);
+    font-size: 0.875rem;
   }
   nav {
     display: flex;
     flex-wrap: wrap;
+    gap: 0 24px;
   }
-  nav a {
-    display: inline-block;
-    min-height: 24px;
-    line-height: 24px;
-    color: var(--ink-2);
-    padding: 0 10px;
-    border-left: 1px solid var(--line);
+  @media (min-width: 760px) {
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px 40px;
+      padding: 36px 0 44px;
+      border-top: 1px solid var(--dark-line);
+    }
+    summary {
+      pointer-events: none;
+      margin-bottom: 10px;
+    }
+    .cols a {
+      display: inline-block;
+      padding-block: 4px;
+      line-height: 1.4;
+    }
   }
-  nav a:first-child {
-    padding-left: 0;
-    border-left: 0;
+  @media (min-width: 1000px) {
+    .cols {
+      grid-template-columns: 1.1fr 1.7fr 1.2fr 0.7fr;
+    }
   }
-  nav a:hover {
-    text-decoration: underline;
+  @media (max-width: 759px) {
+    .foot {
+      padding-block: 44px 24px;
+    }
+    .brand {
+      padding-bottom: 28px;
+    }
+    .reach {
+      flex-direction: column;
+    }
+    details {
+      border-top: 1px solid var(--dark-line);
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      font-size: 1.125rem;
+      cursor: pointer;
+    }
+    summary::after {
+      content: '';
+      width: 9px;
+      height: 9px;
+      margin: -5px 4px 0 0;
+      border: solid var(--dark-muted);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform 0.25s var(--ease-out);
+    }
+    details[open] summary::after {
+      margin-top: 5px;
+      transform: rotate(225deg);
+    }
+    details ul {
+      padding-bottom: 16px;
+    }
+    .cols a {
+      display: block;
+      padding-block: 10px;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+    .row {
+      flex-direction: column-reverse;
+      padding-top: 14px;
+    }
+    nav a {
+      padding-block: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary::after {
+      transition: none;
+    }
   }
 </style>

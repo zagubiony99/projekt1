@@ -778,14 +778,8 @@ content:
       label: Stopka
       type: object
       fields:
-      - name: rights
-        label: Prawa zastrzeżone
-        type: string
       - name: top
         label: Link „do góry”
-        type: string
-      - name: built
-        label: Dopisek techniczny
         type: string
     - name: skip
       label: Link „przejdź do treści” (dla klawiatury)
@@ -1508,14 +1502,8 @@ content:
       label: Stopka
       type: object
       fields:
-      - name: rights
-        label: Prawa zastrzeżone
-        type: string
       - name: top
         label: Link „do góry”
-        type: string
-      - name: built
-        label: Dopisek techniczny
         type: string
     - name: skip
       label: Link „przejdź do treści” (dla klawiatury)
