@@ -51,8 +51,8 @@ const { label, eager = false } = Astro.props;
     .logo:hover :global(.mono) { opacity: 0; }
   }
   @media (max-width: 600px) {
-    /* one row on phones: logos shrink instead of leaving the last one alone */
-    ul { flex-wrap: nowrap; gap: clamp(10px, 4vw, 18px); }
-    .logo { flex: 0 1 calc(var(--w) * 0.7); min-width: 0; }
+    /* two balanced rows on phones */
+    ul { max-width: 350px; margin-inline: auto; gap: 14px 20px; }
+    .logo { width: calc(var(--w) * 0.76); }
   }
 </style>

@@ -4,17 +4,16 @@ import Portrait from './Portrait.astro';
 import { pageRoutes } from '../data/routes';
 import { Image } from 'astro:assets';
 import { logos } from '../data/logos';
+import { site } from '../config';
 interface Props { lang: Lang; more?: boolean }
 const t = getDict(Astro.props.lang);
 const e = t.experience;
 // Big sticky years: an open-ended range reads better (and fits) as "Since 2026"
-// Company mark: the brand logo when we have one (Accenture, IG), the initials for a long name (PMI),
-// otherwise a small neutral glyph. PMI has no logo on purpose (current employer).
+// Company mark: the brand logo when we have one (PMI, Accenture, IG), "SEO" for the unnamed agency,
+// otherwise the owner's own initials (self-employed, own project).
 const logoFor = (org: string) => logos.find((l) => org.toLowerCase().startsWith(l.name.toLowerCase()));
-const initials = (org: string) => {
-  const caps = org.split(/\s+/).filter((w) => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w));
-  return caps.length >= 3 ? caps.map((w) => w[0]).join('') : '';
-};
+const own = site.name.split(' ').map((w) => w[0]).join('');
+const neutral = (org: string) => (/^(agencja|seo agency)/i.test(org) ? 'SEO' : own);
 const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/i, Astro.props.lang === 'pl' ? 'Od $1' : 'Since $1');
 ---
 
@@ -40,11 +39,9 @@ const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/
             <div class:list={['slide', { on: i === 0 }]} data-slide>
               <span class:list={['mark', 'mk-lg', { logo: !!logoFor(it.org) }]} aria-hidden="true">
                 {logoFor(it.org) ? (
-                  <Image src={logoFor(it.org)!.color} alt="" height={112} width={Math.round(112 * logoFor(it.org)!.color.width / logoFor(it.org)!.color.height)} />
-                ) : initials(it.org) ? (
-                  <b>{initials(it.org)}</b>
+                  <Image src={logoFor(it.org)!.mark} alt="" height={112} width={Math.round(112 * logoFor(it.org)!.mark.width / logoFor(it.org)!.mark.height)} />
                 ) : (
-                  <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" /></svg>
+                  <b>{neutral(it.org)}</b>
                 )}
               </span>
               <p class="yr">{big(it.when)}</p>
@@ -62,11 +59,9 @@ const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/
             <div class="jhead">
               <span class:list={['mark', 'mk-sm', { logo: !!logoFor(it.org) }]} aria-hidden="true">
                 {logoFor(it.org) ? (
-                  <Image src={logoFor(it.org)!.color} alt="" height={60} width={Math.round(60 * logoFor(it.org)!.color.width / logoFor(it.org)!.color.height)} />
-                ) : initials(it.org) ? (
-                  <b>{initials(it.org)}</b>
+                  <Image src={logoFor(it.org)!.mark} alt="" height={60} width={Math.round(60 * logoFor(it.org)!.mark.width / logoFor(it.org)!.mark.height)} />
                 ) : (
-                  <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" /></svg>
+                  <b>{neutral(it.org)}</b>
                 )}
               </span>
               <div>
@@ -156,14 +151,7 @@ const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/
   .mark b {
     font-weight: 700;
     letter-spacing: -0.01em;
-    background: var(--ai);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .mark svg {
-    width: 44%;
-    fill: var(--a2);
+    color: var(--ink);
   }
   .mk-lg {
     width: 88px;
@@ -210,10 +198,7 @@ const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1;
-    background: var(--ai);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--ink);
     padding-bottom: 0.08em;
     font-variant-numeric: tabular-nums;
   }
@@ -292,13 +277,6 @@ const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/
   .desc {
     margin-top: 10px;
     color: var(--muted);
-  }
-  .hl .jorg {
-    background: var(--ai);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    display: inline-block;
   }
   .hl .desc {
     color: var(--ink);

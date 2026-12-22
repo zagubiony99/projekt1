@@ -66,6 +66,7 @@ const pl = !Astro.url.pathname.startsWith('/en/');
   .top {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* see Hero.astro */
     justify-items: center;
     text-align: center;
     gap: 20px;

@@ -90,8 +90,14 @@ W CMS (**Ustawienia i kontakt**) albo w `content/site.json`:
 - `bookingUrl`: link do Cal.com lub Calendly. Pod formularzem pojawi się „Wolisz od razu wybrać termin?”.
 - Po udanej wysyłce strona wysyła zdarzenie `generate_lead` do `dataLayer`, jeśli podłączysz Google Tag Managera.
 
+## Zgłaszanie stron do wyszukiwarek
+
+- **Bing i inne (IndexNow):** po większej zmianie na żywej stronie uruchom `node scripts/indexnow.mjs`. Plik z kluczem leży w `public/`.
+- **Google:** Search Console → Mapy witryn → `https://maciejzieciak.com/sitemap-index.xml`.
+
 ## Pomiar i reklamy
 
+- `ga4Id` (CMS: Ustawienia i kontakt → Google Analytics 4) to najprostsza opcja: sam GA4, bez Tag Managera. Skrypt Google wczytuje się dopiero po zgodzie w banerze. Zdarzenia `generate_lead`, `book_call_click` i `email_click` trafiają prosto do GA4. Pole jest pomijane, gdy ustawiony jest `gtmId`.
 - `gtmId` (CMS: Ustawienia i kontakt → Google Tag Manager ID) włącza Google Tag Managera z Consent Mode v2, baner zgody (PL/EN) i link „Ustawienia cookies” w stopce. Puste = brak GTM, brak banera, brak cookies.
 - Polityka prywatności: `/polityka-prywatnosci/` i `/en/privacy-policy/` (`src/components/Privacy.astro`). Przed startem reklam warto ją uzupełnić o dane firmy i dać do przejrzenia prawnikowi.
 - Kampanie Google Ads i LinkedIn Ads, konfiguracja GTM krok po kroku i plan optymalizacji: [`marketing/README.md`](marketing/README.md).

@@ -17,14 +17,14 @@ const c = t.compare;
     <div class="vs">
       <div class="cols" aria-hidden="true">
         <span></span>
-        <span class="ai">{c.me}</span>
+        <span>{c.me}</span>
         <span class="them-h">{c.them}</span>
       </div>
       <dl>
         {c.rows.map((r) => (
           <div class="row" data-vs>
             <dt>{r.k}</dt>
-            <dd class="me"><span class="ml ai">{c.me}</span><span class="sr-only">: </span>{r.me}</dd>
+            <dd class="me"><span class="ml">{c.me}</span><span class="sr-only">: </span>{r.me}</dd>
             <dd class="them"><span class="ml">{c.them}</span><span class="sr-only">: </span><s>{r.them}</s></dd>
           </div>
         ))}

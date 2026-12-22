@@ -174,6 +174,28 @@ const jsonLd = {
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtmId);
       </script>
     )}
+    {site.ga4Id && (
+      <script is:inline define:vars={{ ga4Id: site.ga4Id }}>
+        // GA4 without Tag Manager: nothing is loaded from Google until the visitor accepts.
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+        window.mzAnalytics = function (granted) {
+          gtag('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });
+          window['ga-disable-' + ga4Id] = !granted;
+          if (!granted) document.cookie.split('; ').forEach(function (c) { if (c.indexOf('_ga') === 0) document.cookie = c.split('=')[0] + '=; Max-Age=0; path=/; domain=' + location.hostname.replace(/^www\./, ''); });
+          if (!granted || window.mzGa4) return;
+          window.mzGa4 = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+          document.head.appendChild(s);
+          gtag('js', new Date());
+          gtag('config', ga4Id);
+        };
+        try { if (localStorage.getItem('mz-consent') === 'granted') window.mzAnalytics(true); } catch (e) {}
+      </script>
+    )}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
@@ -182,6 +204,6 @@ const jsonLd = {
     )}
     <a class="skip" href="#main">{t.skip}</a>
     <slot />
-    {site.gtmId && <Consent lang={lang} />}
+    {(site.gtmId || site.ga4Id) && <Consent lang={lang} />}
   </body>
 </html>

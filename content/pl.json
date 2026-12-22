@@ -81,11 +81,11 @@
     "label": "Dlaczego teraz",
     "parts": [
       {
-        "t": "Twoi klienci nie szukają już tylko w Google. Pytają ChatGPT, Perplexity i AI Overviews. Liczy się jedno: ",
+        "t": "Część Twoich klientów pyta dziś ChatGPT albo Perplexity, zanim wejdzie do Google. Sprawdzam, ",
         "mark": false
       },
       {
-        "t": "czy w odpowiedzi pada nazwa Twojej firmy?",
+        "t": "czy w odpowiedzi pada nazwa Twojej firmy.",
         "mark": true
       }
     ]
@@ -142,7 +142,7 @@
   },
   "compare": {
     "label": "Dlaczego konsultant, a nie agencja",
-    "title": "Twoim projektem zajmuje się ekspert. Od początku do końca.",
+    "title": "Od audytu po wdrożenie rozmawiasz z jedną osobą.",
     "me": "Ze mną",
     "them": "Typowa agencja",
     "rows": [
@@ -484,6 +484,7 @@
   },
   "consent": {
     "text": "Używam plików cookies do analityki i mierzenia skuteczności reklam. Włączę je tylko za Twoją zgodą.",
+    "textAnalytics": "Używam plików cookies do statystyk odwiedzin (Google Analytics). Włączę je tylko za Twoją zgodą.",
     "accept": "Akceptuję",
     "reject": "Tylko niezbędne",
     "more": "Polityka prywatności",

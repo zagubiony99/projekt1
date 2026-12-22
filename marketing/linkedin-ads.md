@@ -181,7 +181,7 @@ Linki docelowe: `https://maciejzieciak.com/uslugi/<slug>/` + UTM.
   > Jedna marka, kilkanaście rynków i strony, które konkurują ze sobą w Google?
   >
   > Porządkuję hreflang, strukturę domen i procesy wdrożeń w organizacjach, w których SEO dotyka wielu zespołów.
-- **Nagłówek:** Jedna marka, wiele rynków. Zero chaosu w wynikach
+- **Nagłówek:** SEO dla marki na wielu rynkach
 
 **B**
 
@@ -199,7 +199,7 @@ Linki docelowe: `https://maciejzieciak.com/uslugi/<slug>/` + UTM.
   > Planujesz nową stronę, zmianę CMS-u albo domeny?
   >
   > Większość spadków ruchu po migracji da się przewidzieć i im zapobiec. Plan przekierowań, testy na stagingu, kontrola w dniu startu i monitoring po nim.
-- **Nagłówek:** Nowa strona. Ten sam ruch. Albo większy
+- **Nagłówek:** Migracja strony bez utraty ruchu z Google
 
 **B**
 

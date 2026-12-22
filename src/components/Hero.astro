@@ -67,6 +67,8 @@ const b = words(h.titleB);
   .top {
     position: relative;
     display: grid;
+    /* never wider than the screen: Safari would let a wide child stretch an auto column */
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
     gap: 22px;

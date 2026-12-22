@@ -1,4 +1,5 @@
 ---
+import { site } from '../config';
 import { getDict, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const t = getDict(Astro.props.lang);
@@ -6,7 +7,7 @@ const c = t.consent;
 ---
 
 <div class="consent" data-consent hidden role="dialog" aria-live="polite" aria-label={c.settings}>
-  <p>{c.text} <a href={t.privacy.path}>{c.more}</a></p>
+  <p>{site.gtmId ? c.text : c.textAnalytics} <a href={t.privacy.path}>{c.more}</a></p>
   <div class="btns">
     <button type="button" class="ghost" data-consent-reject>{c.reject}</button>
     <button type="button" class="btn" data-consent-accept>{c.accept}</button>
@@ -19,6 +20,8 @@ const c = t.consent;
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const save = (v: string) => { try { localStorage.setItem(KEY, v); } catch {} };
   const apply = (granted: boolean) => {
+    // GA4 without Tag Manager only ever gets the analytics consent
+    if ((window as any).mzAnalytics) return (window as any).mzAnalytics(granted);
     const v = granted ? 'granted' : 'denied';
     (window as any).gtag?.('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
     (window as any).dataLayer?.push({ event: 'consent_update', consent: v });

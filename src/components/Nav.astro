@@ -147,11 +147,18 @@ const here = Astro.url.pathname;
     color: var(--ink);
   }
   .sheet {
-    position: fixed;
-    inset: 52px 0 0;
+    /* Hangs under the bar with its own height. Not position: fixed: the bar's backdrop-filter
+       makes it the containing block, so "bottom: 0" would mean the bar's bottom and a height of 0. */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100vh - 52px);
+    height: calc(100dvh - 52px);
     background: var(--white);
     color: var(--ink);
     overflow: auto;
+    overscroll-behavior: contain;
   }
   .sheet__in {
     display: grid;
@@ -173,5 +180,12 @@ const here = Astro.url.pathname;
     .links { display: none; }
     .burger { display: block; }
     .end { gap: 12px; }
+  }
+  /* the smallest phones (320px) */
+  @media (max-width: 350px) {
+    .bar { gap: 12px; }
+    .end { gap: 6px; }
+    .logo { font-size: 1.125rem; }
+    .cta { padding-inline: 10px; }
   }
 </style>

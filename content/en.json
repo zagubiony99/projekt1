@@ -81,11 +81,11 @@
     "label": "Why now",
     "parts": [
       {
-        "t": "Google is no longer the only place your customers search. They ask ChatGPT, Perplexity and AI Overviews. The question is: ",
+        "t": "Some of your customers now ask ChatGPT or Perplexity before they open Google. I check ",
         "mark": false
       },
       {
-        "t": "is your website in the answer?",
+        "t": "whether the answer mentions your company.",
         "mark": true
       }
     ]
@@ -142,7 +142,7 @@
   },
   "compare": {
     "label": "Why a consultant, not an agency",
-    "title": "A senior on your project. From day one.",
+    "title": "One person to talk to, from audit to release.",
     "me": "With me",
     "them": "Typical agency",
     "rows": [
@@ -484,6 +484,7 @@
   },
   "consent": {
     "text": "I use cookies for analytics and to measure ad performance. They are only switched on with your consent.",
+    "textAnalytics": "I use cookies for visitor statistics (Google Analytics). They are only switched on with your consent.",
     "accept": "Accept",
     "reject": "Essential only",
     "more": "Privacy policy",

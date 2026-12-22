@@ -42,6 +42,7 @@ const t = getDict(Astro.props.lang);
     transform: none;
     pointer-events: auto;
   }
+  :global(html:has([data-burger][aria-expanded='true'])) .sticky-cta,
   :global(.consent-open) .sticky-cta {
     transform: translateY(140%);
   }
