@@ -263,6 +263,26 @@
       }
     ]
   },
+  "reviews": {
+    "label": "Testimonials",
+    "title": "What people I’ve worked with say.",
+    "items": [
+      {
+        "text": "I worked with Maciej for several years on SEO, technical SEO, CMS development and releases on large websites. He works well with developers, and I recommend him to any team that wants to bring SEO and development together.",
+        "name": "Adam Lasota",
+        "role": "Senior Web Developer",
+        "source": "",
+        "url": ""
+      },
+      {
+        "text": "I worked with Maciej when he was slowly starting his career in SEO. I saw his commitment to projects and his willingness to fight even the toughest projects. I'm very happy that Maciej in such a short time gained a lot of experience on big projects which he likes to share.",
+        "name": "Karol Wójcik",
+        "role": "Director of eSEO, PromoTraffic",
+        "source": "LinkedIn recommendation, April 2022",
+        "url": ""
+      }
+    ]
+  },
   "process": {
     "label": "Process",
     "title": "How I work",
