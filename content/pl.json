@@ -436,10 +436,6 @@
     "bodyUrl": "Strona",
     "orEmail": "Albo napisz bezpośrednio"
   },
-  "sticky": {
-    "text": "Bezpłatna konsultacja · 30 min",
-    "btn": "Umów"
-  },
   "serviceUi": {
     "home": "Strona główna",
     "services": "Usługi",

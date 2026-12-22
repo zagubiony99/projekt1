@@ -49,11 +49,11 @@ const r = robotsTool[lang];
     height: 100%;
     padding: 28px;
     border-radius: var(--r-lg);
-    background: var(--white);
+    background: var(--gray);
     transition: transform 0.5s var(--ease-out), box-shadow 0.4s var(--ease-out);
   }
-  :global(.section:not(.section--gray)) .gcards a {
-    background: var(--gray);
+  :global(.section--gray) .gcards a {
+    background: var(--white);
   }
   .gcards a:hover {
     transform: translateY(-4px);

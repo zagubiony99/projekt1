@@ -436,10 +436,6 @@
     "bodyUrl": "Website",
     "orEmail": "Or email me directly"
   },
-  "sticky": {
-    "text": "Free consultation · 30 min",
-    "btn": "Book"
-  },
   "serviceUi": {
     "home": "Home",
     "services": "Services",

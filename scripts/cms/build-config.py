@@ -222,7 +222,6 @@ COPY = [
         s('bodyUrl', 'E-mail: etykieta strony'),
         s('orEmail', 'Tekst „albo napisz bezpośrednio”'),
     ]),
-    obj('sticky', 'Pływający pasek na telefonie', [s('text', 'Tekst'), s('btn', 'Przycisk')]),
     obj('serviceUi', 'Podstrony usług: stałe napisy', [
         s('home', 'Okruszki: strona główna'),
         s('services', 'Okruszki: usługi'),

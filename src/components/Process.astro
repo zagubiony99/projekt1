@@ -163,6 +163,9 @@ const icons = [
     .stage { grid-template-columns: 1fr; gap: 8px; }
     .nums { height: 130px; }
     .nums li { place-items: center start; font-size: 8rem; }
+    /* the number and the text start on the left here, so the heading does too */
+    .head { text-align: left; justify-self: start; justify-items: start; margin-inline: 0; }
+    .track { margin-inline: 0; }
   }
   /* No-JS / reduced motion: show the steps as a plain list */
   :global(html:not(.js)) .proc { height: auto; }

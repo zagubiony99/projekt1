@@ -13,7 +13,7 @@ const f = t.faq;
     </header>
     <div class="items">
       {f.items.map((it, i) => (
-        <details class="q" name="faq" open={i === 0} data-acc data-reveal style={`--d:${i}`}>
+        <details class="q" name="faq" open={i === 0} data-acc data-reveal style={`--d:${Math.min(i, 2)}`}>
           <summary>
             <span>{it.q}</span>
             <span class="pm" aria-hidden="true"></span>
