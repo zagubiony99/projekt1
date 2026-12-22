@@ -155,7 +155,6 @@ curl -X POST http://localhost:8788/mcp -H 'Content-Type: application/json' \
   2. **Routing rules**: `hello@maciejzieciak.com` → `maciejzieciak.com@gmail.com`, potwierdź link z maila.
   3. Odpisywanie jako hello@: Gmail → Ustawienia → Konta → „Wyślij pocztę jako” → `hello@maciejzieciak.com`, serwer `smtp.gmail.com`, port 587, login: Twój Gmail, hasło: hasło aplikacji z konta Google (wymaga weryfikacji dwuetapowej).
 - [ ] Link do LinkedIn (pusty = ukryty)
-- [ ] Nazwa agencji z lat 2018–2019 (teraz: „Agencja SEO, Kraków”)
 - [ ] Potwierdzić, że wymienianie pracodawców (PMI, Accenture Song) na stronie jest OK
 - [ ] `formEndpoint` i `gtmId` (warunek startu kampanii, patrz `marketing/README.md`)
 - [ ] Dane firmy w polityce prywatności

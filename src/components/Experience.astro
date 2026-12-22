@@ -131,6 +131,8 @@ const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/
   /* company mark: logo tile, initials or a neutral glyph */
   .mark {
     display: grid;
+    /* fixed track: otherwise the row grows to the image's own height and the logo sits too low */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     flex: none;
     border-radius: 18px;
