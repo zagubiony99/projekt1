@@ -515,9 +515,7 @@
     "description": "How maciejzieciak.com handles your data: what the contact form collects, why, how long it is kept, which cookies are used and what your rights are."
   },
   "footer": {
-    "rights": "All rights reserved.",
-    "top": "Back to top",
-    "built": "Static HTML, self-hosted fonts, cookies only with your consent."
+    "top": "Back to top"
   },
   "skip": "Skip to content"
 }

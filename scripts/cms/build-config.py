@@ -270,7 +270,7 @@ COPY = [
         s('label', 'Tytuł strony'),
         t('description', 'Opis (meta description)', 'Do 155 znaków.'),
     ], 'Treść samej polityki jest w kodzie (src/components/Privacy.astro).'),
-    obj('footer', 'Stopka', [s('rights', 'Prawa zastrzeżone'), s('top', 'Link „do góry”'), s('built', 'Dopisek techniczny')]),
+    obj('footer', 'Stopka', [s('top', 'Link „do góry”')]),
     s('skip', 'Link „przejdź do treści” (dla klawiatury)'),
 ]
 
