@@ -13,6 +13,7 @@ import pmi from '../assets/logos/pmi.png';
 import pmiMono from '../assets/logos/pmi-mono.png';
 import pmiEmblem from '../assets/logos/pmi-emblem.png';
 import promotraffic from '../assets/logos/promotraffic.png';
+import promotrafficMark from '../assets/logos/promotraffic-mark.png';
 import promotrafficMono from '../assets/logos/promotraffic-mono.png';
 
 // Logos in the hero trust row. Each has a grey version (shown) and the brand colours (on hover).
@@ -35,5 +36,5 @@ export const logos = [
   make('Google Ads', googleAds, googleAdsMono, 1.15),
   make('Euvic', euvic, euvicMono, 0.8),
   make('Digitree', digitree, digitreeMono),
-  make('PromoTraffic', promotraffic, promotrafficMono, 1.1),
+  make('PromoTraffic', promotraffic, promotrafficMono, 1.1, promotrafficMark),
 ];
