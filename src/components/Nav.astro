@@ -65,6 +65,11 @@ const here = Astro.url.pathname;
   </div>
 </header>
 
+<script>
+  // every page has the menu, so the site script is loaded here, once
+  import '../scripts/main.ts';
+</script>
+
 <style>
   .nav {
     position: fixed;

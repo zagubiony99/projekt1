@@ -2,6 +2,34 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+/* ---------- Switching language in the menu keeps the place on the page ---------- */
+// Both versions have the same sections in the same order, so the place is saved as
+// "section number + how far into it" and found again on the other version.
+const PLACE = 'mz-lang-place';
+const marks = () => [...document.querySelectorAll<HTMLElement>('main section, main article h2')].map((el) => el.getBoundingClientRect().top + scrollY);
+const line = () => innerHeight * 0.3;
+const mainEnd = () => (document.querySelector('main')?.getBoundingClientRect().bottom ?? 0) + scrollY;
+document.querySelectorAll<HTMLAnchorElement>('[data-nav] a[hreflang]').forEach((a) => a.addEventListener('click', () => {
+  const tops = marks();
+  const y = scrollY + line();
+  const i = tops.findLastIndex((t) => t <= y);
+  if (scrollY < 80 || i < 0) return;
+  const end = tops[i + 1] ?? mainEnd();
+  try { sessionStorage.setItem(PLACE, JSON.stringify({ to: a.pathname, n: tops.length, i, f: clamp((y - tops[i]) / (end - tops[i] || 1)) })); } catch {}
+}));
+let backToPlace: (() => void) | undefined;
+try {
+  const saved = JSON.parse(sessionStorage.getItem(PLACE) ?? 'null');
+  sessionStorage.removeItem(PLACE);
+  if (saved?.to === location.pathname && saved.n === marks().length) {
+    backToPlace = () => {
+      const tops = marks();
+      const end = tops[saved.i + 1] ?? mainEnd();
+      window.scrollTo({ top: tops[saved.i] + saved.f * (end - tops[saved.i]) - line(), behavior: 'instant' as ScrollBehavior });
+    };
+  }
+} catch {}
+
 /* ---------- A new page starts at the top ---------- */
 // Some embeds (e.g. preview frames) carry the old scroll position over to the next page, so a
 // footer link would open the new page near its bottom. Back/forward keeps the browser's own
@@ -9,7 +37,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 try {
   const nav0 = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
   if (!location.hash && nav0?.type !== 'back_forward') {
-    const top = () => { if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); };
+    const top = backToPlace ?? (() => { if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); });
     top();
     window.addEventListener('load', top, { once: true });
     // a late restore by the embedding page lands after load: undo it once, unless the visitor already scrolled
