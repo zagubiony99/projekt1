@@ -168,6 +168,7 @@ COPY = [
             t('text', 'Treść opinii', 'Tylko słowa zatwierdzone przez tę osobę.'),
             s('name', 'Imię i nazwisko'),
             s('role', 'Stanowisko, firma'),
+            s('source', 'Źródło', 'Np. Rekomendacja z LinkedIna, kwiecień 2022. Puste = ukryte.'),
             s('url', 'Strona tej osoby', 'Pełny adres. Puste = bez linku.'),
         ], 'Pusta lista = sekcja się nie pokazuje.'),
     ]),

@@ -404,6 +404,10 @@ content:
         - name: role
           label: Stanowisko, firma
           type: string
+        - name: source
+          label: Źródło
+          type: string
+          description: Np. Rekomendacja z LinkedIna, kwiecień 2022. Puste = ukryte.
         - name: url
           label: Strona tej osoby
           type: string
@@ -1130,6 +1134,10 @@ content:
         - name: role
           label: Stanowisko, firma
           type: string
+        - name: source
+          label: Źródło
+          type: string
+          description: Np. Rekomendacja z LinkedIna, kwiecień 2022. Puste = ukryte.
         - name: url
           label: Strona tej osoby
           type: string

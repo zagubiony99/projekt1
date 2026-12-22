@@ -266,7 +266,22 @@
   "reviews": {
     "label": "Opinie",
     "title": "Co mówią ludzie, z którymi pracowałem.",
-    "items": []
+    "items": [
+      {
+        "text": "Z Maćkiem pracowałem kilka lat: przy SEO, technicznym SEO, rozbudowach CMS-ów i wdrożeniach na dużych serwisach. Dobrze współpracuje z developerami i polecam go każdemu zespołowi, który chce połączyć SEO z developmentem.",
+        "name": "Adam Lasota",
+        "role": "Senior Web Developer",
+        "source": "",
+        "url": ""
+      },
+      {
+        "text": "Pracowałem z Maciejem, gdy powoli zaczynał karierę w SEO. Widziałem jego zaangażowanie w projekty i gotowość do walki nawet z najtrudniejszymi z nich. Bardzo się cieszę, że w tak krótkim czasie zdobył dużo doświadczenia przy dużych projektach, którym chętnie się dzieli.",
+        "name": "Karol Wójcik",
+        "role": "Director of eSEO, PromoTraffic",
+        "source": "Rekomendacja z LinkedIna, kwiecień 2022, tłumaczenie z angielskiego",
+        "url": ""
+      }
+    ]
   },
   "process": {
     "label": "Proces",

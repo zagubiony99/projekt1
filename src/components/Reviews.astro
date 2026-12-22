@@ -3,7 +3,7 @@
 import { getDict, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const r = getDict(Astro.props.lang).reviews;
-interface Item { text: string; name: string; role?: string; url?: string }
+interface Item { text: string; name: string; role?: string; source?: string; url?: string }
 const list = ((r.items ?? []) as Item[]).filter((x) => x.text && x.name);
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ---
@@ -25,6 +25,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
                 <span>
                   <b>{x.url ? <a href={x.url} rel="noopener">{x.name}</a> : x.name}</b>
                   <span class="role">{x.role}</span>
+                  {x.source && <span class="src">{x.source}</span>}
                 </span>
               </figcaption>
             </figure>
@@ -83,6 +84,12 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
   .role {
     color: var(--ink-2);
     font-size: 0.9375rem;
+  }
+  .role, .src { display: block; }
+  .src {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 0.8125rem;
   }
   .ini {
     display: grid;
