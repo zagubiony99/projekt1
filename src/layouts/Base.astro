@@ -158,7 +158,7 @@ const jsonLd = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={t.guidesUi.metaTitle} href={`${pageRoutes.guides[lang]}rss.xml`} />
 
-    <script is:inline>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition){var h=document.documentElement;h.classList.add('vt');e.viewTransition.finished.finally(function(){h.classList.remove('vt')})}});</script>
+    <script is:inline>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition){var h=document.documentElement;h.classList.add('vt');e.viewTransition.finished.finally(function(){h.classList.remove('vt')}).catch(function(){})}});</script>
     {site.gtmId && (
       <script is:inline define:vars={{ gtmId: site.gtmId }}>
         // Consent Mode v2: everything denied until the visitor decides.
