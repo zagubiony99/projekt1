@@ -271,10 +271,12 @@ const cardIO = new IntersectionObserver(
     entries.forEach((e) => {
       if (e.isIntersecting) {
         e.target.classList.add('is-on');
+        // the next card is prepared off screen, so a swipe never lands on an empty picture
+        e.target.nextElementSibling?.classList.add('is-on');
         cardIO.unobserve(e.target);
       }
     }),
-  { threshold: 0.55 },
+  { threshold: 0.2 },
 );
 document.querySelectorAll('[data-card]').forEach((el) => (reduce ? el.classList.add('is-on') : cardIO.observe(el)));
 
