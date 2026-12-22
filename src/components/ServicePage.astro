@@ -6,7 +6,6 @@ import Base from '../layouts/Base.astro';
 import Nav from './Nav.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
-import StickyCta from './StickyCta.astro';
 import AiDemo from './AiDemo.astro';
 import Portrait from './Portrait.astro';
 import { site } from '../config';
@@ -320,7 +319,6 @@ const extraLd = [
     </section>
   </main>
   <Footer lang={lang} altHref={altPath} />
-  <StickyCta lang={lang} />
 </Base>
 
 
@@ -886,6 +884,21 @@ const extraLd = [
     max-width: 860px;
     margin: 28px auto 0;
     text-align: center;
+  }
+  /* long guide titles wrap on phones: keep them left-aligned with the arrow after the last word */
+  @media (max-width: 760px) {
+    .reads {
+      justify-items: start;
+      gap: 14px;
+      padding-inline: 28px;
+      text-align: left;
+    }
+    .reads .more {
+      display: inline;
+    }
+    .reads .more::after {
+      margin-left: 4px;
+    }
   }
 
   /* ---------- Other services ---------- */

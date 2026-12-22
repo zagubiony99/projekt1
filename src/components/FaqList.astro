@@ -22,6 +22,10 @@ const { items } = Astro.props;
   }
   .q {
     border-radius: var(--r);
+    background: var(--gray);
+  }
+  /* white cards only where the section behind them is not white */
+  :global(.section--gray) .q {
     background: var(--white);
   }
   summary {

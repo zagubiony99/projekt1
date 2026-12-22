@@ -366,22 +366,6 @@ if (finePointer && !reduce) {
   });
 }
 
-/* ---------- Sticky mobile CTA: visible after the hero, hidden over the contact form and the footer ---------- */
-// (over the footer it would cover the bottom links, e.g. "Back to top", and swallow their taps)
-const sticky = document.querySelector<HTMLElement>('[data-sticky]');
-if (sticky) {
-  let pastHero = false;
-  const covered = new Set<Element>();
-  const sync = () => sticky.classList.toggle('on', pastHero && covered.size === 0);
-  const heroEl = document.querySelector('[data-hero], .sv-hero');
-  if (heroEl) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe(heroEl);
-  const hideOver = new IntersectionObserver((entries) => {
-    entries.forEach((e) => (e.isIntersecting ? covered.add(e.target) : covered.delete(e.target)));
-    sync();
-  }, { threshold: 0.01 });
-  document.querySelectorAll('.contact, footer').forEach((el) => hideOver.observe(el));
-}
-
 /* ---------- Measurement: first-touch campaign source + click events for GTM or GA4 ---------- */
 const dl = ({ event, ...params }: Record<string, unknown>) => {
   const w = window as any;
@@ -390,13 +374,20 @@ const dl = ({ event, ...params }: Record<string, unknown>) => {
   (w.dataLayer ??= []).push({ event, ...params });
 };
 const SRC = 'mz-source';
+// The campaign source is kept between pages only after the visitor accepted analytics:
+// storing it on their device for marketing needs consent. Without consent it lasts for this page.
+let campaign = '';
 try {
   const q = new URLSearchParams(location.search);
   const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'li_fat_id'];
   const hit = keys.filter((k) => q.get(k)).map((k) => `${k}=${q.get(k)}`);
-  if (hit.length && !sessionStorage.getItem(SRC)) sessionStorage.setItem(SRC, [...hit, `landing=${location.pathname}`].join('; '));
+  if (hit.length) campaign = [...hit, `landing=${location.pathname}`].join('; ');
+  if (localStorage.getItem('mz-consent') === 'granted') {
+    campaign = sessionStorage.getItem(SRC) ?? campaign;
+    if (campaign) sessionStorage.setItem(SRC, campaign);
+  } else sessionStorage.removeItem(SRC);
 } catch {}
-const source = () => { try { return sessionStorage.getItem(SRC) ?? ''; } catch { return ''; } };
+const source = () => campaign;
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest?.('a');
   if (!a) return;

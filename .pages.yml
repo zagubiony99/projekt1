@@ -578,16 +578,6 @@ content:
       - name: orEmail
         label: Tekst „albo napisz bezpośrednio”
         type: string
-    - name: sticky
-      label: Pływający pasek na telefonie
-      type: object
-      fields:
-      - name: text
-        label: Tekst
-        type: string
-      - name: btn
-        label: Przycisk
-        type: string
     - name: serviceUi
       label: 'Podstrony usług: stałe napisy'
       type: object
@@ -1301,16 +1291,6 @@ content:
         type: string
       - name: orEmail
         label: Tekst „albo napisz bezpośrednio”
-        type: string
-    - name: sticky
-      label: Pływający pasek na telefonie
-      type: object
-      fields:
-      - name: text
-        label: Tekst
-        type: string
-      - name: btn
-        label: Przycisk
         type: string
     - name: serviceUi
       label: 'Podstrony usług: stałe napisy'

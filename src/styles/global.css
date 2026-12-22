@@ -282,16 +282,14 @@ button {
 .section--black .btn,
 [data-dark] .btn,
 aside.svc .btn,
-.featured .btn,
-.sticky-cta .btn {
+.featured .btn {
   background: var(--on-dark);
   color: var(--ink);
 }
 .section--black .btn:hover,
 [data-dark] .btn:hover,
 aside.svc .btn:hover,
-.featured .btn:hover,
-.sticky-cta .btn:hover {
+.featured .btn:hover {
   background: #fff;
 }
 .btn:active {

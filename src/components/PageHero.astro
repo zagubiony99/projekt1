@@ -79,8 +79,21 @@ const pl = !Astro.url.pathname.startsWith('/en/');
     font-size: 0.8125rem;
     color: var(--muted);
   }
+  .crumbs a {
+    padding-block: 4px;
+    margin-block: -4px;
+  }
   .crumbs a:hover {
     color: var(--ink);
+  }
+  /* on phones a long page title in the breadcrumb only repeats the heading below it */
+  @media (max-width: 760px) {
+    .crumbs [aria-current] {
+      max-width: 24ch;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
   h1 {
     display: grid;
