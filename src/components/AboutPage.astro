@@ -59,7 +59,7 @@ const extraLd = [
     <!-- Numbers -->
     <section class="section section--gray stats" aria-label={t.stats.label}>
       <div class="wrap wrap--wide">
-        <dl class="mini">
+        <dl class="mini" style={`--n:${t.stats.items.length}`}>
           {t.stats.items.map((st, i) => (
             <div data-reveal style={`--d:${i}`}>
               <dt>{st.k}</dt>
@@ -155,16 +155,17 @@ const extraLd = [
   }
   .mini {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
     gap: 24px;
   }
   .mini div {
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end; /* reversed column: this lines the numbers up at the top */
     gap: 6px;
   }
   .mini dd {
-    font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem);
+    font-size: clamp(2.125rem, 1.5rem + 1.3vw, 2.75rem);
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1;
@@ -241,6 +242,8 @@ const extraLd = [
   }
   @media (max-width: 1080px) {
     .mini, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* an odd last number takes the whole row instead of sitting alone on the left */
+    .mini div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   @media (max-width: 680px) {
     .cards, .groups { grid-template-columns: 1fr; }

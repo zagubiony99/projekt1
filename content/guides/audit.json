@@ -53,6 +53,24 @@
         "q": "Czy audyt z darmowego narzędzia wystarczy?",
         "a": "To dobry początek, ale narzędzie pokaże setki ostrzeżeń bez kontekstu. Wartość audytu to wybór kilku problemów, które naprawdę wpływają na ruch, i zamiana ich w konkretne zadania."
       }
+    ],
+    "sources": [
+      {
+        "label": "Google: podstawy SEO dla JavaScriptu",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+      },
+      {
+        "label": "Google: adresy kanoniczne",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      },
+      {
+        "label": "Google: czym jest crawl budget",
+        "url": "https://developers.google.com/search/blog/2017/01/what-crawl-budget-means-for-googlebot"
+      },
+      {
+        "label": "web.dev: Core Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      }
     ]
   },
   "en": {
@@ -106,6 +124,24 @@
       {
         "q": "Is an audit from a free tool enough?",
         "a": "It is a good start, but a tool shows hundreds of warnings without context. The value of an audit is picking the few issues that really affect traffic and turning them into concrete tasks."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: JavaScript SEO basics",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+      },
+      {
+        "label": "Google: canonical URLs",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      },
+      {
+        "label": "Google: what crawl budget means",
+        "url": "https://developers.google.com/search/blog/2017/01/what-crawl-budget-means-for-googlebot"
+      },
+      {
+        "label": "web.dev: Core Web Vitals",
+        "url": "https://web.dev/articles/vitals"
       }
     ]
   }

@@ -41,6 +41,20 @@
         "q": "Ile czasu zajmuje wdrożenie takiego procesu?",
         "a": "Podstawowe testy i alerty da się uruchomić szybko. Najwięcej czasu zajmuje dopisanie kryteriów SEO do sposobu, w jaki zespół pisze i odbiera zadania."
       }
+    ],
+    "sources": [
+      {
+        "label": "Google: podstawy SEO dla JavaScriptu",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+      },
+      {
+        "label": "Google: jak czytany jest robots.txt",
+        "url": "https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec"
+      },
+      {
+        "label": "Google: problemy z crawlowaniem",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors"
+      }
     ]
   },
   "en": {
@@ -82,6 +96,20 @@
       {
         "q": "How long does it take to set up such a process?",
         "a": "Basic tests and alerts can be up and running quickly. Most of the time goes into adding SEO criteria to the way the team writes and accepts tickets."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: JavaScript SEO basics",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+      },
+      {
+        "label": "Google: how robots.txt is interpreted",
+        "url": "https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec"
+      },
+      {
+        "label": "Google: troubleshooting crawling errors",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors"
       }
     ]
   }

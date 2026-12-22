@@ -101,7 +101,7 @@
       },
       {
         "q": "Czy MCP działa tylko w ChatGPT?",
-        "a": "Nie. MCP to otwarty standard i z serwera MCP mogą korzystać też inni asystenci AI, które go obsługują, na przykład Claude."
+        "a": "Nie. MCP to otwarty standard. Z tego samego serwera mogą korzystać też inni asystenci, na przykład Claude i Microsoft Copilot. W Copilot Studio podłączysz go do własnego agenta i udostępnisz zespołowi w Teams albo Microsoft 365 Copilot."
       }
     ]
   },
@@ -207,7 +207,7 @@
       },
       {
         "q": "Does MCP only work in ChatGPT?",
-        "a": "No. MCP is an open standard, and other assistants that support it, such as Claude, can use an MCP server too."
+        "a": "No. MCP is an open standard, so other assistants can use the same server, for example Claude and Microsoft Copilot. In Copilot Studio you can connect it to your own agent and share it with your team in Teams or Microsoft 365 Copilot."
       }
     ]
   }

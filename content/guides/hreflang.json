@@ -53,6 +53,20 @@
         "q": "HTML, nagłówek HTTP czy mapa witryny?",
         "a": "Wszystkie trzy działają. Przy dużej liczbie wersji językowych mapa witryny często jest najwygodniejsza, bo nie obciąża kodu każdej strony. Najważniejsze, żeby używać jednej metody konsekwentnie."
       }
+    ],
+    "sources": [
+      {
+        "label": "Google: wersje językowe stron",
+        "url": "https://developers.google.com/search/docs/specialty/international/localized-versions"
+      },
+      {
+        "label": "Google: serwisy wielojęzyczne i wieloregionalne",
+        "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
+      },
+      {
+        "label": "Google: jak działa x-default",
+        "url": "https://developers.google.com/search/blog/2023/05/x-default"
+      }
     ]
   },
   "en": {
@@ -106,6 +120,20 @@
       {
         "q": "HTML, HTTP header or sitemap?",
         "a": "All three work. With many language versions the sitemap is often the most convenient, because it keeps the markup of each page lighter. What matters most is using one method consistently."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: localized versions of your pages",
+        "url": "https://developers.google.com/search/docs/specialty/international/localized-versions"
+      },
+      {
+        "label": "Google: multi-regional and multilingual sites",
+        "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
+      },
+      {
+        "label": "Google: how x-default can help you",
+        "url": "https://developers.google.com/search/blog/2023/05/x-default"
       }
     ]
   }

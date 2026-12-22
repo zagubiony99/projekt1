@@ -4,6 +4,7 @@ import Nav from './Nav.astro';
 import Hero from './Hero.astro';
 import Statement from './Statement.astro';
 import Stage from './Stage.astro';
+import AiCheckBand from './AiCheckBand.astro';
 import Stats from './Stats.astro';
 import Services from './Services.astro';
 import Experience from './Experience.astro';
@@ -30,13 +31,14 @@ const toContact = `#${t.ids.contact}`;
   <Nav lang={lang} />
   <main id="main">
     <Hero lang={lang} />
+    <Services lang={lang} />
+    <Stats lang={lang} />
     <Statement lang={lang} />
     <Stage lang={lang} />
-    <Stats lang={lang} />
-    <Services lang={lang} />
-    <CtaBand {...t.bands.afterServices} href={toContact} />
+    <AiCheckBand lang={lang} />
     <Compare lang={lang} />
     <Experience lang={lang} more />
+    <CtaBand {...t.bands.afterServices} href={toContact} />
     <Process lang={lang} />
     <Engage lang={lang} />
     <Faq lang={lang} />

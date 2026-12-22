@@ -1,6 +1,6 @@
 {
   "published": "2026-10-19",
-  "updated": "2026-10-19",
+  "updated": "2026-12-22",
   "pl": {
     "metaTitle": "Boty AI w robots.txt: GPTBot, ClaudeBot i inne",
     "metaDescription": "Które boty AI blokować, a które wpuszczać? GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot i Google-Extended: do czego służą i jak je ustawić w robots.txt.",
@@ -25,7 +25,7 @@
       },
       {
         "h": "Najczęstsze błędy",
-        "body": "<ul><li><strong>Blokada na poziomie CDN albo WAF.</strong> robots.txt pozwala, ale firewall zwraca botom 403. Coraz więcej dostawców CDN, np. Cloudflare, ma osobne ustawienia dla botów AI. Sprawdź je, zanim zaczniesz poprawiać robots.txt.</li><li><strong>Treść dostępna tylko po JavaScripcie.</strong> Z dostępnych analiz wynika, że większość botów AI nie renderuje JavaScriptu. Jeśli opis produktu czy cena pojawiają się dopiero po wykonaniu skryptów, bot ich nie zobaczy.</li><li><strong>Blokada Google-Extended „żeby zniknąć z AI Overviews”.</strong> To nie działa: AI Overviews korzysta z Googlebota. Jeśli chcesz ograniczyć fragmenty, użyj <code>nosnippet</code> albo <code>max-snippet</code>, licząc się z wpływem na zwykłe wyniki.</li><li><strong>Literówki w nazwach botów</strong> i reguły wpisane między grupami, przez co trafiają nie tam, gdzie trzeba.</li><li><strong>robots.txt zwracający błąd 5xx.</strong> Przy błędzie serwera roboty zwykle traktują całą stronę jako zablokowaną, dopóki plik nie zacznie znowu działać.</li></ul>"
+        "body": "<ul><li><strong>Blokada na poziomie CDN albo WAF.</strong> robots.txt pozwala, ale firewall zwraca botom 403. Coraz więcej dostawców CDN, np. Cloudflare, ma osobne ustawienia dla botów AI. Sprawdź je, zanim zaczniesz poprawiać robots.txt.</li><li><strong>Treść dostępna tylko po JavaScripcie.</strong> Z dostępnych analiz wynika, że większość botów AI nie renderuje JavaScriptu. Jeśli opis produktu czy cena pojawiają się dopiero po wykonaniu skryptów, bot ich nie zobaczy.</li><li><strong>Blokada Google-Extended „żeby zniknąć z AI Overviews”.</strong> To nie działa: AI Overviews korzysta z Googlebota. Do wykluczenia strony z funkcji AI w wyszukiwarce służy ustawienie „Search generative AI” w Search Console.</li><li><strong>Literówki w nazwach botów</strong> i reguły wpisane między grupami, przez co trafiają nie tam, gdzie trzeba.</li><li><strong>robots.txt zwracający błąd 5xx.</strong> Przy błędzie serwera roboty zwykle traktują całą stronę jako zablokowaną, dopóki plik nie zacznie znowu działać.</li></ul>"
       },
       {
         "h": "Jak to sprawdzić na swojej stronie",
@@ -39,7 +39,7 @@
       },
       {
         "q": "Czy Google-Extended wyłącza AI Overviews?",
-        "a": "Nie. Google-Extended dotyczy użycia treści przez modele Gemini. AI Overviews i AI Mode są częścią wyszukiwarki i korzystają z Googlebota, więc obowiązują je te same zasady co zwykłe wyniki."
+        "a": "Nie. Google-Extended dotyczy użycia treści przez modele Gemini. AI Overviews i AI Mode są częścią wyszukiwarki i korzystają z Googlebota. Wyłączysz je w Search Console, w ustawieniu „Search generative AI”."
       },
       {
         "q": "Czy llms.txt zastępuje robots.txt?",
@@ -48,6 +48,28 @@
       {
         "q": "Jak często aktualizować reguły dla botów AI?",
         "a": "Przynajmniej raz na kwartał i przy każdej zmianie u dostawców. Nowe boty pojawiają się regularnie, a istniejące zmieniają nazwy i przeznaczenie."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: przegląd botów",
+        "url": "https://developers.openai.com/api/docs/bots"
+      },
+      {
+        "label": "Anthropic: boty i jak je blokować",
+        "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+      },
+      {
+        "label": "Perplexity: boty",
+        "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+      },
+      {
+        "label": "Google: lista robotów",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+      },
+      {
+        "label": "Google: kontrola użycia treści w generatywnej AI",
+        "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-controls"
       }
     ]
   },
@@ -75,7 +97,7 @@
       },
       {
         "h": "The most common mistakes",
-        "body": "<ul><li><strong>A block at the CDN or WAF level.</strong> robots.txt allows the bot, but the firewall returns 403. More and more CDN providers, Cloudflare among them, have dedicated settings for AI bots. Check them before you touch robots.txt.</li><li><strong>Content that only appears with JavaScript.</strong> Available analyses show that most AI bots do not render JavaScript. If a product description or price only appears after scripts run, the bot won’t see it.</li><li><strong>Blocking Google-Extended “to get out of AI Overviews”.</strong> It doesn’t work: AI Overviews uses Googlebot. To limit snippets, use <code>nosnippet</code> or <code>max-snippet</code>, keeping in mind the effect on regular results.</li><li><strong>Typos in bot names</strong> and rules placed between groups, so they land in the wrong place.</li><li><strong>robots.txt returning a 5xx error.</strong> On a server error, crawlers usually treat the whole site as blocked until the file works again.</li></ul>"
+        "body": "<ul><li><strong>A block at the CDN or WAF level.</strong> robots.txt allows the bot, but the firewall returns 403. More and more CDN providers, Cloudflare among them, have dedicated settings for AI bots. Check them before you touch robots.txt.</li><li><strong>Content that only appears with JavaScript.</strong> Available analyses show that most AI bots do not render JavaScript. If a product description or price only appears after scripts run, the bot won’t see it.</li><li><strong>Blocking Google-Extended “to get out of AI Overviews”.</strong> It doesn’t work: AI Overviews uses Googlebot. To exclude your site from AI features in Search, use the “Search generative AI” setting in Search Console.</li><li><strong>Typos in bot names</strong> and rules placed between groups, so they land in the wrong place.</li><li><strong>robots.txt returning a 5xx error.</strong> On a server error, crawlers usually treat the whole site as blocked until the file works again.</li></ul>"
       },
       {
         "h": "How to check your own site",
@@ -89,7 +111,7 @@
       },
       {
         "q": "Does Google-Extended turn off AI Overviews?",
-        "a": "No. Google-Extended covers the use of content by Gemini models. AI Overviews and AI Mode are part of Search and use Googlebot, so the same rules apply as for regular results."
+        "a": "No. Google-Extended covers the use of content by Gemini models. AI Overviews and AI Mode are part of Search and use Googlebot. You can opt out of them in Search Console, with the “Search generative AI” setting."
       },
       {
         "q": "Does llms.txt replace robots.txt?",
@@ -98,6 +120,28 @@
       {
         "q": "How often should I update rules for AI bots?",
         "a": "At least once a quarter and whenever a provider announces a change. New bots appear regularly, and existing ones change names and purposes."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: overview of crawlers",
+        "url": "https://developers.openai.com/api/docs/bots"
+      },
+      {
+        "label": "Anthropic: crawlers and how to block them",
+        "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+      },
+      {
+        "label": "Perplexity: crawlers",
+        "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+      },
+      {
+        "label": "Google: common crawlers",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+      },
+      {
+        "label": "Google: controls for generative AI",
+        "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-controls"
       }
     ]
   }

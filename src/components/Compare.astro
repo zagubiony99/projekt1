@@ -59,7 +59,7 @@ const c = t.compare;
     padding-bottom: 0.06em;
   }
   .them-h {
-    color: #aeaeb2;
+    color: var(--faint);
   }
   .row {
     align-items: baseline;
@@ -88,7 +88,7 @@ const c = t.compare;
   }
   .them {
     font-weight: 500;
-    color: #aeaeb2;
+    color: var(--faint);
   }
   /* the strike is a drawn line, so it can sweep across */
   s {
@@ -115,7 +115,7 @@ const c = t.compare;
       transition: background-size 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
     }
     :global(.js) .row.hit .me { color: var(--ink); }
-    :global(.js) .row.hit .them { color: #aeaeb2; }
+    :global(.js) .row.hit .them { color: var(--faint); }
     :global(.js) .row.hit s { background-size: 100% 2px; }
   }
 
@@ -133,7 +133,7 @@ const c = t.compare;
       font-weight: 600;
       letter-spacing: -0.005em;
     }
-    .them .ml { color: #aeaeb2; }
+    .them .ml { color: var(--faint); }
     .them { font-size: 1.125rem; }
   }
 </style>

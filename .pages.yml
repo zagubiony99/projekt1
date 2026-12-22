@@ -674,6 +674,9 @@ content:
       - name: guides
         label: Poradniki
         type: string
+      - name: tools
+        label: Narzędzia (stopka)
+        type: string
       - name: experience
         label: Doświadczenie
         type: string
@@ -1363,6 +1366,9 @@ content:
         type: string
       - name: guides
         label: Poradniki
+        type: string
+      - name: tools
+        label: Narzędzia (stopka)
         type: string
       - name: experience
         label: Doświadczenie
@@ -5107,6 +5113,9 @@ content:
       - name: lead
         label: Tekst pod nagłówkiem
         type: text
+      - name: bandText
+        label: Tekst na stronie głównej, pod polem adresu
+        type: text
       - name: inputLabel
         label: 'Pole adresu: etykieta (dla czytników ekranu)'
         type: string
@@ -5366,6 +5375,9 @@ content:
         type: string
       - name: lead
         label: Tekst pod nagłówkiem
+        type: text
+      - name: bandText
+        label: Tekst na stronie głównej, pod polem adresu
         type: text
       - name: inputLabel
         label: 'Pole adresu: etykieta (dla czytników ekranu)'
@@ -5695,6 +5707,10 @@ content:
         - name: note
           label: Dopisek
           type: text
+        - name: install
+          label: Przycisk instalacji w VS Code
+          type: string
+          description: 'Tylko przy VS Code: napis na przycisku.'
         list: true
       - name: sourcesTitle
         label: 'Źródła: nagłówek'
@@ -5834,6 +5850,10 @@ content:
         - name: note
           label: Dopisek
           type: text
+        - name: install
+          label: Przycisk instalacji w VS Code
+          type: string
+          description: 'Tylko przy VS Code: napis na przycisku.'
         list: true
       - name: sourcesTitle
         label: 'Źródła: nagłówek'
@@ -5952,6 +5972,17 @@ content:
           label: Odpowiedź
           type: text
         list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
     - name: en
       label: Po angielsku
       type: object
@@ -5995,6 +6026,17 @@ content:
         - name: a
           label: Odpowiedź
           type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
         list: true
   - name: guide-ai-overviews
     label: 'AI Overviews i ChatGPT: jak przygotować stronę'
@@ -6053,6 +6095,17 @@ content:
           label: Odpowiedź
           type: text
         list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
     - name: en
       label: Po angielsku
       type: object
@@ -6096,6 +6149,17 @@ content:
         - name: a
           label: Odpowiedź
           type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
         list: true
   - name: guide-ai-bots
     label: Boty AI w robots.txt
@@ -6154,6 +6218,17 @@ content:
           label: Odpowiedź
           type: text
         list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
     - name: en
       label: Po angielsku
       type: object
@@ -6197,6 +6272,17 @@ content:
         - name: a
           label: Odpowiedź
           type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
         list: true
   - name: guide-audit-cost
     label: 'Audyt SEO: od czego zależy cena'
@@ -6255,6 +6341,17 @@ content:
           label: Odpowiedź
           type: text
         list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
     - name: en
       label: Po angielsku
       type: object
@@ -6298,6 +6395,17 @@ content:
         - name: a
           label: Odpowiedź
           type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
         list: true
   - name: guide-audit
     label: 'Audyt techniczny: checklista'
@@ -6356,6 +6464,17 @@ content:
           label: Odpowiedź
           type: text
         list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
     - name: en
       label: Po angielsku
       type: object
@@ -6399,6 +6518,17 @@ content:
         - name: a
           label: Odpowiedź
           type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
         list: true
   - name: guide-migration
     label: 'Migracja strony: checklista'
@@ -6457,6 +6587,17 @@ content:
           label: Odpowiedź
           type: text
         list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
     - name: en
       label: Po angielsku
       type: object
@@ -6500,6 +6641,17 @@ content:
         - name: a
           label: Odpowiedź
           type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
         list: true
   - name: guide-release
     label: 'SEO przed wdrożeniem: checklista'
@@ -6558,6 +6710,17 @@ content:
           label: Odpowiedź
           type: text
         list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
     - name: en
       label: Po angielsku
       type: object
@@ -6601,6 +6764,17 @@ content:
         - name: a
           label: Odpowiedź
           type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
         list: true
   - name: guide-hreflang
     label: 'Hreflang: najczęstsze błędy'
@@ -6659,6 +6833,17 @@ content:
           label: Odpowiedź
           type: text
         list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
     - name: en
       label: Po angielsku
       type: object
@@ -6702,6 +6887,17 @@ content:
         - name: a
           label: Odpowiedź
           type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
         list: true
   - name: guide-facets
     label: Filtry w sklepie a SEO
@@ -6760,6 +6956,17 @@ content:
           label: Odpowiedź
           type: text
         list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
     - name: en
       label: Po angielsku
       type: object
@@ -6803,4 +7010,15 @@ content:
         - name: a
           label: Odpowiedź
           type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
         list: true

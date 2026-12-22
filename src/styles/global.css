@@ -48,6 +48,7 @@
   --ink: #121212;
   --ink-2: #3e3b37;
   --muted: #6b665f;
+  --faint: #77716a; /* lightest text on white that still passes 4.5:1 */
   --line: #e0dad0;
   --black: #000000;
   --dark: #141414;

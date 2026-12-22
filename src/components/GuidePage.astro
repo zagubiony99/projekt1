@@ -7,7 +7,7 @@ import FaqList from './FaqList.astro';
 import GuideCards from './GuideCards.astro';
 import { site } from '../config';
 import { getDict, otherLang, type Lang } from '../i18n';
-import { guides, mcpServer } from '../data/pages';
+import { guides, mcpServer, aiReady } from '../data/pages';
 import { services, ui } from '../data/services';
 import { pageRoutes } from '../data/routes';
 import { ogPath } from '../data/og';
@@ -28,6 +28,9 @@ const svcHref = svc ? `${ui[lang].base}${svc[lang].slug}/` : null;
 const contactHref = `${t.path}#${t.ids.contact}`;
 const fmt = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const updated = fmt.format(new Date(pair.updated));
+// code blocks scroll sideways, so they must be reachable with the keyboard
+const body = (html: string) => html.replaceAll('<pre>', '<pre tabindex="0">');
+const checker = ['ai-bots', 'ai-overviews', 'audit'].includes(key);
 const inLanguage = lang === 'pl' ? 'pl-PL' : 'en-GB';
 
 const extraLd = [
@@ -42,6 +45,7 @@ const extraLd = [
     author: { '@id': `${site.url}/#person` },
     publisher: { '@id': `${site.url}/#person` },
     image: new URL(ogPath(lang, `guide-${key}`), site.url).href,
+    ...(g.sources?.length ? { citation: g.sources.map((x) => x.url) } : {}),
     mainEntityOfPage: { '@id': `${url}#webpage` },
     ...(svc ? { about: { '@type': 'Thing', name: svc[lang].name } } : {}),
   },
@@ -100,9 +104,24 @@ const extraLd = [
         {g.sections.map((s) => (
           <section aria-labelledby={s.id}>
             <h2 id={s.id}>{s.h}</h2>
-            <div class="body" set:html={s.body} />
+            <div class="body" set:html={body(s.body)} />
           </section>
         ))}
+
+        {!!g.sources?.length && (
+          <section class="src" aria-labelledby="src-h">
+            <h2 id="src-h">{mcpServer[lang].sourcesTitle}</h2>
+            <ul>{g.sources.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.label}</a></li>)}</ul>
+          </section>
+        )}
+
+        {checker && (
+          <aside class="demo" aria-label={aiReady[lang].title}>
+            <p class="demo-h">{aiReady[lang].title}</p>
+            <p class="demo-d">{aiReady[lang].bandText}</p>
+            <a class="more" href={pageRoutes.aiReady[lang]}>{aiReady[lang].check}</a>
+          </aside>
+        )}
 
         {key === 'chatgpt-apps' && (
           <aside class="demo" aria-label={mcpServer[lang].demoTitle}>
@@ -345,6 +364,19 @@ const extraLd = [
       border-radius: var(--r);
       background: var(--gray);
     }
+  }
+  .src h2 {
+    font-size: 1.25rem;
+  }
+  .src ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .src a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .demo {
     margin-top: 48px;

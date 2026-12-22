@@ -1,6 +1,6 @@
 {
   "published": "2026-10-21",
-  "updated": "2026-10-21",
+  "updated": "2026-12-22",
   "pl": {
     "metaTitle": "Aplikacja w ChatGPT (MCP): co to jest i dla kogo",
     "metaDescription": "Czym są aplikacje w ChatGPT i MCP, jak korzystają z nich Zillow, Canva czy Booking.com, dla jakich firm mają sens i jak wygląda projekt krok po kroku.",
@@ -13,7 +13,7 @@
       },
       {
         "h": "Aplikacje w ChatGPT",
-        "body": "<p>W październiku 2025 roku OpenAI pokazało aplikacje w ChatGPT i Apps SDK, zbudowane na MCP. Aplikacja może nie tylko zwrócić dane, ale też pokazać w rozmowie interaktywny interfejs: mapę, listę ofert, edytor. ChatGPT może też sam zaproponować aplikację, gdy pasuje do tematu rozmowy.</p><p>Od grudnia 2025 roku firmy mogą zgłaszać swoje aplikacje do katalogu w ChatGPT. OpenAI przegląda każde zgłoszenie przed publikacją. Platforma szybko się zmienia, także nazwy i zasady, dlatego przed startem projektu zawsze sprawdzam aktualną dokumentację OpenAI.</p>"
+        "body": "<p>W październiku 2025 roku OpenAI pokazało aplikacje w ChatGPT i Apps SDK, zbudowane na MCP. Aplikacja może nie tylko zwrócić dane, ale też pokazać w rozmowie interaktywny interfejs: mapę, listę ofert, edytor. ChatGPT może też sam zaproponować aplikację, gdy pasuje do tematu rozmowy.</p><p>Od grudnia 2025 roku firmy mogą zgłaszać swoje aplikacje do katalogu w ChatGPT. OpenAI przegląda każde zgłoszenie przed publikacją. W lipcu 2026 roku katalog aplikacji stał się <strong>katalogiem wtyczek</strong> (Plugin Directory), wspólnym dla ChatGPT i Codex. Wtyczka to pakiet: może zawierać aplikację opartą na serwerze MCP, gotowe instrukcje (skills) albo jedno i drugie. Platforma szybko się zmienia, także nazwy i zasady, dlatego przed startem projektu zawsze sprawdzam aktualną dokumentację OpenAI.</p>"
       },
       {
         "h": "Przykłady: jak robią to duże marki",
@@ -21,7 +21,7 @@
       },
       {
         "h": "Czym to się różni od SEO pod AI",
-        "body": "<table><thead><tr><th></th><th>Widoczność w AI</th><th>Aplikacja w ChatGPT</th></tr></thead><tbody><tr><td>Skąd ChatGPT ma dane</td><td>Czyta Twoją stronę</td><td>Pyta Twój system przez MCP</td></tr><tr><td>Aktualność</td><td>Taka, jak przy ostatniej wizycie bota</td><td>Na żywo: ceny, dostępność, oferty</td></tr><tr><td>Co widzi użytkownik</td><td>Odpowiedź z linkiem do źródła</td><td>Interaktywne wyniki w rozmowie</td></tr><tr><td>Kontrola nad treścią</td><td>Niewielka</td><td>Duża: sam definiujesz dane i akcje</td></tr><tr><td>Koszt</td><td>Praca nad stroną i treścią</td><td>Projekt programistyczny i utrzymanie</td></tr></tbody></table><p>To nie jest wybór „albo, albo”. Dla większości firm widoczność w AI jest pierwszym krokiem, a aplikacja kolejnym, gdy jest do tego dobry powód. Więcej o pierwszym kroku w poradniku <a href='/poradniki/ai-overviews-jak-przygotowac-strone/'>AI Overviews, ChatGPT i Perplexity: jak przygotować stronę</a>.</p>"
+        "body": "<table><thead><tr><th>Aspekt</th><th>Widoczność w AI</th><th>Aplikacja w ChatGPT</th></tr></thead><tbody><tr><td>Skąd ChatGPT ma dane</td><td>Czyta Twoją stronę</td><td>Pyta Twój system przez MCP</td></tr><tr><td>Aktualność</td><td>Taka, jak przy ostatniej wizycie bota</td><td>Na żywo: ceny, dostępność, oferty</td></tr><tr><td>Co widzi użytkownik</td><td>Odpowiedź z linkiem do źródła</td><td>Interaktywne wyniki w rozmowie</td></tr><tr><td>Kontrola nad treścią</td><td>Niewielka</td><td>Duża: sam definiujesz dane i akcje</td></tr><tr><td>Koszt</td><td>Praca nad stroną i treścią</td><td>Projekt programistyczny i utrzymanie</td></tr></tbody></table><p>To nie jest wybór „albo, albo”. Dla większości firm widoczność w AI jest pierwszym krokiem, a aplikacja kolejnym, gdy jest do tego dobry powód. Więcej o pierwszym kroku w poradniku <a href='/poradniki/ai-overviews-jak-przygotowac-strone/'>AI Overviews, ChatGPT i Perplexity: jak przygotować stronę</a>.</p>"
       },
       {
         "h": "Dla kogo to ma sens",
@@ -29,7 +29,7 @@
       },
       {
         "h": "Jak wygląda taki projekt",
-        "body": "<ol><li><strong>Pytania klientów:</strong> jakie zadania użytkownicy chcą załatwić w rozmowie i czy aplikacja zrobi to lepiej niż strona.</li><li><strong>Narzędzia i dane:</strong> jakie akcje udostępnić, z jakimi danymi wejściowymi i wynikami, co zostaje prywatne.</li><li><strong>Opisy dla modelu:</strong> nazwy i opisy narzędzi, dzięki którym ChatGPT wie, kiedy ich użyć.</li><li><strong>Wdrożenie:</strong> programiści budują serwer MCP i interfejs, a całość testuje się w trybie deweloperskim ChatGPT.</li><li><strong>Zgłoszenie:</strong> opis, metadane i scenariusze testowe, potem przegląd OpenAI.</li><li><strong>Pomiar:</strong> użycie aplikacji, ruch i konwersje, które z niej przychodzą.</li></ol>"
+        "body": "<ol><li><strong>Pytania klientów:</strong> jakie zadania użytkownicy chcą załatwić w rozmowie i czy aplikacja zrobi to lepiej niż strona.</li><li><strong>Narzędzia i dane:</strong> jakie akcje udostępnić, z jakimi danymi wejściowymi i wynikami, co zostaje prywatne.</li><li><strong>Opisy dla modelu:</strong> nazwy i opisy narzędzi, dzięki którym ChatGPT wie, kiedy ich użyć.</li><li><strong>Wdrożenie:</strong> programiści budują serwer MCP i interfejs, a całość testuje się w ChatGPT przed zgłoszeniem.</li><li><strong>Zgłoszenie:</strong> opis, metadane i scenariusze testowe, potem przegląd OpenAI.</li><li><strong>Pomiar:</strong> użycie aplikacji, ruch i konwersje, które z niej przychodzą.</li></ol>"
       },
       {
         "h": "Na co uważać",
@@ -39,7 +39,7 @@
     "faq": [
       {
         "q": "Czy aplikacja w ChatGPT to to samo co dawne pluginy?",
-        "a": "Nie. Pluginy ChatGPT były wcześniejszym mechanizmem, który OpenAI wycofało w 2024 roku. Aplikacje to nowe podejście, oparte na otwartym standardzie MCP, z możliwością pokazania interaktywnego interfejsu w rozmowie."
+        "a": "Nie, choć nazwa wróciła. Dawne pluginy OpenAI wycofało w 2024 roku. Dzisiejsze wtyczki to pakiety z aplikacjami i instrukcjami, a aplikacje opierają się na otwartym standardzie MCP i mogą pokazać w rozmowie interaktywny interfejs."
       },
       {
         "q": "Ile kosztuje zrobienie aplikacji?",
@@ -47,11 +47,29 @@
       },
       {
         "q": "Czy serwer MCP zadziała też w innych asystentach?",
-        "a": "MCP to otwarty standard, więc z serwera MCP mogą korzystać też inni asystenci AI, które go obsługują, na przykład Claude. Szczegóły integracji i interfejsu różnią się między platformami."
+        "a": "Tak. MCP to otwarty standard, więc z serwera mogą korzystać też inni asystenci, na przykład Claude i Microsoft Copilot. Szczegóły integracji i interfejsu różnią się między platformami."
       },
       {
         "q": "Czy muszę mieć aplikację, żeby być widocznym w ChatGPT?",
         "a": "Nie. ChatGPT może cytować Twoją stronę bez żadnej aplikacji, jeśli boty mają do niej dostęp, a treść jest dobra. Aplikacja to dodatkowy kanał, a nie warunek."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: aplikacje w ChatGPT i Apps SDK (premiera)",
+        "url": "https://openai.com/index/introducing-apps-in-chatgpt/"
+      },
+      {
+        "label": "OpenAI: tworzenie wtyczek",
+        "url": "https://developers.openai.com/plugins"
+      },
+      {
+        "label": "OpenAI: zgłaszanie wtyczek",
+        "url": "https://developers.openai.com/plugins/deploy/submission"
+      },
+      {
+        "label": "Specyfikacja Model Context Protocol",
+        "url": "https://modelcontextprotocol.io/"
       }
     ]
   },
@@ -67,7 +85,7 @@
       },
       {
         "h": "Apps in ChatGPT",
-        "body": "<p>In October 2025 OpenAI introduced apps in ChatGPT and the Apps SDK, built on MCP. An app can not only return data but also show an interactive interface in the conversation: a map, a list of offers, an editor. ChatGPT can also suggest an app on its own when it fits the conversation.</p><p>Since December 2025, companies can submit their apps to the directory in ChatGPT. OpenAI reviews every submission before it is published. The platform changes quickly, names and rules included, so before starting a project I always check OpenAI’s current documentation.</p>"
+        "body": "<p>In October 2025 OpenAI introduced apps in ChatGPT and the Apps SDK, built on MCP. An app can not only return data but also show an interactive interface in the conversation: a map, a list of offers, an editor. ChatGPT can also suggest an app on its own when it fits the conversation.</p><p>Since December 2025, companies can submit their apps to the directory in ChatGPT. OpenAI reviews every submission before it is published. In July 2026 the app directory became the <strong>Plugin Directory</strong>, shared by ChatGPT and Codex. A plugin is a package: it can contain an app built on an MCP server, ready-made instructions (skills) or both. The platform changes quickly, names and rules included, so before starting a project I always check OpenAI’s current documentation.</p>"
       },
       {
         "h": "Examples: how big brands do it",
@@ -75,7 +93,7 @@
       },
       {
         "h": "How it differs from SEO for AI",
-        "body": "<table><thead><tr><th></th><th>AI visibility</th><th>ChatGPT app</th></tr></thead><tbody><tr><td>Where ChatGPT gets data</td><td>It reads your site</td><td>It queries your system via MCP</td></tr><tr><td>Freshness</td><td>As of the bot’s last visit</td><td>Live: prices, availability, offers</td></tr><tr><td>What the user sees</td><td>An answer with a source link</td><td>Interactive results in the conversation</td></tr><tr><td>Control over content</td><td>Limited</td><td>High: you define the data and actions</td></tr><tr><td>Cost</td><td>Work on the site and content</td><td>A development project and upkeep</td></tr></tbody></table><p>It isn’t an either-or choice. For most companies AI visibility is the first step, and an app the next one, when there is a good reason. More on the first step in <a href='/en/guides/ai-overviews-how-to-prepare/'>AI Overviews, ChatGPT and Perplexity: how to prepare your site</a>.</p>"
+        "body": "<table><thead><tr><th>Aspect</th><th>AI visibility</th><th>ChatGPT app</th></tr></thead><tbody><tr><td>Where ChatGPT gets data</td><td>It reads your site</td><td>It queries your system via MCP</td></tr><tr><td>Freshness</td><td>As of the bot’s last visit</td><td>Live: prices, availability, offers</td></tr><tr><td>What the user sees</td><td>An answer with a source link</td><td>Interactive results in the conversation</td></tr><tr><td>Control over content</td><td>Limited</td><td>High: you define the data and actions</td></tr><tr><td>Cost</td><td>Work on the site and content</td><td>A development project and upkeep</td></tr></tbody></table><p>It isn’t an either-or choice. For most companies AI visibility is the first step, and an app the next one, when there is a good reason. More on the first step in <a href='/en/guides/ai-overviews-how-to-prepare/'>AI Overviews, ChatGPT and Perplexity: how to prepare your site</a>.</p>"
       },
       {
         "h": "Who it makes sense for",
@@ -83,7 +101,7 @@
       },
       {
         "h": "What such a project looks like",
-        "body": "<ol><li><strong>Customer questions:</strong> which tasks users want to get done in a conversation, and whether an app does it better than the site.</li><li><strong>Tools and data:</strong> which actions to expose, with which inputs and outputs, and what stays private.</li><li><strong>Descriptions for the model:</strong> tool names and descriptions that tell ChatGPT when to use them.</li><li><strong>Build:</strong> developers build the MCP server and the interface, and everything is tested in ChatGPT’s developer mode.</li><li><strong>Submission:</strong> description, metadata and test scenarios, then OpenAI’s review.</li><li><strong>Measurement:</strong> app usage, and the traffic and conversions it brings.</li></ol>"
+        "body": "<ol><li><strong>Customer questions:</strong> which tasks users want to get done in a conversation, and whether an app does it better than the site.</li><li><strong>Tools and data:</strong> which actions to expose, with which inputs and outputs, and what stays private.</li><li><strong>Descriptions for the model:</strong> tool names and descriptions that tell ChatGPT when to use them.</li><li><strong>Build:</strong> developers build the MCP server and the interface, and everything is tested in ChatGPT before submission.</li><li><strong>Submission:</strong> description, metadata and test scenarios, then OpenAI’s review.</li><li><strong>Measurement:</strong> app usage, and the traffic and conversions it brings.</li></ol>"
       },
       {
         "h": "What to watch out for",
@@ -93,7 +111,7 @@
     "faq": [
       {
         "q": "Is a ChatGPT app the same as the old plugins?",
-        "a": "No. ChatGPT plugins were an earlier mechanism that OpenAI retired in 2024. Apps are a new approach based on the open MCP standard, with the option to show an interactive interface in the conversation."
+        "a": "No, although the name is back. OpenAI retired the old plugins in 2024. Today’s plugins are packages of apps and instructions, and apps are based on the open MCP standard and can show an interactive interface in the conversation."
       },
       {
         "q": "How much does building an app cost?",
@@ -101,11 +119,29 @@
       },
       {
         "q": "Will an MCP server work in other assistants too?",
-        "a": "MCP is an open standard, so other assistants that support it, such as Claude, can use an MCP server as well. Integration and interface details differ between platforms."
+        "a": "Yes. MCP is an open standard, so other assistants can use the server as well, for example Claude and Microsoft Copilot. Integration and interface details differ between platforms."
       },
       {
         "q": "Do I need an app to be visible in ChatGPT?",
         "a": "No. ChatGPT can cite your site without any app, as long as bots can access it and the content is good. An app is an additional channel, not a requirement."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: introducing apps in ChatGPT and the Apps SDK",
+        "url": "https://openai.com/index/introducing-apps-in-chatgpt/"
+      },
+      {
+        "label": "OpenAI: plugin development",
+        "url": "https://developers.openai.com/plugins"
+      },
+      {
+        "label": "OpenAI: submitting a plugin",
+        "url": "https://developers.openai.com/plugins/deploy/submission"
+      },
+      {
+        "label": "Model Context Protocol specification",
+        "url": "https://modelcontextprotocol.io/"
       }
     ]
   }

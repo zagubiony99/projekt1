@@ -17,7 +17,6 @@ const n = i;
 ---
 
 <section class="statement section--black" id="why" aria-label={s.label} data-scrub data-dark style={`--n:${n}`}>
-  <div class="pin">
     <p class="wrap txt">
       {parts.map((p) =>
         'mark' in p && p.mark ? (
@@ -27,20 +26,12 @@ const n = i;
         )
       )}
     </p>
-  </div>
 </section>
 
 <style>
   .statement {
     position: relative;
-    height: 240vh;
-  }
-  .pin {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    display: grid;
-    place-items: center;
+    padding-block: clamp(96px, 20vh, 220px) clamp(48px, 10vh, 110px);
   }
   .txt {
     max-width: calc(940px + 2 * var(--gutter));
@@ -51,12 +42,9 @@ const n = i;
     text-wrap: balance;
   }
   .w {
-    opacity: clamp(0.16, calc(var(--p) * var(--n) - var(--i)), 1);
+    opacity: clamp(0.42, calc(var(--p) * var(--n) - var(--i)), 1); /* dim words stay readable (3:1) */
   }
   .mark {
-    opacity: clamp(0.16, calc((var(--p) * var(--n) - var(--s)) / var(--c)), 1);
-  }
-  @media (max-width: 640px) {
-    .statement { height: 200vh; }
+    opacity: clamp(0.5, calc((var(--p) * var(--n) - var(--s)) / var(--c)), 1);
   }
 </style>

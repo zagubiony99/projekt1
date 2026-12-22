@@ -5,6 +5,7 @@
     "eyebrow": "Darmowe narzędzie",
     "title": "Czy Twoja strona jest gotowa na AI?",
     "lead": "Wpisz adres strony. Sprawdzę, czy Google i asystenci AI, jak ChatGPT, Claude i Perplexity, mogą ją pobrać, przeczytać i zacytować. Wynik dostaniesz w kilka sekund, z wyjaśnieniem każdego punktu.",
+    "bandText": "Wpisz adres i sprawdź w kilka sekund, czy boty Google i AI mogą ją pobrać, przeczytać i zacytować.",
     "inputLabel": "Adres strony",
     "placeholder": "https://twojastrona.pl/",
     "check": "Sprawdź stronę",
@@ -75,7 +76,7 @@
       "ogOk": "Tagi Open Graph są ustawione (tytuł, opis, obrazek).",
       "ogMissing": "Brak tagów Open Graph: {missing}. Linki udostępniane w czatach i mediach społecznościowych wyglądają gorzej.",
       "llmsOk": "Jest plik llms.txt.",
-      "llmsMissing": "Brak pliku llms.txt. To opcjonalne: na razie czyta go niewiele narzędzi AI."
+      "llmsMissing": "Brak pliku llms.txt. To opcjonalne: Google go ignoruje, a czyta go niewiele narzędzi AI."
     },
     "howTitle": "Co sprawdza narzędzie",
     "how": [
@@ -101,6 +102,10 @@
       {
         "q": "Czy mogę użyć tego testu w ChatGPT albo Claude?",
         "a": "Tak. To samo sprawdzenie jest w moim darmowym serwerze MCP, który podłączysz do ChatGPT albo Claude."
+      },
+      {
+        "q": "Czego ten test nie zobaczy?",
+        "a": "Ustawień dostępnych tylko dla właściciela strony. Najważniejsze jest „Search generative AI” w ustawieniach Google Search Console: jeśli ktoś wykluczył tam stronę, nie pojawi się ona w AI Overviews ani AI Mode. Sprawdź to na swoim koncie."
       }
     ],
     "serviceTitle": "Chcesz, żeby AI cytowało Twoją stronę?",
@@ -113,6 +118,7 @@
     "eyebrow": "Free tool",
     "title": "Is your website ready for AI?",
     "lead": "Enter a page URL. I check whether Google and AI assistants such as ChatGPT, Claude and Perplexity can fetch, read and cite it. You get the result in seconds, with every point explained.",
+    "bandText": "Enter a URL and see in seconds whether Google’s and AI bots can fetch, read and cite it.",
     "inputLabel": "Page URL",
     "placeholder": "https://yoursite.com/",
     "check": "Check the page",
@@ -183,7 +189,7 @@
       "ogOk": "Open Graph tags are set (title, description, image).",
       "ogMissing": "Missing Open Graph tags: {missing}. Links shared in chats and social media look worse.",
       "llmsOk": "llms.txt is present.",
-      "llmsMissing": "No llms.txt. Optional: few AI tools read it today."
+      "llmsMissing": "No llms.txt. Optional: Google ignores it and few AI tools read it."
     },
     "howTitle": "What the tool checks",
     "how": [
@@ -209,6 +215,10 @@
       {
         "q": "Can I use this check in ChatGPT or Claude?",
         "a": "Yes. The same check is in my free MCP server, which you can connect to ChatGPT or Claude."
+      },
+      {
+        "q": "What can’t this test see?",
+        "a": "Settings only the site owner has access to. The main one is “Search generative AI” in Google Search Console settings: if someone excluded your site there, it won’t appear in AI Overviews or AI Mode. Check it in your own account."
       }
     ],
     "serviceTitle": "Want AI assistants to cite your site?",

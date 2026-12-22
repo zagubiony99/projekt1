@@ -247,7 +247,7 @@ COPY = [
         s('next', 'Strzałka slidera: następne (dla czytników ekranu)'),
     ]),
     obj('nav', 'Menu', [
-        s('services', 'Usługi'), s('about', 'O mnie'), s('guides', 'Poradniki'), s('experience', 'Doświadczenie'), s('process', 'Proces'), s('faq', 'FAQ'),
+        s('services', 'Usługi'), s('about', 'O mnie'), s('guides', 'Poradniki'), s('tools', 'Narzędzia (stopka)'), s('experience', 'Doświadczenie'), s('process', 'Proces'), s('faq', 'FAQ'),
         s('contact', 'Kontakt'), s('cta', 'Przycisk w menu'), s('switchLabel', 'Link do drugiej wersji językowej'),
         s('menu', 'Przycisk menu (telefon)'), s('close', 'Zamknij menu (telefon)'),
     ]),
@@ -319,6 +319,7 @@ GUIDE = [
          'description': 'Akapity <p>, listy <ul>/<ol>, pogrubienie <strong>, linki <a href=\'/…\'>, tabele <table>.'},
     ]),
     items('faq', 'FAQ', [s('q', 'Pytanie'), t('a', 'Odpowiedź')]),
+    items('sources', 'Źródła (oficjalna dokumentacja)', [s('label', 'Nazwa'), s('url', 'Adres')]),
 ]
 
 GUIDES = [  # key, label in the CMS menu
@@ -456,6 +457,7 @@ MCPS = [
         {'name': 'steps', 'label': 'Kroki', 'type': 'text', 'list': True},
         t('code', 'Kod do skopiowania', 'Opcjonalnie. {url} zamienia się na adres serwera.'),
         t('note', 'Dopisek'),
+        s('install', 'Przycisk instalacji w VS Code', 'Tylko przy VS Code: napis na przycisku.'),
     ]),
     s('sourcesTitle', 'Źródła: nagłówek'),
     items('sources', 'Źródła (oficjalna dokumentacja)', [s('label', 'Nazwa'), s('url', 'Adres')]),
@@ -507,6 +509,7 @@ AIR = [
     s('eyebrow', 'Nadtytuł'),
     s('title', 'Nagłówek (H1)'),
     t('lead', 'Tekst pod nagłówkiem'),
+    t('bandText', 'Tekst na stronie głównej, pod polem adresu'),
     s('inputLabel', 'Pole adresu: etykieta (dla czytników ekranu)'),
     s('placeholder', 'Pole adresu: przykład'),
     s('check', 'Przycisk „sprawdź”'),

@@ -24,13 +24,18 @@ const year = new Date().getFullYear();
       <div>
         <p class="ch"><a href={pageRoutes.guides[lang]}>{t.nav.guides}</a></p>
         <ul>
-          {guides.slice(0, 5).map((g) => <li><a href={g[lang].path}>{g[lang].title}</a></li>)}
+          {guides.map((g) => <li><a href={g[lang].path}>{g[lang].title}</a></li>)}
+          <li><a href={pageRoutes.guides[lang]}>{t.guidesUi.all}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ch">{t.nav.tools}</p>
+        <ul>
           <li><a href={pageRoutes.aiReady[lang]}>{aiReady[lang].title}</a></li>
           <li><a href={pageRoutes.robotsTool[lang]}>{robotsTool[lang].title}</a></li>
           <li><a href={pageRoutes.robotsGen[lang]}>{robotsGen[lang].title}</a></li>
           <li><a href={pageRoutes.hreflangTool[lang]}>{hreflangTool[lang].title}</a></li>
           <li><a href={pageRoutes.mcpServer[lang]}>{mcpServer[lang].title}</a></li>
-          <li><a href={pageRoutes.guides[lang]}>{t.guidesUi.all}</a></li>
         </ul>
       </div>
       <div>
@@ -69,11 +74,16 @@ const year = new Date().getFullYear();
   }
   .cols {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 24px 48px;
     padding: 14px 0 22px;
     border-bottom: 1px solid var(--line);
     margin-bottom: 14px;
+  }
+  .cols .ch a {
+    min-height: 0;
+    padding-block: 0;
+    color: inherit;
   }
   .ch a:hover {
     text-decoration: underline;

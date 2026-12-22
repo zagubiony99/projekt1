@@ -41,6 +41,16 @@
         "q": "Czy indeksować strony marek i kolorów?",
         "a": "Tylko jeśli ludzie tego szukają i masz wystarczająco dużo produktów, żeby strona była wartościowa. Sprawdź popyt w danych o frazach, zanim otworzysz indeksację."
       }
+    ],
+    "sources": [
+      {
+        "label": "Google: crawlowanie nawigacji fasetowej",
+        "url": "https://developers.google.com/crawling/docs/faceted-navigation"
+      },
+      {
+        "label": "Google: czym jest crawl budget",
+        "url": "https://developers.google.com/search/blog/2017/01/what-crawl-budget-means-for-googlebot"
+      }
     ]
   },
   "en": {
@@ -82,6 +92,16 @@
       {
         "q": "Should I index brand and colour pages?",
         "a": "Only if people search for them and you have enough products to make the page useful. Check demand in keyword data before you open them up for indexing."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: managing crawling of faceted navigation",
+        "url": "https://developers.google.com/crawling/docs/faceted-navigation"
+      },
+      {
+        "label": "Google: what crawl budget means",
+        "url": "https://developers.google.com/search/blog/2017/01/what-crawl-budget-means-for-googlebot"
       }
     ]
   }

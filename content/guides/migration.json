@@ -45,6 +45,16 @@
         "q": "Czy przy okazji migracji zmieniać treści i strukturę?",
         "a": "Im mniej zmian naraz, tym łatwiej znaleźć przyczynę ewentualnego spadku. Jeśli to możliwe, najpierw przenieś stronę, a dopiero potem przebudowuj treści."
       }
+    ],
+    "sources": [
+      {
+        "label": "Google: przenoszenie strony ze zmianą adresów",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes"
+      },
+      {
+        "label": "Google: adresy kanoniczne",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      }
     ]
   },
   "en": {
@@ -90,6 +100,16 @@
       {
         "q": "Should I change content and structure during the migration?",
         "a": "The fewer changes at once, the easier it is to find the cause of a drop. If you can, move the site first and rework the content afterwards."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: site moves with URL changes",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes"
+      },
+      {
+        "label": "Google: canonical URLs",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
       }
     ]
   }

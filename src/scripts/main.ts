@@ -148,13 +148,18 @@ const onScroll = () => {
   if (!motion) return;
   const hv = clamp(y / (vh * 0.8)).toFixed(3);
   heroParts.forEach((el) => setVar(el, '--h', hv));
-  if (scrub) setVar(scrub, '--p', (progress(scrubR, vh) * 1.3).toFixed(3));
+  // the statement lights up word by word on its way to the middle of the screen
+  if (scrub && scrubR) {
+    const start = vh * 0.8;
+    const end = vh * 0.5 - scrubR.height / 2;
+    setVar(scrub, '--p', (clamp((start - scrubR.top) / (start - end)) * 1.1).toFixed(3));
+  }
   if (pin) {
     const p = progress(pinR, vh);
     pinParts.forEach((el) => setVar(el, '--q', p.toFixed(3)));
     // bots resolve one by one as the scene scrolls, then the verdict appears
-    rows.forEach((row, i) => row.classList.toggle('is-done', p > 0.28 + i * 0.08));
-    sum?.classList.toggle('is-done', p > 0.28 + rows.length * 0.08 + 0.04);
+    rows.forEach((row, i) => row.classList.toggle('is-done', p > 0.12 + i * 0.1));
+    sum?.classList.toggle('is-done', p > 0.12 + rows.length * 0.1 + 0.04);
   }
   if (jobTops.length) {
     // the job crossing the middle of the screen drives the big sticky years

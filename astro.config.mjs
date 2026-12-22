@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { serviceRoutes, serviceBase, pageRoutes, guideRoutes } from './src/data/routes.ts';
@@ -24,6 +25,14 @@ for (const [pl, en] of pairs) {
   alternates.set(SITE + en, links);
 }
 
+// lastmod only where the date is real: guides carry it in their content file
+const lastmod = new Map();
+for (const g of guideRoutes) {
+  const { updated } = JSON.parse(readFileSync(new URL(`./content/guides/${g.key}.json`, import.meta.url), 'utf8'));
+  lastmod.set(`${SITE}${pageRoutes.guides.pl}${g.slug.pl}/`, updated);
+  lastmod.set(`${SITE}${pageRoutes.guides.en}${g.slug.en}/`, updated);
+}
+
 export default defineConfig({
   site: SITE,
   trailingSlash: 'always',
@@ -37,7 +46,8 @@ export default defineConfig({
       filter: (page) => !page.includes('/404'),
       serialize(item) {
         const links = alternates.get(item.url);
-        return links ? { ...item, links } : item;
+        const date = lastmod.get(item.url);
+        return { ...item, ...(links ? { links } : {}), ...(date ? { lastmod: date } : {}) };
       },
     }),
   ],

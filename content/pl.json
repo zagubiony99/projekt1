@@ -4,10 +4,10 @@
     "description": "Konsultant Technical SEO z 9-letnim doświadczeniem i ponad 130 rynkami pod opieką. Audyty, migracje i widoczność w AI dla dużych serwisów i marek."
   },
   "hero": {
-    "pill": "Technical SEO i AI search · 9 lat · 130+ rynków",
+    "pill": "Konsultant Technical SEO i AI search",
     "titleA": "Widoczna w Google.",
     "titleB": "Cytowana przez AI.",
-    "lead": "Pomagam dużym serwisom, sklepom i markom enterprise rosnąć w Google i w odpowiedziach ChatGPT. Znajduję to, co blokuje ruch, i zamieniam to w konkretne zadania dla Twoich programistów.",
+    "lead": "Od 9 lat pomagam dużym serwisom, sklepom i markom rosnąć w Google, a teraz także w odpowiedziach ChatGPT. Dziś zarządzam SEO na ponad 130 rynkach. Znajduję to, co blokuje ruch, i zamieniam to w zadania dla Twoich programistów.",
     "ctaPrimary": "Umów bezpłatną konsultację",
     "ctaSecondary": "Zobacz doświadczenie",
     "ctaNote": "30 minut · online · bez zobowiązań",
@@ -472,6 +472,7 @@
     "services": "Usługi",
     "about": "O mnie",
     "guides": "Poradniki",
+    "tools": "Narzędzia",
     "experience": "Doświadczenie",
     "process": "Proces",
     "faq": "FAQ",

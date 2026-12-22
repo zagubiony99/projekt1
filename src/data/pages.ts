@@ -24,6 +24,7 @@ export type GuideCopy = {
   lead: string;
   sections: { h: string; body: string }[]; // body is HTML (rich text in the CMS)
   faq: { q: string; a: string }[];
+  sources?: { label: string; url: string }[];
 };
 type GuideFile = { published: string; updated: string; pl: GuideCopy; en: GuideCopy };
 const files = import.meta.glob<GuideFile>('../../content/guides/*.json', { eager: true, import: 'default' });

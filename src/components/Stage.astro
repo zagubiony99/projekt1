@@ -59,7 +59,7 @@ const c = t.hero.card;
      without JS it stays 1, so everything is visible. */
   .stage-sec {
     position: relative;
-    height: 300vh;
+    height: 180vh;
   }
   .sticky {
     position: sticky;
@@ -226,7 +226,10 @@ const c = t.hero.card;
     transform: none;
   }
   @media (max-width: 520px) {
-    .row { grid-template-columns: 7.2rem 1fr; gap: 8px; padding: 9px 0; font-size: 0.8125rem; }
+    .stage { padding-inline: 8px; }
+    .row { grid-template-columns: 6.9rem 1fr; gap: 8px; padding: 9px 0; font-size: 0.8125rem; }
+    .res { gap: 8px; }
+    .res > span { white-space: normal; line-height: 1.25; }
     .ind { width: 18px; height: 18px; }
     .card { padding: 14px; }
     .card__note { display: none; }
@@ -235,5 +238,9 @@ const c = t.hero.card;
   @media (max-height: 980px) and (min-width: 521px) {
     .sticky .lead { display: none; }
     .row { padding-block: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage-sec { height: auto; }
+    .sticky { position: static; height: auto; padding-block: 72px 24px; }
   }
 </style>

@@ -4,10 +4,10 @@
     "description": "Technical SEO consultant with 9 years of experience, managing SEO across 130+ markets. Audits, migrations and AI search visibility for large brands."
   },
   "hero": {
-    "pill": "Technical SEO & AI Search · 9 years · 130+ markets",
+    "pill": "Technical SEO & AI Search Consultant",
     "titleA": "Visible in Google.",
     "titleB": "Cited by AI.",
-    "lead": "Technical SEO and AI search for large websites, online stores and enterprise brands. I find and fix what blocks your traffic from Google and AI answers, with clear priorities and tickets your team can ship.",
+    "lead": "For 9 years I have helped large websites, online stores and brands grow in Google, and now in AI answers too. Today I manage SEO across 130+ markets. I find what blocks your traffic and turn it into tickets your team can ship.",
     "ctaPrimary": "Book a free consultation",
     "ctaSecondary": "See my experience",
     "ctaNote": "30 minutes · online · no strings attached",
@@ -472,6 +472,7 @@
     "services": "Services",
     "about": "About",
     "guides": "Guides",
+    "tools": "Tools",
     "experience": "Experience",
     "process": "Process",
     "faq": "FAQ",

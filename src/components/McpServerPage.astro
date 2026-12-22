@@ -23,6 +23,8 @@ const contactHref = `${t.path}#${t.ids.contact}`;
 const guide = guides.find((g) => g.key === 'chatgpt-apps');
 const svc = services.find((s) => s.key === 'mcp');
 const pl = lang === 'pl';
+// one-click install: vscode.dev forwards to the vscode:mcp/install handler
+const vscode = `https://vscode.dev/redirect?url=${encodeURIComponent(`vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: 'maciejzieciak-seo', type: 'http', url: endpoint }))}`)}`;
 const fill = (s: string) => s.replaceAll('{url}', endpoint);
 
 const extraLd = [
@@ -108,7 +110,8 @@ const extraLd = [
             <article class="client" data-reveal style={`--d:${i % 2}`}>
               <h3>{c.client}</h3>
               {c.steps.length > 1 ? <ol>{c.steps.map((x) => <li>{x}</li>)}</ol> : <p>{c.steps[0]}</p>}
-              {c.code && (
+              {'install' in c && c.install && <p class="inst"><a class="btn" href={vscode} rel="noopener">{c.install}</a></p>}
+              {'code' in c && c.code && (
                 <div class="code">
                   <button type="button" class="ghost" data-copy={fill(c.code)} data-done={r.copied}>{r.copy}</button>
                   <pre><code>{fill(c.code)}</code></pre>
@@ -275,6 +278,10 @@ const extraLd = [
     padding-left: 1.3em;
     list-style: decimal;
     color: var(--ink-2);
+  }
+  /* an odd last card fills the row */
+  .client:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .client > p {
     color: var(--ink-2);

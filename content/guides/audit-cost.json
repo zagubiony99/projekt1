@@ -45,6 +45,16 @@
         "q": "Czy audyt obejmuje widoczność w AI?",
         "a": "Może. Dostęp botów AI, renderowanie treści bez JavaScriptu i dane strukturalne sprawdzam w ramach audytu technicznego, a szerszą analizę obecności marki w odpowiedziach AI robię jako osobną usługę."
       }
+    ],
+    "sources": [
+      {
+        "label": "Google: czy potrzebujesz specjalisty SEO",
+        "url": "https://developers.google.com/search/docs/fundamentals/do-i-need-seo"
+      },
+      {
+        "label": "Google: o zewnętrznych narzędziach SEO",
+        "url": "https://developers.google.com/search/docs/fundamentals/third-party-seo"
+      }
     ]
   },
   "en": {
@@ -90,6 +100,16 @@
       {
         "q": "Does the audit cover AI visibility?",
         "a": "It can. AI bot access, rendering without JavaScript and structured data are part of the technical audit, and a broader analysis of how your brand appears in AI answers is a separate service."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: do you need an SEO?",
+        "url": "https://developers.google.com/search/docs/fundamentals/do-i-need-seo"
+      },
+      {
+        "label": "Google: third-party SEO tools and advice",
+        "url": "https://developers.google.com/search/docs/fundamentals/third-party-seo"
       }
     ]
   }

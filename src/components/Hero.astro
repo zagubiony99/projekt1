@@ -16,8 +16,8 @@ const b = words(h.titleB);
 <section class="hero" id="top" data-hero>
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap top" data-hero-inner>
-    <p class="eyebrow intro" style="--i:0">{h.pill}</p>
     <h1>
+      <span class="eyebrow intro" style="--i:0">{h.pill}</span><span class="sr-only">: </span>
       <span class="line">{a.map((x) => <><span class="w" style={`--i:${x.i + 1}`}>{x.w}</span>{' '}</>)}</span>
       <span class="line ai-line">{b.map((x, j) => <>{j > 0 && ' '}<span class="w ai" style={`--i:${x.i + 1}`}>{x.w}</span></>)}</span>
     </h1>
@@ -77,10 +77,15 @@ const b = words(h.titleB);
   }
   h1 {
     display: grid;
+    justify-items: center;
     font-size: clamp(3rem, 1.2rem + 6.6vw, 6.75rem);
     line-height: 1.02;
     letter-spacing: -0.022em;
     font-weight: 700;
+  }
+  h1 .eyebrow {
+    margin-bottom: 22px;
+    line-height: 1.25;
   }
   .line {
     display: block;
@@ -99,7 +104,7 @@ const b = words(h.titleB);
     50% { background-position: 100% 50%; }
   }
   .top .lead {
-    max-width: 38ch;
+    max-width: 44ch;
   }
   .ctas {
     display: flex;

@@ -4,14 +4,18 @@
     "metaDescription": "Darmowy serwer MCP: podłącz narzędzia SEO do ChatGPT lub Claude. Sprawdzaj robots.txt oraz hreflang i pytaj o poradniki prosto z rozmowy.",
     "eyebrow": "Darmowe narzędzie",
     "title": "Narzędzia SEO w ChatGPT i Claude",
-    "lead": "Podłącz mój serwer MCP do ChatGPT, Claude albo innego asystenta. W rozmowie sprawdzisz robots.txt i hreflang, wygenerujesz plik dla botów AI i dostaniesz odpowiedzi oparte na moich poradnikach, z linkami do źródeł.",
+    "lead": "Podłącz mój serwer MCP do ChatGPT, Claude, Copilota albo innego asystenta. W rozmowie sprawdzisz, czy strona jest gotowa na AI, przetestujesz robots.txt i hreflang, wygenerujesz plik dla botów AI i dostaniesz odpowiedzi oparte na moich poradnikach, z linkami do źródeł.",
     "urlLabel": "Adres serwera",
     "copy": "Kopiuj",
     "copied": "Skopiowano",
     "note": "Bez konta i bez klucza. Wszystkie narzędzia tylko odczytują dane.",
     "toolsTitle": "Co potrafi",
-    "toolsLead": "Siedem narzędzi. Asystent sam wybiera, którego użyć, na podstawie Twojego pytania.",
+    "toolsLead": "Osiem narzędzi. Asystent sam wybiera, którego użyć, na podstawie Twojego pytania.",
     "tools": [
+      {
+        "name": "check_ai_readiness",
+        "text": "Pobiera stronę i sprawdza, czy Google i asystenci AI mogą ją odczytać i zacytować."
+      },
       {
         "name": "check_robots_txt",
         "text": "Sprawdza robots.txt i pokazuje, które wyszukiwarki i boty AI mają dostęp do strony."
@@ -43,6 +47,7 @@
     ],
     "examplesTitle": "O co zapytać",
     "examples": [
+      "Czy strona https://twojadomena.pl jest gotowa na AI? Co poprawić najpierw?",
       "Oto mój robots.txt: […]. Czy ChatGPT może cytować moją stronę?",
       "Wygeneruj robots.txt, który wpuszcza wyszukiwanie AI, blokuje trening modeli i zamyka /koszyk/.",
       "Sprawdź te tagi hreflang: […]",
@@ -63,11 +68,35 @@
       {
         "client": "ChatGPT",
         "steps": [
-          "Otwórz Ustawienia, przejdź do Aplikacji i w ustawieniach zaawansowanych włącz tryb dewelopera.",
-          "Wybierz „Utwórz”, wpisz nazwę, wklej adres serwera i ustaw uwierzytelnianie na „Brak”.",
-          "W nowej rozmowie wybierz aplikację z menu narzędzi i zadaj pytanie."
+          "Otwórz w przeglądarce sekcję Plugins (Wtyczki), kliknij „+” i wybierz „Add custom MCP server”.",
+          "Wpisz nazwę, wklej adres serwera, wybierz brak uwierzytelniania i potwierdź ostrzeżenie.",
+          "Utwórz i zainstaluj wtyczkę, a potem zadaj pytanie w nowej rozmowie."
         ],
-        "note": "Tryb dewelopera działa w przeglądarce w planach Plus, Pro, Business, Enterprise i Edu."
+        "note": "Według pomocy OpenAI własne serwery MCP działają w planach Business, Enterprise i Edu, w wersji przeglądarkowej."
+      },
+      {
+        "client": "GitHub Copilot w VS Code",
+        "steps": [
+          "Kliknij przycisk poniżej albo dodaj serwer do pliku .vscode/mcp.json. Potem zapytaj Copilota w trybie agenta."
+        ],
+        "code": "{\n  \"servers\": {\n    \"maciejzieciak-seo\": {\n      \"type\": \"http\",\n      \"url\": \"{url}\"\n    }\n  }\n}",
+        "install": "Dodaj do VS Code"
+      },
+      {
+        "client": "GitHub Copilot CLI",
+        "steps": [
+          "Wpisz w terminalu:"
+        ],
+        "code": "copilot mcp add --transport http maciejzieciak-seo {url}"
+      },
+      {
+        "client": "Microsoft Copilot Studio",
+        "steps": [
+          "W swoim agencie otwórz Tools i wybierz „Add a tool”, „New tool”, a potem „Model Context Protocol”.",
+          "Wpisz nazwę, opis i adres serwera, a uwierzytelnianie ustaw na „None”.",
+          "Dodaj narzędzie do agenta. Gotowego agenta możesz opublikować w Teams i Microsoft 365 Copilot."
+        ],
+        "note": "Potrzebujesz dostępu do Copilot Studio. W firmie zapytaj najpierw administratora."
       },
       {
         "client": "Claude Code",
@@ -88,11 +117,23 @@
     "sources": [
       {
         "label": "Claude: własne konektory (zdalny MCP)",
-        "url": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp"
+        "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
       },
       {
-        "label": "OpenAI: tryb dewelopera w ChatGPT",
-        "url": "https://developers.openai.com/api/docs/guides/developer-mode"
+        "label": "OpenAI: własne serwery MCP w ChatGPT",
+        "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+      },
+      {
+        "label": "VS Code: konfiguracja MCP",
+        "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+      },
+      {
+        "label": "GitHub: MCP w Copilot CLI",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers"
+      },
+      {
+        "label": "Microsoft: serwer MCP w Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent"
       },
       {
         "label": "Claude Code: podłączanie serwerów MCP",
@@ -110,7 +151,7 @@
     "buildTitle": "Jak to jest zbudowane",
     "buildLead": "Ten serwer to działający przykład tego, co planuję dla klientów w usłudze aplikacji w ChatGPT. W małej skali, ale na tych samych zasadach.",
     "build": [
-      "Jeden adres i siedem narzędzi tylko do odczytu, bez logowania.",
+      "Jeden adres i osiem narzędzi tylko do odczytu, bez logowania.",
       "Narzędzia korzystają z tego samego kodu co darmowe narzędzia na stronie, więc wynik w rozmowie jest taki sam jak w przeglądarce.",
       "Treści poradników i usług trafiają do serwera przy każdej publikacji strony. Po zmianie w CMS asystent od razu ma nową wersję.",
       "Każde narzędzie ma opis, który mówi modelowi, kiedy po nie sięgnąć. Od tych opisów zależy, czy asystent użyje narzędzia we właściwym momencie.",
@@ -124,7 +165,7 @@
       },
       {
         "q": "Czy serwer pobiera moją stronę?",
-        "a": "Nie. Narzędzia sprawdzają to, co dostaną w rozmowie. Wklej robots.txt albo tagi hreflang, albo poproś asystenta, żeby sam pobrał plik, jeśli ma dostęp do internetu."
+        "a": "Tylko wtedy, gdy o to poprosisz. Jedno narzędzie, check_ai_readiness, pobiera publiczny adres, który podasz. Pozostałe sprawdzają to, co dostaną w rozmowie, np. wklejony robots.txt albo tagi hreflang."
       },
       {
         "q": "Co dzieje się z danymi, które wysyłam?",
@@ -148,14 +189,18 @@
     "metaDescription": "Free MCP server: connect SEO tools to ChatGPT or Claude. Check robots.txt and hreflang and ask about the guides right in the chat.",
     "eyebrow": "Free tool",
     "title": "SEO tools in ChatGPT and Claude",
-    "lead": "Connect my MCP server to ChatGPT, Claude or another assistant. Check robots.txt and hreflang, generate a file for AI bots and get answers based on my guides, with links to the sources, all inside the chat.",
+    "lead": "Connect my MCP server to ChatGPT, Claude, Copilot or another assistant. Check whether a page is ready for AI, test robots.txt and hreflang, generate a file for AI bots and get answers based on my guides, with links to the sources, all inside the chat.",
     "urlLabel": "Server URL",
     "copy": "Copy",
     "copied": "Copied",
     "note": "No account and no key. Every tool is read-only.",
     "toolsTitle": "What it can do",
-    "toolsLead": "Seven tools. The assistant picks the right one based on your question.",
+    "toolsLead": "Eight tools. The assistant picks the right one based on your question.",
     "tools": [
+      {
+        "name": "check_ai_readiness",
+        "text": "Fetches a page and checks whether Google and AI assistants can read and cite it."
+      },
       {
         "name": "check_robots_txt",
         "text": "Checks a robots.txt and shows which search engines and AI bots can access the site."
@@ -187,6 +232,7 @@
     ],
     "examplesTitle": "What to ask",
     "examples": [
+      "Is https://yourdomain.com ready for AI? What should I fix first?",
       "Here is my robots.txt: […]. Can ChatGPT cite my site?",
       "Generate a robots.txt that allows AI search, blocks model training and closes /cart/.",
       "Check these hreflang tags: […]",
@@ -207,11 +253,35 @@
       {
         "client": "ChatGPT",
         "steps": [
-          "Open Settings, go to Apps and turn on developer mode in the advanced settings.",
-          "Choose “Create”, enter a name, paste the server URL and set authentication to “None”.",
-          "In a new chat, pick the app from the tools menu and ask your question."
+          "On the web, open Plugins, click “+” and choose “Add custom MCP server”.",
+          "Enter a name, paste the server URL, choose no authentication and accept the warning.",
+          "Create and install the plugin, then ask your question in a new chat."
         ],
-        "note": "Developer mode works on the web on Plus, Pro, Business, Enterprise and Edu plans."
+        "note": "According to OpenAI’s help centre, custom MCP servers are available on Business, Enterprise and Edu plans, on the web."
+      },
+      {
+        "client": "GitHub Copilot in VS Code",
+        "steps": [
+          "Click the button below or add the server to .vscode/mcp.json. Then ask Copilot in agent mode."
+        ],
+        "code": "{\n  \"servers\": {\n    \"maciejzieciak-seo\": {\n      \"type\": \"http\",\n      \"url\": \"{url}\"\n    }\n  }\n}",
+        "install": "Add to VS Code"
+      },
+      {
+        "client": "GitHub Copilot CLI",
+        "steps": [
+          "Run in your terminal:"
+        ],
+        "code": "copilot mcp add --transport http maciejzieciak-seo {url}"
+      },
+      {
+        "client": "Microsoft Copilot Studio",
+        "steps": [
+          "In your agent, open Tools and choose “Add a tool”, “New tool”, then “Model Context Protocol”.",
+          "Enter a name, a description and the server URL, and set authentication to “None”.",
+          "Add the tool to your agent. You can publish the finished agent to Teams and Microsoft 365 Copilot."
+        ],
+        "note": "You need access to Copilot Studio. At work, ask your admin first."
       },
       {
         "client": "Claude Code",
@@ -232,11 +302,23 @@
     "sources": [
       {
         "label": "Claude: custom connectors (remote MCP)",
-        "url": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp"
+        "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
       },
       {
-        "label": "OpenAI: ChatGPT developer mode",
-        "url": "https://developers.openai.com/api/docs/guides/developer-mode"
+        "label": "OpenAI: custom MCP servers in ChatGPT",
+        "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+      },
+      {
+        "label": "VS Code: MCP configuration",
+        "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+      },
+      {
+        "label": "GitHub: MCP in Copilot CLI",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers"
+      },
+      {
+        "label": "Microsoft: MCP servers in Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent"
       },
       {
         "label": "Claude Code: connecting MCP servers",
@@ -254,7 +336,7 @@
     "buildTitle": "How it is built",
     "buildLead": "This server is a working example of what I plan for clients in the ChatGPT app service. Small scale, same principles.",
     "build": [
-      "One URL and seven read-only tools, with no login.",
+      "One URL and eight read-only tools, with no login.",
       "The tools run the same code as the free tools on this site, so the result in the chat matches the one in your browser.",
       "Guide and service content reaches the server every time the site is published. After a change in the CMS the assistant has the new version straight away.",
       "Each tool has a description that tells the model when to use it. Those descriptions decide whether the assistant reaches for the tool at the right moment.",
@@ -268,7 +350,7 @@
       },
       {
         "q": "Does the server fetch my site?",
-        "a": "No. The tools check whatever they receive in the chat. Paste your robots.txt or hreflang tags, or ask the assistant to fetch the file itself if it has web access."
+        "a": "Only when you ask it to. One tool, check_ai_readiness, fetches the public URL you give it. The others check whatever they receive in the chat, such as a pasted robots.txt or hreflang tags."
       },
       {
         "q": "What happens to the data I send?",
