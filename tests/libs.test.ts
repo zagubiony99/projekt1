@@ -5,6 +5,7 @@ import { generateRobots } from '../src/lib/robots-gen.ts';
 import { parseInput, checkHreflang, codeProblem } from '../src/lib/hreflang.ts';
 import { analyse, summary, visibleText, jsonLdTypes } from '../src/lib/ai-ready.ts';
 import { safeUrl } from '../src/lib/ai-ready-fetch.ts';
+import { isPublicIp, publicFetch } from '../netlify/lib/public-fetch.ts';
 let pass = 0, fail = 0;
 const eq = (name: string, got: unknown, want: unknown) => {
   const ok = JSON.stringify(got) === JSON.stringify(want);
@@ -84,5 +85,9 @@ eq('url: ipv6 blocked', blocked('http://[::1]/'), 'blocked');
 eq('url: odd port blocked', blocked('https://example.com:8443/'), 'blocked');
 eq('url: ftp invalid', blocked('ftp://example.com/'), 'invalidUrl');
 eq('url: internal name blocked', blocked('http://intranet/'), 'blocked');
+// Netlify fetch: internal addresses refused, also behind a host name
+for (const ip of ['127.0.0.1', '10.1.2.3', '169.254.169.254', '172.20.0.1', '192.168.1.1', '100.64.0.1', '0.0.0.0', '::1', 'fd00::1', 'fe80::1', '::ffff:127.0.0.1', '::ffff:7f00:1', '64:ff9b::7f00:1', '2002:7f00:1::']) eq(`ip ${ip} refused`, isPublicIp(ip), false);
+for (const ip of ['8.8.8.8', '172.32.0.1', '2606:4700::1111', '2a00:1450:4001::1']) eq(`ip ${ip} allowed`, isPublicIp(ip), true);
+eq('localhost refused at connection', await publicFetch('http://localhost:8099/').then(() => 'fetched', (e) => String(e?.cause?.message ?? e)), 'Address not allowed');
 console.log(`unit: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

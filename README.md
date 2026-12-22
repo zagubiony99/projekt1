@@ -121,16 +121,18 @@ Pliki dla wyszukiwarek i AI generują się same przy buildzie: `sitemap-index.xm
 
 ## Wdrożenie
 
-**Cloudflare Pages (zalecane, za darmo).** Ustawienia są w repozytorium (`wrangler.toml`, `.nvmrc`), więc wystarczy:
+**Netlify (już podpięte do repozytorium).** `netlify.toml` ustawia budowanie (`npm run build`, folder `dist`), a `netlify/functions/` uruchamia serwer MCP (`/mcp`) i test gotowości na AI (`/api/ai-check`). Każdy push do `main` publikuje stronę sam. Domena: Netlify → projekt → **Domain management → Add a domain** → `maciejzieciak.com`. Zostaw podpięty tylko jeden projekt Netlify, drugi publikowałby kopię strony.
+
+**Cloudflare Pages (druga opcja, za darmo).** Ustawienia są w repozytorium (`wrangler.toml`, `.nvmrc`), więc wystarczy:
 1. Zmerguj PR do `main`.
 2. dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git** → repozytorium `zagubiony99/projekt1`.
 3. Production branch: `main`. Framework preset: **Astro**. Build command: `npm run build`. Output: `dist`. Zapisz i poczekaj na pierwszy build (ok. 2 min): strona działa pod adresem `*.pages.dev`.
 4. **Custom domains → Set up a domain** → `maciejzieciak.com` (i `www.maciejzieciak.com`). Jeśli domena jest u innego rejestratora, Cloudflare pokaże, jakie serwery DNS ustawić.
 5. Każdy kolejny push do `main` (także zapis w CMS) publikuje stronę sama.
 
-Folder `dist/` to zwykłe pliki statyczne, więc strona działa też na Netlify, Vercel albo GitHub Pages (bez `/mcp`).
+Folder `dist/` to zwykłe pliki statyczne, więc strona działa też na Vercel albo GitHub Pages (bez `/mcp` i testu AI).
 
-**Serwer MCP (`/mcp`) i test gotowości na AI (`/api/ai-check`) wymagają Cloudflare Pages.** Plik `functions/mcp.ts` to funkcja Cloudflare Pages: wdraża się sama razem ze stroną, bez dodatkowej konfiguracji. Na innym hostingu strona zadziała, ale adres `/mcp` nie. Test lokalny:
+**Serwer MCP (`/mcp`) i test gotowości na AI (`/api/ai-check`) działają na Netlify i Cloudflare Pages.** Wspólny kod jest w `functions/`, a `netlify/functions/` tylko go uruchamia na Netlify. Wdraża się sam razem ze stroną, bez dodatkowej konfiguracji. Na innym hostingu strona zadziała, ale te dwa adresy nie. Test lokalny:
 
 ```bash
 npm run build

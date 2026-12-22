@@ -1,10 +1,14 @@
 // Fetches what the AI readiness check needs (page, robots.txt, llms.txt, sitemap) from a public
-// website. Runs on Cloudflare (Pages Functions). Guards: http(s) only, no IP addresses, no
+// website. Runs on Cloudflare (Pages Functions) or Netlify (netlify/functions). Guards: http(s) only, no IP addresses, no
 // internal host names, default ports only, every redirect re-checked, time and size limits.
 // Only the analysis leaves the server, never the fetched content.
 import type { Fetched } from './ai-ready.ts';
 
 export const UA = 'MZ-AI-Readiness/1.0 (+https://maciejzieciak.com/narzedzia/gotowosc-strony-na-ai/)';
+// Netlify swaps in a fetch that refuses internal IP addresses (netlify/lib/public-fetch.ts)
+let doFetch: typeof fetch = (url, init) => fetch(url, init);
+export const useFetch = (f: typeof fetch) => { doFetch = f; };
+
 const MAX_HTML = 2_500_000;
 const MAX_TXT = 500_000;
 
@@ -55,7 +59,7 @@ async function readCapped(res: Response, max: number): Promise<string> {
 async function get(url: URL, allowLocal: boolean, accept: string): Promise<{ res: Response; url: URL; redirects: number }> {
   let cur = url;
   for (let i = 0; i <= 5; i++) {
-    const res = await fetch(cur.href, {
+    const res = await doFetch(cur.href, {
       redirect: 'manual',
       headers: { 'User-Agent': UA, Accept: accept, 'Accept-Language': 'pl,en;q=0.8' },
       signal: AbortSignal.timeout(10_000),

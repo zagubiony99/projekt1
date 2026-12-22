@@ -8,6 +8,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getDict(lang);
 const pl = lang === 'pl';
+// Netlify sets NETLIFY during its builds, so the policy names the host that really serves the site
+const host = process.env.NETLIFY ? 'Netlify, Inc.' : 'Cloudflare, Inc.';
 const other = getDict(lang === 'pl' ? 'en' : 'pl');
 const tracking = Boolean(site.gtmId);
 // the form provider follows the settings: Web3Forms (key) or Formspree (endpoint)
@@ -30,11 +32,11 @@ const mail = site.email;
         <h2>Cookies i analityka</h2>
         <p>{tracking ? 'Strona korzysta z Google Tag Manager. Pliki cookies analityczne i reklamowe (np. Google Analytics, Google Ads, LinkedIn) są włączane wyłącznie po Twojej zgodzie wyrażonej w banerze. Zgodę możesz w każdej chwili zmienić w „Ustawieniach cookies” w stopce.' : 'Strona nie używa analityki ani plików cookies śledzących.'} Fonty są wczytywane z tego samego serwera co strona, a nie z zewnętrznych usług.</p>
         <h2>Darmowe narzędzia i serwer MCP</h2>
-        <p>Treści wklejane do darmowych narzędzi (np. robots.txt albo tagi hreflang) są sprawdzane w Twojej przeglądarce i nigdzie nie są wysyłane. Serwer MCP przetwarza przesłane dane tylko po to, żeby zwrócić wynik, i ich nie zapisuje.</p>
+        <p>Treści wklejane do darmowych narzędzi (np. robots.txt albo tagi hreflang) są sprawdzane w Twojej przeglądarce i nigdzie nie są wysyłane. Wyjątkiem jest test „Czy Twoja strona jest gotowa na AI?”: serwer pobiera podany adres, zwraca wynik i niczego nie zapisuje. Serwer MCP przetwarza przesłane dane tylko po to, żeby zwrócić wynik, i ich nie zapisuje.</p>
         <h2>Odbiorcy danych</h2>
         <p>Dane przetwarzają w moim imieniu dostawcy usług, wyłącznie w zakresie potrzebnym do działania strony:</p>
         <ul>
-          <li><b>Cloudflare, Inc.</b> – hosting strony i serwera MCP, ochrona przed atakami.</li>
+          <li><b>{host}</b> – hosting strony i serwera MCP, ochrona przed atakami.</li>
           {formProvider && <li><b>{formProvider}</b> – przekazanie wiadomości z formularza na mój adres e-mail.</li>}
           <li><b>Google</b> (Google Ireland Ltd. i Google LLC) – poczta e-mail{tracking ? ', Google Tag Manager, Google Analytics i Google Ads (te trzy tylko po Twojej zgodzie)' : ''}.</li>
           {tracking && <li><b>LinkedIn Ireland Unlimited Company</b> – reklamy i pomiar ich skuteczności, tylko po Twojej zgodzie.</li>}
@@ -43,7 +45,7 @@ const mail = site.email;
         <p>Część dostawców ma siedzibę w USA albo przetwarza tam dane. Przekazanie odbywa się na podstawie decyzji Komisji Europejskiej o odpowiednim stopniu ochrony (EU-US Data Privacy Framework) albo standardowych klauzul umownych zatwierdzonych przez Komisję.</p>
         <h2>Twoje prawa</h2>
         <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz sprzeciwu, a także prawo skargi do Prezesa UODO. W sprawach danych napisz na <a href={`mailto:${mail}`}>{mail}</a>.</p>
-        <p class="upd">Ostatnia aktualizacja: listopad 2026 r.</p>
+        <p class="upd">Ostatnia aktualizacja: grudzień 2026 r.</p>
       </>
     ) : (
       <>
@@ -56,11 +58,11 @@ const mail = site.email;
         <h2>Cookies and analytics</h2>
         <p>{tracking ? 'This website uses Google Tag Manager. Analytics and advertising cookies (e.g. Google Analytics, Google Ads, LinkedIn) are only switched on after you consent in the banner. You can change your choice at any time via “Cookie settings” in the footer.' : 'This website uses no analytics and no tracking cookies.'} Fonts are served from the same server as the site, not from third-party services.</p>
         <h2>Free tools and the MCP server</h2>
-        <p>Content you paste into the free tools (e.g. robots.txt or hreflang tags) is checked in your browser and is not sent anywhere. The MCP server processes the data it receives only to return a result, and does not store it.</p>
+        <p>Content you paste into the free tools (e.g. robots.txt or hreflang tags) is checked in your browser and is not sent anywhere. The exception is the AI readiness check: the server fetches the address you enter, returns the result and stores nothing. The MCP server processes the data it receives only to return a result, and does not store it.</p>
         <h2>Recipients</h2>
         <p>Service providers process data on my behalf, only as far as needed to run the website:</p>
         <ul>
-          <li><b>Cloudflare, Inc.</b> – hosting of the website and the MCP server, protection against attacks.</li>
+          <li><b>{host}</b> – hosting of the website and the MCP server, protection against attacks.</li>
           {formProvider && <li><b>{formProvider}</b> – delivering form messages to my email address.</li>}
           <li><b>Google</b> (Google Ireland Ltd. and Google LLC) – email{tracking ? ', Google Tag Manager, Google Analytics and Google Ads (the last three only with your consent)' : ''}.</li>
           {tracking && <li><b>LinkedIn Ireland Unlimited Company</b> – advertising and measuring its results, only with your consent.</li>}
@@ -69,7 +71,7 @@ const mail = site.email;
         <p>Some providers are based in the USA or process data there. Such transfers rely on the European Commission’s adequacy decision (EU-US Data Privacy Framework) or on standard contractual clauses approved by the Commission.</p>
         <h2>Your rights</h2>
         <p>You have the right to access, rectify, erase, restrict and port your data, to object, and to lodge a complaint with a supervisory authority. For anything data-related, email <a href={`mailto:${mail}`}>{mail}</a>.</p>
-        <p class="upd">Last updated: November 2026.</p>
+        <p class="upd">Last updated: December 2026.</p>
       </>
     )}
   </main>
