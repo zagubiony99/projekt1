@@ -7,3 +7,10 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# One address for Google: the default Netlify address sends everyone to the domain
+[[redirects]]
+  from = "https://wizardly-spence-a78f82.netlify.app/*"
+  to = "https://maciejzieciak.com/:splat"
+  status = 301
+  force = true

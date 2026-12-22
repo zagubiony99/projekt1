@@ -12,6 +12,7 @@ const pl = lang === 'pl';
 const host = process.env.NETLIFY ? 'Netlify, Inc.' : 'Cloudflare, Inc.';
 const other = getDict(lang === 'pl' ? 'en' : 'pl');
 const tracking = Boolean(site.gtmId);
+const ga4 = Boolean(site.ga4Id); // Google Analytics on its own, without Tag Manager or ads
 // the form provider follows the settings: Web3Forms (key) or Formspree (endpoint)
 const formProvider = /formspree/i.test(site.formEndpoint) ? 'Formspree' : site.formEndpoint ? 'Web3Forms' : '';
 const controller = site.company ? `${site.name}, ${site.company}` : site.name;
@@ -30,7 +31,7 @@ const mail = site.email;
         <h2>Dane techniczne</h2>
         <p>Przy każdej wizycie serwer hostingu automatycznie przetwarza dane techniczne, m.in. adres IP, typ przeglądarki i adres odwiedzanej strony, żeby dostarczyć stronę i chronić ją przed atakami (art. 6 ust. 1 lit. f RODO). Nie używam ich do rozpoznawania odwiedzających.</p>
         <h2>Cookies i analityka</h2>
-        <p>{tracking ? 'Strona korzysta z Google Tag Manager. Pliki cookies analityczne i reklamowe (np. Google Analytics, Google Ads, LinkedIn) są włączane wyłącznie po Twojej zgodzie wyrażonej w banerze. Zgodę możesz w każdej chwili zmienić w „Ustawieniach cookies” w stopce.' : 'Strona nie używa analityki ani plików cookies śledzących.'} Fonty są wczytywane z tego samego serwera co strona, a nie z zewnętrznych usług.</p>
+        <p>{tracking ? 'Strona korzysta z Google Tag Manager. Pliki cookies analityczne i reklamowe (np. Google Analytics, Google Ads, LinkedIn) są włączane wyłącznie po Twojej zgodzie wyrażonej w banerze. Zgodę możesz w każdej chwili zmienić w „Ustawieniach cookies” w stopce.' : ga4 ? 'Strona korzysta z Google Analytics do statystyk odwiedzin. Skrypt i pliki cookies Google są wczytywane wyłącznie po Twojej zgodzie wyrażonej w banerze (art. 6 ust. 1 lit. a RODO). Zgodę możesz w każdej chwili wycofać w „Ustawieniach cookies” w stopce.' : 'Strona nie używa analityki ani plików cookies śledzących.'} Fonty są wczytywane z tego samego serwera co strona, a nie z zewnętrznych usług.</p>
         <h2>Darmowe narzędzia i serwer MCP</h2>
         <p>Treści wklejane do darmowych narzędzi (np. robots.txt albo tagi hreflang) są sprawdzane w Twojej przeglądarce i nigdzie nie są wysyłane. Wyjątkiem jest test „Czy Twoja strona jest gotowa na AI?”: serwer pobiera podany adres, zwraca wynik i niczego nie zapisuje. Serwer MCP przetwarza przesłane dane tylko po to, żeby zwrócić wynik, i ich nie zapisuje.</p>
         <h2>Odbiorcy danych</h2>
@@ -38,7 +39,7 @@ const mail = site.email;
         <ul>
           <li><b>{host}</b> – hosting strony i serwera MCP, ochrona przed atakami.</li>
           {formProvider && <li><b>{formProvider}</b> – przekazanie wiadomości z formularza na mój adres e-mail.</li>}
-          <li><b>Google</b> (Google Ireland Ltd. i Google LLC) – poczta e-mail{tracking ? ', Google Tag Manager, Google Analytics i Google Ads (te trzy tylko po Twojej zgodzie)' : ''}.</li>
+          <li><b>Google</b> (Google Ireland Ltd. i Google LLC) – poczta e-mail{tracking ? ', Google Tag Manager, Google Analytics i Google Ads (te trzy tylko po Twojej zgodzie)' : ga4 ? ', Google Analytics (tylko po Twojej zgodzie)' : ''}.</li>
           {tracking && <li><b>LinkedIn Ireland Unlimited Company</b> – reklamy i pomiar ich skuteczności, tylko po Twojej zgodzie.</li>}
         </ul>
         <h2>Przekazywanie danych poza Europę</h2>
@@ -56,7 +57,7 @@ const mail = site.email;
         <h2>Technical data</h2>
         <p>On every visit the hosting server automatically processes technical data such as your IP address, browser type and the address of the page you open, to deliver the site and protect it from attacks (Art. 6(1)(f) GDPR). I do not use it to identify visitors.</p>
         <h2>Cookies and analytics</h2>
-        <p>{tracking ? 'This website uses Google Tag Manager. Analytics and advertising cookies (e.g. Google Analytics, Google Ads, LinkedIn) are only switched on after you consent in the banner. You can change your choice at any time via “Cookie settings” in the footer.' : 'This website uses no analytics and no tracking cookies.'} Fonts are served from the same server as the site, not from third-party services.</p>
+        <p>{tracking ? 'This website uses Google Tag Manager. Analytics and advertising cookies (e.g. Google Analytics, Google Ads, LinkedIn) are only switched on after you consent in the banner. You can change your choice at any time via “Cookie settings” in the footer.' : ga4 ? 'This website uses Google Analytics for visitor statistics. The Google script and cookies are only loaded after you consent in the banner (Art. 6(1)(a) GDPR). You can withdraw your consent at any time via “Cookie settings” in the footer.' : 'This website uses no analytics and no tracking cookies.'} Fonts are served from the same server as the site, not from third-party services.</p>
         <h2>Free tools and the MCP server</h2>
         <p>Content you paste into the free tools (e.g. robots.txt or hreflang tags) is checked in your browser and is not sent anywhere. The exception is the AI readiness check: the server fetches the address you enter, returns the result and stores nothing. The MCP server processes the data it receives only to return a result, and does not store it.</p>
         <h2>Recipients</h2>
@@ -64,7 +65,7 @@ const mail = site.email;
         <ul>
           <li><b>{host}</b> – hosting of the website and the MCP server, protection against attacks.</li>
           {formProvider && <li><b>{formProvider}</b> – delivering form messages to my email address.</li>}
-          <li><b>Google</b> (Google Ireland Ltd. and Google LLC) – email{tracking ? ', Google Tag Manager, Google Analytics and Google Ads (the last three only with your consent)' : ''}.</li>
+          <li><b>Google</b> (Google Ireland Ltd. and Google LLC) – email{tracking ? ', Google Tag Manager, Google Analytics and Google Ads (the last three only with your consent)' : ga4 ? ', Google Analytics (only with your consent)' : ''}.</li>
           {tracking && <li><b>LinkedIn Ireland Unlimited Company</b> – advertising and measuring its results, only with your consent.</li>}
         </ul>
         <h2>Transfers outside Europe</h2>

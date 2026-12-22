@@ -57,7 +57,8 @@ SITE = [
       'Np. https://formspree.io/f/xxxx albo https://api.web3forms.com/submit. Puste = formularz otwiera program pocztowy.'),
     s('formAccessKey', 'Klucz Web3Forms', 'Klucz z web3forms.com (przychodzi mailem na adres, na który mają trafiać zgłoszenia). Wystarczy go wkleić: adres formularza uzupełni się sam. Dla Formspree zostaw puste.'),
     s('bookingUrl', 'Link do kalendarza', 'Cal.com albo Calendly. Gdy jest ustawiony, przy formularzu pojawia się „Wolisz od razu wybrać termin?”.'),
-    s('gtmId', 'Google Tag Manager ID', 'Np. GTM-XXXXXXX. Puste = brak analityki, brak banera cookies.'),
+    s('gtmId', 'Google Tag Manager ID', 'Np. GTM-XXXXXXX. Najpierw spróbuj prostszego pola niżej. Puste = bez Tag Managera.'),
+    s('ga4Id', 'Google Analytics 4 (ID pomiaru)', 'Np. G-XXXXXXXXXX. Wystarczy do statystyk. Strona sama pokaże baner cookies i włączy Google Analytics dopiero po zgodzie. Gdy wpisany jest Tag Manager, to pole jest pomijane.'),
 ]
 
 # ---- one language of the site (content/pl.json, content/en.json) ---------------
@@ -252,8 +253,8 @@ COPY = [
         s('menu', 'Przycisk menu (telefon)'), s('close', 'Zamknij menu (telefon)'),
     ]),
     obj('consent', 'Baner cookies', [
-        t('text', 'Tekst'), s('accept', 'Akceptuj'), s('reject', 'Odrzuć'), s('more', 'Link do polityki'), s('settings', 'Ustawienia cookies'),
-    ], 'Widoczny tylko, gdy w ustawieniach jest Google Tag Manager ID.'),
+        t('text', 'Tekst (Tag Manager: analityka i reklamy)'), t('textAnalytics', 'Tekst (samo Google Analytics)'), s('accept', 'Akceptuj'), s('reject', 'Odrzuć'), s('more', 'Link do polityki'), s('settings', 'Ustawienia cookies'),
+    ], 'Widoczny tylko, gdy w ustawieniach jest Google Analytics albo Google Tag Manager.'),
     obj('privacy', 'Polityka prywatności (SEO)', [
         s('label', 'Tytuł strony'),
         t('description', 'Opis (meta description)', 'Do 155 znaków.'),

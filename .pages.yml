@@ -51,7 +51,11 @@ content:
   - name: gtmId
     label: Google Tag Manager ID
     type: string
-    description: Np. GTM-XXXXXXX. Puste = brak analityki, brak banera cookies.
+    description: Np. GTM-XXXXXXX. Najpierw spróbuj prostszego pola niżej. Puste = bez Tag Managera.
+  - name: ga4Id
+    label: Google Analytics 4 (ID pomiaru)
+    type: string
+    description: Np. G-XXXXXXXXXX. Wystarczy do statystyk. Strona sama pokaże baner cookies i włączy Google Analytics dopiero po zgodzie. Gdy wpisany jest Tag Manager, to pole jest pomijane.
 - name: pages
   label: Strona główna
   type: group
@@ -706,7 +710,10 @@ content:
       type: object
       fields:
       - name: text
-        label: Tekst
+        label: 'Tekst (Tag Manager: analityka i reklamy)'
+        type: text
+      - name: textAnalytics
+        label: Tekst (samo Google Analytics)
         type: text
       - name: accept
         label: Akceptuj
@@ -720,7 +727,7 @@ content:
       - name: settings
         label: Ustawienia cookies
         type: string
-      description: Widoczny tylko, gdy w ustawieniach jest Google Tag Manager ID.
+      description: Widoczny tylko, gdy w ustawieniach jest Google Analytics albo Google Tag Manager.
     - name: privacy
       label: Polityka prywatności (SEO)
       type: object
@@ -1399,7 +1406,10 @@ content:
       type: object
       fields:
       - name: text
-        label: Tekst
+        label: 'Tekst (Tag Manager: analityka i reklamy)'
+        type: text
+      - name: textAnalytics
+        label: Tekst (samo Google Analytics)
         type: text
       - name: accept
         label: Akceptuj
@@ -1413,7 +1423,7 @@ content:
       - name: settings
         label: Ustawienia cookies
         type: string
-      description: Widoczny tylko, gdy w ustawieniach jest Google Tag Manager ID.
+      description: Widoczny tylko, gdy w ustawieniach jest Google Analytics albo Google Tag Manager.
     - name: privacy
       label: Polityka prywatności (SEO)
       type: object

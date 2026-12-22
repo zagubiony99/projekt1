@@ -207,8 +207,12 @@ button {
   max-width: 820px;
   margin: 0 auto clamp(48px, 6vw, 80px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* see Hero.astro */
   gap: 16px;
   justify-items: center;
+}
+@media (max-width: 350px) {
+  .h2 { font-size: 2rem; }
 }
 
 /* ---------- Type ---------- */

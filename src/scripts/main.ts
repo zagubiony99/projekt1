@@ -352,8 +352,13 @@ if (sticky) {
   document.querySelectorAll('.contact, footer').forEach((el) => hideOver.observe(el));
 }
 
-/* ---------- Measurement: first-touch campaign source + click events for GTM ---------- */
-const dl = (o: Record<string, unknown>) => ((window as any).dataLayer ??= []).push(o);
+/* ---------- Measurement: first-touch campaign source + click events for GTM or GA4 ---------- */
+const dl = ({ event, ...params }: Record<string, unknown>) => {
+  const w = window as any;
+  // GA4 without Tag Manager takes gtag events, and only after consent has loaded it
+  if (w.mzAnalytics) { if (w.mzGa4) w.gtag('event', event, params); return; }
+  (w.dataLayer ??= []).push({ event, ...params });
+};
 const SRC = 'mz-source';
 try {
   const q = new URLSearchParams(location.search);
