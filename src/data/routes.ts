@@ -33,6 +33,7 @@ export const pageRoutes = {
 // The article copy lives in content/guides/<key>.json.
 export const guideRoutes = [
   { key: 'chatgpt-apps', service: 'mcp', slug: { pl: 'aplikacja-w-chatgpt-mcp', en: 'chatgpt-apps-mcp' } },
+  { key: 'mcp-teams', service: 'mcp', slug: { pl: 'mcp-w-microsoft-teams', en: 'mcp-server-microsoft-teams' } },
   { key: 'ai-overviews', service: 'ai', slug: { pl: 'ai-overviews-jak-przygotowac-strone', en: 'ai-overviews-how-to-prepare' } },
   { key: 'ai-bots', service: 'ai', slug: { pl: 'boty-ai-robots-txt', en: 'ai-bots-robots-txt' } },
   { key: 'audit-cost', service: 'audit', slug: { pl: 'audyt-seo-cena', en: 'seo-audit-cost' } },

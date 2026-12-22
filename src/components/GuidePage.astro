@@ -123,7 +123,7 @@ const extraLd = [
           </aside>
         )}
 
-        {key === 'chatgpt-apps' && (
+        {(key === 'chatgpt-apps' || key === 'mcp-teams') && (
           <aside class="demo" aria-label={mcpServer[lang].demoTitle}>
             <p class="demo-h">{mcpServer[lang].demoTitle}</p>
             <p class="demo-d">{mcpServer[lang].demoText}</p>

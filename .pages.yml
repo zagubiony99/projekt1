@@ -6038,6 +6038,129 @@ content:
           label: Adres
           type: string
         list: true
+  - name: guide-mcp-teams
+    label: Własny serwer MCP w Teams
+    type: file
+    path: content/guides/mcp-teams.json
+    format: json
+    description: Adres poradnika jest stały (src/data/routes.ts). Po zmianie treści zaktualizuj datę aktualizacji.
+    fields:
+    - name: published
+      label: Data publikacji
+      type: date
+    - name: updated
+      label: Data aktualizacji
+      type: date
+    - name: pl
+      label: Po polsku
+      type: object
+      fields:
+      - name: metaTitle
+        label: 'SEO: tytuł'
+        type: string
+        description: Do 60 znaków.
+      - name: metaDescription
+        label: 'SEO: opis'
+        type: text
+        description: Do 155 znaków.
+      - name: title
+        label: Tytuł (H1)
+        type: string
+      - name: lead
+        label: Wstęp
+        type: text
+      - name: sections
+        label: Rozdziały
+        type: object
+        fields:
+        - name: h
+          label: Nagłówek rozdziału (H2)
+          type: string
+          description: Trafia też do spisu treści.
+        - name: body
+          label: Treść (HTML)
+          type: code
+          options:
+            format: html
+          description: Akapity <p>, listy <ul>/<ol>, pogrubienie <strong>, linki <a href='/…'>, tabele <table>.
+        list: true
+      - name: faq
+        label: FAQ
+        type: object
+        fields:
+        - name: q
+          label: Pytanie
+          type: string
+        - name: a
+          label: Odpowiedź
+          type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
+    - name: en
+      label: Po angielsku
+      type: object
+      fields:
+      - name: metaTitle
+        label: 'SEO: tytuł'
+        type: string
+        description: Do 60 znaków.
+      - name: metaDescription
+        label: 'SEO: opis'
+        type: text
+        description: Do 155 znaków.
+      - name: title
+        label: Tytuł (H1)
+        type: string
+      - name: lead
+        label: Wstęp
+        type: text
+      - name: sections
+        label: Rozdziały
+        type: object
+        fields:
+        - name: h
+          label: Nagłówek rozdziału (H2)
+          type: string
+          description: Trafia też do spisu treści.
+        - name: body
+          label: Treść (HTML)
+          type: code
+          options:
+            format: html
+          description: Akapity <p>, listy <ul>/<ol>, pogrubienie <strong>, linki <a href='/…'>, tabele <table>.
+        list: true
+      - name: faq
+        label: FAQ
+        type: object
+        fields:
+        - name: q
+          label: Pytanie
+          type: string
+        - name: a
+          label: Odpowiedź
+          type: text
+        list: true
+      - name: sources
+        label: Źródła (oficjalna dokumentacja)
+        type: object
+        fields:
+        - name: label
+          label: Nazwa
+          type: string
+        - name: url
+          label: Adres
+          type: string
+        list: true
   - name: guide-ai-overviews
     label: 'AI Overviews i ChatGPT: jak przygotować stronę'
     type: file

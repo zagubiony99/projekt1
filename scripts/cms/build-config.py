@@ -324,6 +324,7 @@ GUIDE = [
 
 GUIDES = [  # key, label in the CMS menu
     ('chatgpt-apps', 'Aplikacja w ChatGPT (MCP)'),
+    ('mcp-teams', 'Własny serwer MCP w Teams'),
     ('ai-overviews', 'AI Overviews i ChatGPT: jak przygotować stronę'),
     ('ai-bots', 'Boty AI w robots.txt'),
     ('audit-cost', 'Audyt SEO: od czego zależy cena'),
