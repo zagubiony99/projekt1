@@ -130,7 +130,8 @@
       "Adobe Analytics",
       "Google Search Console",
       "Bing Webmaster Tools",
-      "GetBeast"
+      "CrawlBeast",
+      "LogBeast"
     ]
   },
   "bands": {

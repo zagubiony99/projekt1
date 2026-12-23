@@ -41,6 +41,10 @@ const v = {
     : [['Living room', '21.5°', 'temp'], ['Lights', 'on', 'bulb'], ['Solar today', '18.4 kWh', 'sun'], ['Front door', 'locked', 'lock']],
   haUse: pl ? 'Zużycie prądu' : 'Energy use',
   haNow: pl ? 'taniej od 22:00' : 'cheaper from 10 pm',
+  // Spam audit: the site's own pages next to one somebody injected
+  spamRows: pl
+    ? [['/oferta', 'ok'], ['/kontakt', 'ok'], ['/kasyno-bonus', 'stop'], ['/blog', 'ok']]
+    : [['/services', 'ok'], ['/contact', 'ok'], ['/casino-bonus', 'stop'], ['/blog', 'ok']],
   markets: pl ? 'rynków' : 'markets',
   currency: (n: number) => (pl ? `${n} zł` : `PLN ${n}`),
   category: pl ? 'Buty' : 'Shoes',
@@ -174,6 +178,13 @@ const icons: Record<string, string> = {
                   ))}
                 </ul>
               )}
+              {it.key === 'spam' && (
+                <ul class="pipe">
+                  {v.spamRows.map(([label, st], k) => (
+                    <li class={`s-${st}`} style={`--k:${k}`}><i></i><span>{label}</span><b>{st === 'ok' ? '✓' : 'spam'}</b></li>
+                  ))}
+                </ul>
+              )}
               {it.key === 'content' && (
                 <div class="cluster">
                   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -302,7 +313,7 @@ const icons: Record<string, string> = {
     transition: transform 0.5s var(--ease-out), box-shadow 0.6s var(--ease-out);
   }
   /* five soft colours that repeat, so neighbours always differ */
-  .v-mcp, .v-large { --tint: #dcf1e6; }
+  .v-mcp, .v-large, .v-spam { --tint: #dcf1e6; }
   .v-schema, .v-intl { --tint: #fdebc8; }
   .v-webops, .v-migration { --tint: #e9e3fd; }
   .v-data, .v-ecom { --tint: #ffe1d6; }

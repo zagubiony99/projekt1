@@ -143,7 +143,7 @@ COPY = [
         items('common', 'Z czym przychodzą klienci', [
             s('t', 'Problem'),
             {'name': 'key', 'label': 'Usługa, do której prowadzi link', 'type': 'select',
-             'options': {'values': ['audit', 'ai', 'mcp', 'schema', 'webops', 'data', 'content', 'large', 'intl', 'migration', 'ecom', 'ha']}},
+             'options': {'values': ['audit', 'ai', 'mcp', 'schema', 'webops', 'data', 'content', 'large', 'intl', 'migration', 'spam', 'ecom', 'ha']}},
         ]),
     ], 'Treść kart usług edytujesz w sekcji „Usługi”.'),
     obj('experience', 'Doświadczenie', [
@@ -556,6 +556,7 @@ SERVICES = [  # key, label in the CMS menu
     ('large', 'Duże serwisy i programmatic SEO'),
     ('intl', 'Enterprise i SEO międzynarodowe'),
     ('migration', 'Migracje i przebudowy stron'),
+    ('spam', 'Audyt linków i spamu'),
     ('ecom', 'SEO dla e-commerce'),
     ('ha', 'Home Assistant i inteligentny dom'),
 ]
