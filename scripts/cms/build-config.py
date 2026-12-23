@@ -342,6 +342,7 @@ GUIDES = [  # key, label in the CMS menu
     ('audit', 'Audyt techniczny: checklista'),
     ('migration', 'Migracja strony: checklista'),
     ('release', 'SEO przed wdrożeniem: checklista'),
+    ('logs', 'Analiza logów serwera'),
     ('crawlers', 'Crawlery SEO: porównanie'),
     ('scripts', 'Skrypty SEO w Pythonie'),
     ('crawl-one-page', 'Crawler widzi jedną stronę'),
@@ -490,6 +491,14 @@ MCPS = [
 ]
 
 # services outside SEO get their own contact heading (shown instead of the SEO one)
+# audit page: who ships the fixes
+SERVICE_AUDIT = SERVICE + [
+    obj('who', 'Kto wdraża poprawki', [
+        s('title', 'Nagłówek'), t('lead', 'Tekst'),
+        items('items', 'Możliwości', [s('t', 'Nazwa'), t('d', 'Opis')]),
+    ]),
+]
+
 SERVICE_LOCAL = SERVICE + [
     obj('showcase', 'Mój system (dowód)', [
         s('eyebrow', 'Nadtytuł'), s('title', 'Nagłówek'), t('lead', 'Tekst pod nagłówkiem'),
@@ -576,7 +585,7 @@ config = {
              'description': 'Adres podstrony jest stały (src/data/routes.ts), zmieniasz tylko treść.',
              'fields': [obj('pl', 'Po polsku', F), obj('en', 'Po angielsku', F)]}
             for key, label in SERVICES
-            for F in [SERVICE_LOCAL if key in LOCAL_SERVICES else SERVICE]
+            for F in [SERVICE_LOCAL if key in LOCAL_SERVICES else SERVICE_AUDIT if key == 'audit' else SERVICE]
         ]},
         {'name': 'more-pages', 'label': 'Inne strony', 'type': 'group', 'items': [
             {'name': 'about', 'label': 'O mnie', 'type': 'file', 'path': 'content/about.json', 'format': 'json',

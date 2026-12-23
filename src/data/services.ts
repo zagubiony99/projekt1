@@ -30,6 +30,8 @@ export type ServiceCopy = {
   contact?: { title: string; lead: string; next: { t: string; d: string }[] };
   // optional: the author's own system as proof (Home Assistant)
   showcase?: { eyebrow: string; title: string; lead: string; stats: { v: string; k: string }[]; feature?: { t: string; lead: string; items: string[] }; groups: { t: string; d: string }[]; next?: { eyebrow: string; t: string; d: string; cta: string }; note: string };
+  // optional: who ships the fixes after the audit
+  who?: { title: string; lead: string; items: { t: string; d: string }[] };
   // optional: launch offer with prices
   offer?: { eyebrow: string; title: string; lead: string; wasLabel: string; items: { name: string; price: string; was: string; unit: string; d: string }[]; note: string; cta: string };
 };

@@ -41,6 +41,7 @@ export const guideRoutes = [
   { key: 'audit', service: 'audit', slug: { pl: 'audyt-techniczny-seo-checklista', en: 'technical-seo-audit-checklist' } },
   { key: 'migration', service: 'migration', slug: { pl: 'migracja-strony-checklista-seo', en: 'website-migration-seo-checklist' } },
   { key: 'release', service: 'webops', slug: { pl: 'seo-przed-wdrozeniem-checklista', en: 'pre-release-seo-checklist' } },
+  { key: 'logs', service: 'audit', slug: { pl: 'analiza-logow-serwera-seo', en: 'server-log-analysis-seo' } },
   { key: 'crawlers', service: 'audit', slug: { pl: 'crawlery-seo-porownanie', en: 'seo-crawlers-compared' } },
   { key: 'scripts', service: 'data', slug: { pl: 'skrypty-seo-python', en: 'python-seo-scripts' } },
   { key: 'crawl-one-page', service: 'webops', slug: { pl: 'crawler-widzi-jedna-strone', en: 'crawler-finds-one-page' } },

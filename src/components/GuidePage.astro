@@ -295,6 +295,11 @@ const extraLd = [
     font-size: 0.875rem;
     line-height: 1.6;
   }
+  /* a message to copy, not code: wraps on small screens */
+  .body :global(pre.msg) {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
   .body :global(pre code) {
     padding: 0;
     background: none;

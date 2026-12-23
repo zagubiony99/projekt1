@@ -1,6 +1,6 @@
 {
   "published": "2026-10-19",
-  "updated": "2026-10-19",
+  "updated": "2026-12-23",
   "pl": {
     "metaTitle": "Filtry w sklepie a SEO: nawigacja fasetowa",
     "metaDescription": "Filtry w sklepie a SEO: które kombinacje indeksować, kiedy robots.txt, noindex i canonical, co z pustymi wynikami i sortowaniem. Praktyczny poradnik.",
@@ -25,7 +25,7 @@
       },
       {
         "h": "Jak sprawdzić, czy masz problem",
-        "body": "<ol><li>Wpisz w Google <code>site:twojsklep.pl inurl:?</code> i zobacz, ile adresów z parametrami jest w indeksie.</li><li>W raporcie indeksowania w Search Console sprawdź filtr „Tylko strony niezgłoszone” (strony spoza mapy witryny) i duplikaty.</li><li>W logach serwera policz, jaki odsetek wizyt Googlebota trafia na adresy z filtrami.</li><li>Crawlem sprawdź, ile unikalnych adresów generują filtry w jednej kategorii.</li></ol><p>Filtry na PrestaShopie, Magento, WordPressie, Shoperze czy w sklepie autorskim konfiguruje się inaczej, ale zasady są te same. Jeśli chcesz to ułożyć u siebie, zobacz usługę <a href='/uslugi/seo-ecommerce/'>SEO dla e-commerce</a>.</p>"
+        "body": "<ol><li>Wpisz w Google <code>site:twojsklep.pl inurl:?</code> i zobacz, ile adresów z parametrami jest w indeksie.</li><li>W raporcie indeksowania w Search Console sprawdź filtr „Tylko strony niezgłoszone” (strony spoza mapy witryny) i duplikaty.</li><li>W logach serwera policz, jaki odsetek wizyt Googlebota trafia na adresy z filtrami.</li><li>Crawlem sprawdź, ile unikalnych adresów generują filtry w jednej kategorii.</li></ol><p>Filtry na PrestaShopie, Magento, WordPressie, Shoperze czy w sklepie autorskim konfiguruje się inaczej, ale zasady są te same. Jeśli chcesz to ułożyć u siebie, zobacz usługę <a href='/uslugi/seo-ecommerce/'>SEO dla e-commerce</a>.</p><p>Nie masz jeszcze dostępu do logów? Zobacz, <a href=\"/poradniki/analiza-logow-serwera-seo/\">o co poprosić IT i jak je czytać</a>.</p>"
       }
     ],
     "faq": [
@@ -48,8 +48,8 @@
         "url": "https://developers.google.com/crawling/docs/faceted-navigation"
       },
       {
-        "label": "Google: czym jest crawl budget",
-        "url": "https://developers.google.com/search/blog/2017/01/what-crawl-budget-means-for-googlebot"
+        "label": "Google: zarządzanie crawl budgetem",
+        "url": "https://developers.google.com/crawling/docs/crawl-budget"
       }
     ]
   },
@@ -77,7 +77,7 @@
       },
       {
         "h": "How to tell if you have a problem",
-        "body": "<ol><li>Search Google for <code>site:yourstore.com inurl:?</code> and see how many parameter URLs are indexed.</li><li>In the Search Console indexing report, use the “Unsubmitted pages only” filter (pages outside the sitemap) and check duplicates.</li><li>In your server logs, count what share of Googlebot’s visits goes to filtered URLs.</li><li>Crawl one category and see how many unique URLs its filters generate.</li></ol><p>Filters on PrestaShop, Magento, WordPress, Shoper or a custom store are configured differently, but the principles are the same. If you want this set up properly, see the <a href='/en/services/ecommerce-seo/'>e-commerce SEO</a> service.</p>"
+        "body": "<ol><li>Search Google for <code>site:yourstore.com inurl:?</code> and see how many parameter URLs are indexed.</li><li>In the Search Console indexing report, use the “Unsubmitted pages only” filter (pages outside the sitemap) and check duplicates.</li><li>In your server logs, count what share of Googlebot’s visits goes to filtered URLs.</li><li>Crawl one category and see how many unique URLs its filters generate.</li></ol><p>Filters on PrestaShop, Magento, WordPress, Shoper or a custom store are configured differently, but the principles are the same. If you want this set up properly, see the <a href='/en/services/ecommerce-seo/'>e-commerce SEO</a> service.</p><p>No access to logs yet? See <a href=\"/en/guides/server-log-analysis-seo/\">what to ask IT for and how to read them</a>.</p>"
       }
     ],
     "faq": [
@@ -100,8 +100,8 @@
         "url": "https://developers.google.com/crawling/docs/faceted-navigation"
       },
       {
-        "label": "Google: what crawl budget means",
-        "url": "https://developers.google.com/search/blog/2017/01/what-crawl-budget-means-for-googlebot"
+        "label": "Google: crawl budget management",
+        "url": "https://developers.google.com/crawling/docs/crawl-budget"
       }
     ]
   }

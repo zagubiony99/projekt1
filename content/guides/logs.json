@@ -1,0 +1,164 @@
+{
+  "published": "2026-12-23",
+  "updated": "2026-12-23",
+  "pl": {
+    "metaTitle": "Analiza logów serwera w SEO: poradnik krok po kroku",
+    "metaDescription": "Co widać w logach serwera, o co poprosić hosting, jak odsiać fałszywego Googlebota i które wnioski zamienić w zadania. Także o botach AI.",
+    "title": "Analiza logów serwera w SEO: co z nich wyczytasz i od czego zacząć",
+    "lead": "Crawler pokazuje, co jest na stronie. Logi pokazują, co boty naprawdę na niej robią: które adresy odwiedza Google, które omija i co dostaje w odpowiedzi. Oto, kiedy warto po nie sięgnąć, o co poprosić IT i czego w nich szukać.",
+    "sections": [
+      {
+        "h": "Co widać w logach",
+        "body": "<p>Serwer zapisuje jedną linijkę przy każdym zapytaniu, także od botów. Typowy wpis wygląda tak:</p><pre><code>203.0.113.7 - - [12/Dec/2026:06:14:09 +0100] \"GET /buty/?sort=cena HTTP/1.1\" 200 18230 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"</code></pre><table><thead><tr><th>Fragment</th><th>Co mówi</th></tr></thead><tbody><tr><td><code>203.0.113.7</code></td><td>Adres IP, z którego przyszło zapytanie</td></tr><tr><td><code>12/Dec/2026:06:14:09</code></td><td>Data i godzina</td></tr><tr><td><code>/buty/?sort=cena</code></td><td>Odwiedzony adres, razem z parametrami</td></tr><tr><td><code>200</code></td><td>Kod odpowiedzi</td></tr><tr><td><code>18230</code></td><td>Rozmiar odpowiedzi w bajtach</td></tr><tr><td><code>Googlebot/2.1</code></td><td>Jak przedstawił się klient</td></tr></tbody></table><p>Ten przykład to fałszywy Googlebot: nazwa się zgadza, ale adres IP nie należy do Google. Dlatego samej nazwie nie można ufać, o czym niżej.</p>"
+      },
+      {
+        "h": "Kiedy warto, a kiedy szkoda czasu",
+        "body": "<p>Google kieruje swój poradnik o crawl budgecie głównie do trzech grup. Progi są orientacyjne:</p><ul><li>serwisy z ponad milionem stron, które zmieniają się mniej więcej co tydzień,</li><li>serwisy z ponad 10 tysiącami stron, które zmieniają się codziennie,</li><li>serwisy, w których dużo adresów ma w Search Console status „Strona wykryta – obecnie niezindeksowana”.</li></ul><p>Poza tym po logi warto sięgnąć:</p><ul><li>po migracji, żeby sprawdzić, czy Google dociera do nowych adresów,</li><li>po nagłym spadku ruchu, gdy podejrzewasz błędy serwera lub blokadę,</li><li>gdy filtry i parametry tworzą tysiące adresów,</li><li>gdy chcesz wiedzieć, czy boty AI w ogóle do Ciebie zaglądają.</li></ul><p>Jeśli masz kilkaset podstron, a nowe treści szybko trafiają do Google, logi niewiele zmienią. Wystarczy raport w Search Console.</p>"
+      },
+      {
+        "h": "Logi a statystyki indeksowania w Search Console",
+        "body": "<p>Search Console ma raport „Statystyki indeksowania”. To dobry początek, bo nie wymaga niczego od IT. Nie zastąpi jednak logów:</p><table><thead><tr><th>Cecha</th><th>Search Console</th><th>Logi serwera</th></tr></thead><tbody><tr><td>Które boty</td><td>Tylko Google</td><td>Wszystkie, także Bing i boty AI</td></tr><tr><td>Adresy</td><td>Przykładowe</td><td>Wszystkie zapisane zapytania</td></tr><tr><td>Okres</td><td>Ok. 90 dni</td><td>Tyle, ile przechowuje serwer</td></tr><tr><td>Dostęp</td><td>Od razu, dla właściciela domeny</td><td>Przez IT lub hosting</td></tr></tbody></table>"
+      },
+      {
+        "h": "O co poprosić IT lub hosting",
+        "body": "<p>Na logi czeka się zwykle dłużej niż na samą analizę, więc poproś o komplet za pierwszym razem:</p><ul><li><strong>Okres:</strong> najlepiej co najmniej 30 dni. Wiele serwerów kasuje starsze pliki, więc najpierw zapytaj, ile dni jest dostępnych.</li><li><strong>Pola:</strong> data, metoda, pełny adres z parametrami, kod odpowiedzi, user agent, adres IP, a przy kilku domenach także nazwa hosta. Bardzo przydaje się czas odpowiedzi.</li><li><strong>Wszystkie serwery i subdomeny:</strong> brak jednego serwera potrafi wyglądać jak „Google omija tę sekcję”.</li><li><strong>Logi z CDN:</strong> strony podane z pamięci CDN nie docierają do Twojego serwera, więc nie ma ich w jego logach. Jeśli CDN przechowuje HTML, potrzebujesz logów z niego.</li><li><strong>Prawdziwe adresy IP:</strong> za CDN serwer może widzieć adres CDN zamiast bota. Cloudflare przekazuje właściwy adres w nagłówku <code>CF-Connecting-IP</code>.</li></ul><p>Gotowa wiadomość do skopiowania:</p><pre class='msg'><code>Cześć, potrzebuję logów dostępu z ostatnich 30 dni dla domeny [domena] i jej subdomen.\nPola: data, host, metoda, adres z parametrami, kod odpowiedzi, czas odpowiedzi, user agent, adres IP.\nWystarczą wpisy, w których user agent zawiera: bot, crawl, spider, GPT, Claude, Perplexity.\nCzy HTML jest podawany z CDN? Jeśli tak, poproszę też o logi z CDN.</code></pre><p>Filtr po user agencie ma dwie zalety: plik jest dużo mniejszy i nie zawiera zwykłych odwiedzających.</p>"
+      },
+      {
+        "h": "Najpierw odsiej fałszywe boty",
+        "body": "<p>Pod Googlebota podszywa się wiele skryptów. Jeśli ich nie usuniesz, wnioski będą o kimś innym niż Google. Google podaje dwa sposoby:</p><ul><li><strong>DNS w obie strony:</strong> adres IP musi prowadzić do domeny googlebot.com, google.com lub googleusercontent.com, a ta nazwa z powrotem do tego samego IP.</li><li><strong>Lista adresów IP:</strong> Google publikuje zakresy swoich botów w plikach JSON. Przy dużych logach to szybsza metoda.</li></ul><pre><code>host 66.249.66.1\nhost crawl-66-249-66-1.googlebot.com</code></pre><p>Adresy IP swoich botów publikuje też część firm AI, między innymi OpenAI. Linki do ich dokumentacji są w poradniku <a href=\"/poradniki/boty-ai-robots-txt/\">boty AI w robots.txt</a>.</p>"
+      },
+      {
+        "h": "Siedem pytań, które warto zadać logom",
+        "body": "<ol><li><strong>Na co idą wizyty Googlebota?</strong> Podziel adresy na typy: produkty, kategorie, filtry, wyszukiwarka, artykuły. Jeśli większość wizyt trafia na filtry, zajmij się <a href=\"/poradniki/filtry-w-sklepie-seo/\">nawigacją fasetową</a>.</li><li><strong>Których ważnych stron Google nie odwiedza?</strong> Porównaj logi z mapą witryny. Przyczyną bywa brak linków wewnętrznych.</li><li><strong>Jakie kody dostaje bot?</strong> Szukaj błędów 5xx i 429, długich łańcuchów 301 oraz 404 na adresach, które powinny działać.</li><li><strong>Czy odwiedza strony, których nie ma w strukturze?</strong> Stare adresy, wersje testowe i strony osierocone wychodzą na jaw właśnie tutaj.</li><li><strong>Czy serwer nadąża?</strong> Zestaw czas odpowiedzi z liczbą wizyt. Wolny serwer ogranicza to, ile Google pobierze.</li><li><strong>Jak szybko Google wraca po zmianie?</strong> Sprawdź datę pierwszej wizyty na nowych i poprawionych stronach.</li><li><strong>Co zmieniło się po wdrożeniu?</strong> Porównaj tydzień przed i tydzień po. To szybciej pokaże problem niż spadek ruchu.</li></ol>"
+      },
+      {
+        "h": "Boty AI w logach",
+        "body": "<p>Search Console nie pokaże Ci wizyt GPTBota ani PerplexityBota. Logi tak. Sprawdź trzy rzeczy:</p><ul><li><strong>Czy przychodzą:</strong> osobno boty wyszukiwania (np. OAI-SearchBot) i treningowe (np. GPTBot).</li><li><strong>Co dostają:</strong> dużo kodów 403 zwykle oznacza blokadę na firewallu, nawet jeśli robots.txt pozwala.</li><li><strong>Po co przychodzą:</strong> ChatGPT-User pojawia się, gdy ktoś w rozmowie poprosił o otwarcie strony. To najbliżej prawdziwego zainteresowania.</li></ul><p>Wizyta bota nie znaczy jeszcze, że asystent Cię cytuje. Jak mierzyć samą widoczność, opisuję w poradniku <a href=\"/poradniki/ai-overviews-jak-przygotowac-strone/\">AI Overviews, ChatGPT i Perplexity</a>.</p>"
+      },
+      {
+        "h": "Z wniosków do zadań",
+        "body": "<table><thead><tr><th>Co widać w logach</th><th>Co zrobić</th></tr></thead><tbody><tr><td>Googlebot krąży po parametrach</td><td>Ogranicz linki do filtrów, a zbędne kombinacje zablokuj w robots.txt</td></tr><tr><td>Usunięte strony zwracają 200</td><td>Zwracaj 404 lub 410, bo takie „miękkie 404” Google odwiedza dalej</td></tr><tr><td>Dużo 301 z linków wewnętrznych</td><td>Popraw linki, żeby prowadziły od razu pod końcowy adres</td></tr><tr><td>Skoki 5xx lub 429</td><td>Sprawdź z IT wydajność i reguły firewalla. Błędy trwające dłużej niż 2–3 dni mogą na dłużej ograniczyć crawlowanie</td></tr><tr><td>Ważne strony bez wizyt</td><td>Dodaj linki z mocnych stron i sprawdź mapę witryny</td></tr></tbody></table><p>Uczciwe zastrzeżenie: samo zablokowanie śmieciowych adresów nie zawsze przyspieszy resztę. Google pisze, że przeniesie uwolnione zasoby na inne strony tylko wtedy, gdy dochodził już do limitu Twojego serwera. Dlatego równie ważne są szybki serwer i strony, które warto odwiedzać.</p>"
+      },
+      {
+        "h": "Dane osobowe i narzędzia",
+        "body": "<p>Adresy IP odwiedzających zwykle traktuje się jak dane osobowe. Bezpieczniej więc wziąć tylko wpisy botów, ustalić, kto ma dostęp do plików i kiedy je usunie, a przy pracy z kimś z zewnątrz podpisać umowę i NDA.</p><p>Czym analizować:</p><ul><li><strong>Na szybko:</strong> krótki skrypt, który liczy boty i kody. Gotowy jest w poradniku <a href=\"/poradniki/skrypty-seo-python/\">cztery skrypty SEO w Pythonie</a>.</li><li><strong>Średnia strona:</strong> program na komputerze, np. Screaming Frog Log File Analyser.</li><li><strong>Setki tysięcy adresów:</strong> platformy, które łączą logi z crawlem, np. Botify lub Oncrawl. Porównuję je w tekście o <a href=\"/poradniki/crawlery-seo-porownanie/\">crawlerach SEO</a>.</li><li><strong>LogBeast:</strong> moje własne narzędzie w wersji beta. Czyta logi w przeglądarce, bez wysyłania ich na zewnątrz.</li></ul><p>Wolisz, żebym przejrzał logi za Ciebie? To część usług <a href=\"/uslugi/audyt-technical-seo/\">audyt Technical SEO</a> i <a href=\"/uslugi/seo-duzych-serwisow/\">duże serwisy</a>. Dostajesz listę zadań, a kto je wdroży, ustalamy razem.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Hosting nie daje mi logów. Co wtedy?",
+        "a": "Zacznij od statystyk indeksowania w Search Console. Jeśli korzystasz z CDN, sprawdź, czy ma własne logi lub analitykę botów. Możesz też poprosić hosting o włączenie zapisu od dziś i wrócić do tematu za miesiąc."
+      },
+      {
+        "q": "Z ilu dni potrzebuję logów?",
+        "a": "Do pierwszych wniosków zwykle wystarczy 30 dni. Przy ocenie migracji lub wdrożenia potrzebny jest okres przed zmianą i po niej, dlatego warto zapisać logi, zanim zaczniesz."
+      },
+      {
+        "q": "Czy Google Analytics nie wystarczy?",
+        "a": "Nie. Analytics liczy ludzi, u których uruchomił się skrypt w przeglądarce, a znane boty pomija. Logi zapisują każde zapytanie, które dotarło do serwera."
+      },
+      {
+        "q": "Czy więcej wizyt Googlebota oznacza wyższe pozycje?",
+        "a": "Nie wprost. Częstsze wizyty pomagają szybciej zauważyć nowe i zmienione strony, ale o pozycji decydują inne rzeczy."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: zarządzanie crawl budgetem",
+        "url": "https://developers.google.com/crawling/docs/crawl-budget"
+      },
+      {
+        "label": "Google: jak sprawdzić, czy to prawdziwy bot Google",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+      },
+      {
+        "label": "Google: raport Statystyki indeksowania",
+        "url": "https://support.google.com/webmasters/answer/9679690"
+      },
+      {
+        "label": "Cloudflare: prawdziwe adresy IP odwiedzających",
+        "url": "https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/"
+      }
+    ]
+  },
+  "en": {
+    "metaTitle": "Server Log Analysis for SEO: A Step-by-Step Guide",
+    "metaDescription": "What server logs show, what to ask your hosting for, how to filter out fake Googlebots and which findings to turn into tasks. AI bots included.",
+    "title": "Server log analysis for SEO: what logs tell you and where to start",
+    "lead": "A crawler shows what is on your site. Logs show what bots actually do there: which URLs Google visits, which it skips and what it gets back. Here is when logs are worth the effort, what to ask IT for and what to look for.",
+    "sections": [
+      {
+        "h": "What you can see in logs",
+        "body": "<p>The server writes one line for every request, bots included. A typical entry looks like this:</p><pre><code>203.0.113.7 - - [12/Dec/2026:06:14:09 +0100] \"GET /shoes/?sort=price HTTP/1.1\" 200 18230 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"</code></pre><table><thead><tr><th>Part</th><th>What it tells you</th></tr></thead><tbody><tr><td><code>203.0.113.7</code></td><td>The IP address the request came from</td></tr><tr><td><code>12/Dec/2026:06:14:09</code></td><td>Date and time</td></tr><tr><td><code>/shoes/?sort=price</code></td><td>The URL visited, parameters included</td></tr><tr><td><code>200</code></td><td>Status code</td></tr><tr><td><code>18230</code></td><td>Response size in bytes</td></tr><tr><td><code>Googlebot/2.1</code></td><td>How the client introduced itself</td></tr></tbody></table><p>This example is a fake Googlebot: the name matches, but the IP address doesn’t belong to Google. That is why you can’t trust the name alone. More on that below.</p>"
+      },
+      {
+        "h": "When it is worth it, and when it isn’t",
+        "body": "<p>Google aims its crawl budget guide mainly at three groups. The thresholds are rough estimates:</p><ul><li>sites with over a million pages that change about once a week,</li><li>sites with over 10,000 pages that change daily,</li><li>sites with many URLs listed as “Discovered – currently not indexed” in Search Console.</li></ul><p>Logs are also worth a look:</p><ul><li>after a migration, to check that Google reaches the new URLs,</li><li>after a sudden traffic drop, when you suspect server errors or a block,</li><li>when filters and parameters create thousands of URLs,</li><li>when you want to know whether AI bots visit you at all.</li></ul><p>If you have a few hundred pages and new content reaches Google quickly, logs won’t change much. The Search Console report is enough.</p>"
+      },
+      {
+        "h": "Logs versus Crawl Stats in Search Console",
+        "body": "<p>Search Console has a Crawl Stats report. It is a good start because you need nothing from IT. It doesn’t replace logs, though:</p><table><thead><tr><th>Aspect</th><th>Search Console</th><th>Server logs</th></tr></thead><tbody><tr><td>Which bots</td><td>Google only</td><td>All of them, including Bing and AI bots</td></tr><tr><td>URLs</td><td>Examples</td><td>Every recorded request</td></tr><tr><td>Period</td><td>About 90 days</td><td>As long as the server keeps them</td></tr><tr><td>Access</td><td>Immediate, for the domain owner</td><td>Through IT or your hosting</td></tr></tbody></table>"
+      },
+      {
+        "h": "What to ask IT or your hosting for",
+        "body": "<p>Getting the logs usually takes longer than analysing them, so ask for everything the first time:</p><ul><li><strong>Period:</strong> ideally at least 30 days. Many servers delete older files, so first ask how many days are available.</li><li><strong>Fields:</strong> date, method, full URL with parameters, status code, user agent, IP address and, with several domains, the host name. Response time is very useful too.</li><li><strong>Every server and subdomain:</strong> one missing server can look like “Google ignores this section”.</li><li><strong>CDN logs:</strong> pages served from the CDN cache never reach your server, so they aren’t in its logs. If your CDN caches HTML, you need its logs as well.</li><li><strong>Real IP addresses:</strong> behind a CDN, your server may see the CDN’s address instead of the bot’s. Cloudflare passes the real one in the <code>CF-Connecting-IP</code> header.</li></ul><p>A message you can copy:</p><pre class='msg'><code>Hi, I need access logs from the last 30 days for [domain] and its subdomains.\nFields: date, host, method, URL with parameters, status code, response time, user agent, IP address.\nEntries where the user agent contains any of these are enough: bot, crawl, spider, GPT, Claude, Perplexity.\nIs HTML served from a CDN? If so, please include the CDN logs.</code></pre><p>Filtering by user agent has two benefits: the file is much smaller and it leaves out ordinary visitors.</p>"
+      },
+      {
+        "h": "Filter out fake bots first",
+        "body": "<p>Many scripts pretend to be Googlebot. If you leave them in, your conclusions will be about someone other than Google. Google describes two methods:</p><ul><li><strong>DNS both ways:</strong> the IP address must resolve to googlebot.com, google.com or googleusercontent.com, and that name must resolve back to the same IP.</li><li><strong>A list of IP addresses:</strong> Google publishes its bots’ ranges as JSON files. For large logs this is the faster method.</li></ul><pre><code>host 66.249.66.1\nhost crawl-66-249-66-1.googlebot.com</code></pre><p>Some AI companies, OpenAI among them, also publish their bots’ IP addresses. You will find links to their documentation in <a href=\"/en/guides/ai-bots-robots-txt/\">AI bots in robots.txt</a>.</p>"
+      },
+      {
+        "h": "Seven questions to ask your logs",
+        "body": "<ol><li><strong>Where do Googlebot’s visits go?</strong> Group URLs by type: products, categories, filters, internal search, articles. If most visits land on filters, look at your <a href=\"/en/guides/faceted-navigation-seo/\">faceted navigation</a>.</li><li><strong>Which important pages does Google never visit?</strong> Compare the logs with your sitemap. Missing internal links are a common cause.</li><li><strong>Which status codes does the bot get?</strong> Look for 5xx and 429 errors, long 301 chains and 404s on URLs that should work.</li><li><strong>Does it visit pages that aren’t in your structure?</strong> Old URLs, test versions and orphan pages show up right here.</li><li><strong>Can the server keep up?</strong> Compare response time with the number of visits. A slow server limits how much Google fetches.</li><li><strong>How soon does Google come back after a change?</strong> Check the date of the first visit to new and updated pages.</li><li><strong>What changed after a release?</strong> Compare the week before with the week after. This shows a problem sooner than a traffic drop does.</li></ol>"
+      },
+      {
+        "h": "AI bots in your logs",
+        "body": "<p>Search Console won’t show you visits from GPTBot or PerplexityBot. Logs will. Check three things:</p><ul><li><strong>Do they come:</strong> look separately at search bots (such as OAI-SearchBot) and training bots (such as GPTBot).</li><li><strong>What do they get:</strong> many 403 codes usually mean a firewall block, even if robots.txt allows the bot.</li><li><strong>Why do they come:</strong> ChatGPT-User appears when someone in a chat asked for a page to be opened. It is the closest thing to real interest.</li></ul><p>A bot’s visit doesn’t mean the assistant cites you. I explain how to measure visibility itself in <a href=\"/en/guides/ai-overviews-how-to-prepare/\">AI Overviews, ChatGPT and Perplexity</a>.</p>"
+      },
+      {
+        "h": "From findings to tasks",
+        "body": "<table><thead><tr><th>What the logs show</th><th>What to do</th></tr></thead><tbody><tr><td>Googlebot keeps circling through parameters</td><td>Cut the links to filters and block useless combinations in robots.txt</td></tr><tr><td>Deleted pages return 200</td><td>Return 404 or 410, because Google keeps visiting such soft 404s</td></tr><tr><td>Many 301s from internal links</td><td>Update the links so they point straight to the final URL</td></tr><tr><td>Spikes of 5xx or 429</td><td>Check performance and firewall rules with IT. Errors lasting more than 2–3 days can reduce crawling for longer</td></tr><tr><td>Important pages with no visits</td><td>Add links from strong pages and check the sitemap</td></tr></tbody></table><p>A fair warning: blocking junk URLs alone doesn’t always speed up the rest. Google says it will shift the freed capacity to other pages only if it was already hitting your server’s limit. A fast server and pages worth visiting matter just as much.</p>"
+      },
+      {
+        "h": "Personal data and tools",
+        "body": "<p>Visitors’ IP addresses are usually treated as personal data. It is safer to take only bot entries, agree who can access the files and when they will be deleted, and sign a contract and an NDA when someone external is involved.</p><p>What to analyse them with:</p><ul><li><strong>A quick look:</strong> a short script that counts bots and status codes. You will find one in <a href=\"/en/guides/python-seo-scripts/\">four Python SEO scripts</a>.</li><li><strong>A medium-sized site:</strong> a desktop program such as Screaming Frog Log File Analyser.</li><li><strong>Hundreds of thousands of URLs:</strong> platforms that combine logs with a crawl, such as Botify or Oncrawl. I compare them in <a href=\"/en/guides/seo-crawlers-compared/\">SEO crawlers compared</a>.</li><li><strong>LogBeast:</strong> my own tool, in beta. It reads logs in the browser without sending them anywhere.</li></ul><p>Would you rather have me go through the logs? That is part of my <a href=\"/en/services/technical-seo-audit/\">technical SEO audit</a> and <a href=\"/en/services/large-website-seo/\">large sites</a> services. You get a list of tasks, and we agree together who implements them.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "My hosting won’t give me logs. What now?",
+        "a": "Start with Crawl Stats in Search Console. If you use a CDN, check whether it has its own logs or bot analytics. You can also ask your hosting to start recording today and come back to it in a month."
+      },
+      {
+        "q": "How many days of logs do I need?",
+        "a": "For first findings, 30 days is usually enough. To judge a migration or a release you need the period before and after the change, so save the logs before you start."
+      },
+      {
+        "q": "Isn’t Google Analytics enough?",
+        "a": "No. Analytics counts people whose browser ran its script, and it leaves out known bots. Logs record every request that reached the server."
+      },
+      {
+        "q": "Do more Googlebot visits mean higher rankings?",
+        "a": "Not directly. More frequent visits help Google notice new and changed pages sooner, but other things decide the ranking."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: crawl budget management",
+        "url": "https://developers.google.com/crawling/docs/crawl-budget"
+      },
+      {
+        "label": "Google: verify requests from Google crawlers",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+      },
+      {
+        "label": "Google: Crawl Stats report",
+        "url": "https://support.google.com/webmasters/answer/9679690"
+      },
+      {
+        "label": "Cloudflare: restoring original visitor IPs",
+        "url": "https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/"
+      }
+    ]
+  }
+}

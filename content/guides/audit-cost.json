@@ -1,6 +1,6 @@
 {
   "published": "2026-10-20",
-  "updated": "2026-10-20",
+  "updated": "2026-12-23",
   "pl": {
     "metaTitle": "Audyt SEO: od czego zależy cena i co powinien zawierać",
     "metaDescription": "Od czego zależy cena audytu SEO, co powinien zawierać, po czym poznać słaby audyt i jak przygotować się do wyceny, żeby dostać konkretną ofertę.",
@@ -18,6 +18,10 @@
       {
         "h": "Po czym poznać słaby audyt",
         "body": "<ul><li><strong>Setki ostrzeżeń bez priorytetów.</strong> Eksport z narzędzia to materiał do analizy, a nie wynik audytu.</li><li><strong>Brak pytań o dane.</strong> Ktoś, kto nie prosi o dostęp do Search Console, nie wie, co Google naprawdę indeksuje na Twojej stronie.</li><li><strong>Te same rekomendacje dla każdego.</strong> Jeśli raport mógłby dotyczyć dowolnej strony, nie dotyczy Twojej.</li><li><strong>Obietnice pozycji.</strong> Nikt nie kontroluje algorytmu Google. Uczciwy audyt obiecuje diagnozę i plan, a nie miejsce w wynikach.</li><li><strong>Brak planu na wdrożenie.</strong> Audyt, który kończy się PDF-em, a nie zadaniami dla zespołu, rzadko zmienia cokolwiek na stronie.</li></ul>"
+      },
+      {
+        "h": "Kto wdraża poprawki po audycie",
+        "body": "<p>To pytanie zmienia wycenę bardziej, niż się wydaje, a w ofertach często go brakuje. Audyt i wdrożenie to dwie osobne usługi. Możliwe układy:</p><ul><li><strong>Sam audyt.</strong> Dostajesz listę zadań i wdrażasz je we własnym tempie. Najtańsza opcja, ale potrzebujesz kogoś, kto zrozumie zadania.</li><li><strong>Audyt i wsparcie wdrożenia.</strong> Zmiany robi Twój zespół, agencja albo software house, a autor audytu odpowiada na pytania i sprawdza efekt.</li><li><strong>Audyt i wdrożenie.</strong> Autor audytu sam robi ustalony zakres, na przykład ustawienia w CMS-ie i dane strukturalne. Większe zmiany w kodzie i tak zwykle robi programista, który zna Twój system.</li></ul><p>U mnie najczęściej działa drugi wariant, ale decyduje klient. Zanim podpiszesz umowę, z kimkolwiek, zapytaj: kto wdraża, kto sprawdza i ile godzin wsparcia jest w cenie.</p>"
       },
       {
         "h": "Jak przygotować się do wyceny",
@@ -74,6 +78,10 @@
       {
         "h": "How to spot a weak audit",
         "body": "<ul><li><strong>Hundreds of warnings without priorities.</strong> A tool export is material for analysis, not the result of an audit.</li><li><strong>No questions about data.</strong> Someone who doesn’t ask for Search Console access doesn’t know what Google actually indexes on your site.</li><li><strong>The same recommendations for everyone.</strong> If the report could be about any site, it isn’t about yours.</li><li><strong>Ranking promises.</strong> Nobody controls Google’s algorithm. An honest audit promises a diagnosis and a plan, not a position.</li><li><strong>No plan for implementation.</strong> An audit that ends with a PDF rather than tickets for your team rarely changes anything on the site.</li></ul>"
+      },
+      {
+        "h": "Who implements the fixes after the audit",
+        "body": "<p>This question affects the price more than it seems, and quotes often leave it out. The audit and the implementation are two separate services. The possible setups:</p><ul><li><strong>Audit only.</strong> You get a list of tasks and ship them at your own pace. The cheapest option, but you need someone who understands the tasks.</li><li><strong>Audit plus implementation support.</strong> Your team, agency or dev partner makes the changes, while the auditor answers questions and checks the result.</li><li><strong>Audit plus implementation.</strong> The auditor does an agreed part personally, such as CMS settings and structured data. Bigger code changes usually still go to a developer who knows your system.</li></ul><p>With me, the second setup is the most common, but the client decides. Before you sign with anyone, ask who implements, who checks and how many hours of support are included.</p>"
       },
       {
         "h": "How to prepare for a quote",
