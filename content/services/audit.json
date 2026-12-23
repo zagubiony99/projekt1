@@ -19,7 +19,7 @@
     "pains": [
       "Ruch organiczny spada, a nikt nie potrafi wskazać dlaczego.",
       "Google indeksuje tysiące stron, których nie chcesz w wynikach, a pomija te, które sprzedają.",
-      "W Search Console przybywa stron ze statusem „Strona zeskanowana, ale obecnie nie zindeksowana”.",
+      "W Search Console przybywa stron ze statusem „Strona zeskanowana, ale jeszcze niezindeksowana”.",
       "Strona stoi na JavaScripcie i nie wiesz, co Googlebot faktycznie widzi.",
       "Poprzedni audyt skończył się listą 300 punktów bez priorytetów.",
       "Programiści pytają „co właściwie mamy zrobić?” i nie dostają jasnej odpowiedzi."
@@ -40,7 +40,7 @@
       },
       {
         "t": "Analizę logów serwera",
-        "d": "Gdzie Googlebot naprawdę spędza czas, a które sekcje serwisu omija."
+        "d": "Gdzie Googlebot naprawdę spędza czas, które sekcje omija i czy boty AI nie są blokowane. Jeśli możesz udostępnić logi."
       },
       {
         "t": "Omówienie wyników",
@@ -61,7 +61,7 @@
       {
         "t": "Crawl i analiza",
         "when": "Tydzień 1–2",
-        "d": "Pełny crawl w Screaming Frogu, Botify, Lumarze albo OnCrawlu oraz analiza renderowania, indeksacji i logów."
+        "d": "Pełny crawl w Screaming Frogu, Botify, Lumarze albo Oncrawlu oraz analiza renderowania, indeksacji i logów."
       },
       {
         "t": "Priorytety i zadania",
@@ -98,13 +98,35 @@
       },
       {
         "q": "Czy wdrażasz poprawki?",
-        "a": "Zwykle przygotowuję zadania dla Twoich programistów i sprawdzam wdrożenia. Część rzeczy mogę zrobić sam, jeśli to ma sens."
+        "a": "To zależy od Ciebie. Najczęściej wdraża Twój zespół albo software house, a ja przygotowuję zadania i sprawdzam efekt. Prostsze rzeczy mogę zrobić sam. Zakres ustalamy przed startem i to on decyduje o wycenie."
       },
       {
         "q": "Ile kosztuje audyt?",
         "a": "Audyt wyceniam jednorazowo, w zależności od wielkości serwisu i zakresu (np. czy analizujemy logi). Konkretną kwotę dostajesz po bezpłatnej konsultacji."
       }
-    ]
+    ],
+    "who": {
+      "title": "Kto wdraża poprawki? Ty decydujesz.",
+      "lead": "Audyt i wdrożenie to dwie osobne rzeczy i nie zawsze wdrażam ja. Ustalamy to na pierwszej rozmowie, przed wyceną. Możesz też wziąć sam audyt i wdrożyć go we własnym tempie.",
+      "items": [
+        {
+          "t": "Twój zespół",
+          "d": "Najczęstszy układ. Programiści dostają gotowe zadania, a ja odpowiadam na pytania i sprawdzam zmiany."
+        },
+        {
+          "t": "Twoja agencja lub software house",
+          "d": "Przekazuję im zadania i rozmawiam z nimi bezpośrednio, bez przekazywania technicznych szczegółów przez Ciebie."
+        },
+        {
+          "t": "Ja, w ustalonym zakresie",
+          "d": "Prostsze rzeczy, na przykład ustawienia w CMS-ie albo dane strukturalne, mogę zrobić sam, jeśli dasz mi dostęp."
+        },
+        {
+          "t": "Polecony specjalista",
+          "d": "Nie masz programisty? Mogę polecić sprawdzoną osobę i dopilnować, żeby zmiany były zgodne z audytem."
+        }
+      ]
+    }
   },
   "en": {
     "name": "Technical SEO",
@@ -147,7 +169,7 @@
       },
       {
         "t": "Server log analysis",
-        "d": "Where Googlebot actually spends crawl budget, and which sections it ignores."
+        "d": "Where Googlebot really spends its time, which sections it skips and whether AI bots are being blocked. If you can share your logs."
       },
       {
         "t": "Walkthrough call",
@@ -168,7 +190,7 @@
       {
         "t": "Crawl and analysis",
         "when": "Weeks 1–2",
-        "d": "Full crawl (Screaming Frog, Botify, Lumar or OnCrawl), rendering, indexation and log analysis."
+        "d": "Full crawl (Screaming Frog, Botify, Lumar or Oncrawl), rendering, indexation and log analysis."
       },
       {
         "t": "Priorities and tickets",
@@ -205,12 +227,34 @@
       },
       {
         "q": "Do you implement the fixes?",
-        "a": "Usually I write tickets for your dev team and verify the releases. I can implement some things myself when it makes sense."
+        "a": "It depends on you. Most often your team or dev partner implements, while I write the tickets and check the result. I can do simpler things myself. We agree the scope before we start, and the quote follows from it."
       },
       {
         "q": "How much does an audit cost?",
         "a": "Audits are a one-off fee depending on site size and scope (e.g. whether we analyse logs). You get a concrete quote after a free consultation."
       }
-    ]
+    ],
+    "who": {
+      "title": "Who implements the fixes? You decide.",
+      "lead": "The audit and the implementation are two separate things, and I’m not always the one who implements. We settle it on the first call, before the quote. You can also take the audit alone and ship the fixes at your own pace.",
+      "items": [
+        {
+          "t": "Your team",
+          "d": "The most common setup. Developers get ready-to-ship tickets, and I answer questions and check the changes."
+        },
+        {
+          "t": "Your agency or dev partner",
+          "d": "I hand them the tickets and talk to them directly, so you don’t have to relay technical details."
+        },
+        {
+          "t": "Me, within an agreed scope",
+          "d": "I can do simpler things myself, such as CMS settings or structured data, if you give me access."
+        },
+        {
+          "t": "A specialist I recommend",
+          "d": "No developer? I can recommend someone I trust and make sure the changes match the audit."
+        }
+      ]
+    }
   }
 }

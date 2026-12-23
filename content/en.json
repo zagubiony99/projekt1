@@ -125,7 +125,7 @@
     "items": [
       "Botify",
       "Lumar",
-      "OnCrawl",
+      "Oncrawl",
       "Screaming Frog",
       "Adobe Analytics",
       "Google Search Console",
@@ -298,7 +298,7 @@
       },
       {
         "name": "Execution",
-        "desc": "Developer tickets, pre-release review, team support, and hands-on implementation when needed."
+        "desc": "We agree upfront who implements: your team, your agency or partly me. I write the tickets, answer questions and review changes before release."
       },
       {
         "name": "Measurement",
@@ -378,7 +378,7 @@
       },
       {
         "q": "Do you advise or also implement?",
-        "a": "Both. Most often I write developer tickets and review changes, but I can implement parts of the work myself."
+        "a": "It depends on you. Most often I write the tickets and your team, agency or dev partner implements them. Then I check the result. I can do simpler things myself. You can also take the audit alone, with no further commitment."
       },
       {
         "q": "Can you work with our agency or dev partner?",

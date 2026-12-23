@@ -1,6 +1,6 @@
 {
   "published": "2026-10-19",
-  "updated": "2026-10-19",
+  "updated": "2026-12-23",
   "pl": {
     "metaTitle": "Audyt techniczny SEO: checklista krok po kroku",
     "metaDescription": "Co sprawdzić w audycie technicznym SEO: crawl, indeksacja, JavaScript, linkowanie, logi serwera, Core Web Vitals i dane strukturalne. Checklista.",
@@ -25,7 +25,7 @@
       },
       {
         "h": "5. Logi serwera",
-        "body": "<p>Crawl pokazuje, co jest na stronie. Logi pokazują, co Googlebot naprawdę odwiedza. W dużych serwisach to często największe źródło wniosków:</p><ul><li>jaki odsetek wizyt Googlebota trafia na strony, które w ogóle nie powinny być indeksowane,</li><li>czy ważne sekcje są odwiedzane rzadko albo wcale,</li><li>jakie kody odpowiedzi dostaje Googlebot i czy serwer nie zwalnia pod jego ruchem,</li><li>czy boty AI odwiedzają stronę i co dostają w odpowiedzi.</li></ul>"
+        "body": "<p>Crawl pokazuje, co jest na stronie. Logi pokazują, co Googlebot naprawdę odwiedza. W dużych serwisach to często największe źródło wniosków:</p><ul><li>jaki odsetek wizyt Googlebota trafia na strony, które w ogóle nie powinny być indeksowane,</li><li>czy ważne sekcje są odwiedzane rzadko albo wcale,</li><li>jakie kody odpowiedzi dostaje Googlebot i czy serwer nie zwalnia pod jego ruchem,</li><li>czy boty AI odwiedzają stronę i co dostają w odpowiedzi.</li></ul><p>O co poprosić IT i jak czytać wyniki, opisuję w poradniku <a href=\"/poradniki/analiza-logow-serwera-seo/\">analiza logów serwera w SEO</a>.</p>"
       },
       {
         "h": "6. Wydajność i Core Web Vitals",
@@ -47,7 +47,7 @@
       },
       {
         "q": "Jakich narzędzi używasz?",
-        "a": "Do crawla Screaming Frog, Botify, Lumar albo OnCrawl, zależnie od skali serwisu. Do tego Google Search Console, logi serwera i narzędzia przeglądarki do sprawdzania renderowania."
+        "a": "Do crawla Screaming Frog, Botify, Lumar albo Oncrawl, zależnie od skali serwisu. Do tego Google Search Console, logi serwera i narzędzia przeglądarki do sprawdzania renderowania."
       },
       {
         "q": "Czy audyt z darmowego narzędzia wystarczy?",
@@ -64,8 +64,8 @@
         "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
       },
       {
-        "label": "Google: czym jest crawl budget",
-        "url": "https://developers.google.com/search/blog/2017/01/what-crawl-budget-means-for-googlebot"
+        "label": "Google: zarządzanie crawl budgetem",
+        "url": "https://developers.google.com/crawling/docs/crawl-budget"
       },
       {
         "label": "web.dev: Core Web Vitals",
@@ -97,7 +97,7 @@
       },
       {
         "h": "5. Server logs",
-        "body": "<p>A crawl shows what is on the site. Logs show what Googlebot actually visits. On large sites they are often the richest source of findings:</p><ul><li>what share of Googlebot’s visits goes to pages that shouldn’t be indexed at all,</li><li>whether important sections are visited rarely or not at all,</li><li>which status codes Googlebot gets, and whether the server slows down under its load,</li><li>whether AI bots visit the site and what they get back.</li></ul>"
+        "body": "<p>A crawl shows what is on the site. Logs show what Googlebot actually visits. On large sites they are often the richest source of findings:</p><ul><li>what share of Googlebot’s visits goes to pages that shouldn’t be indexed at all,</li><li>whether important sections are visited rarely or not at all,</li><li>which status codes Googlebot gets, and whether the server slows down under its load,</li><li>whether AI bots visit the site and what they get back.</li></ul><p>I explain what to ask IT for and how to read the results in <a href=\"/en/guides/server-log-analysis-seo/\">server log analysis for SEO</a>.</p>"
       },
       {
         "h": "6. Performance and Core Web Vitals",
@@ -119,7 +119,7 @@
       },
       {
         "q": "Which tools do you use?",
-        "a": "For crawling, Screaming Frog, Botify, Lumar or OnCrawl, depending on the size of the site. On top of that, Google Search Console, server logs and browser tools to check rendering."
+        "a": "For crawling, Screaming Frog, Botify, Lumar or Oncrawl, depending on the size of the site. On top of that, Google Search Console, server logs and browser tools to check rendering."
       },
       {
         "q": "Is an audit from a free tool enough?",
@@ -136,8 +136,8 @@
         "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
       },
       {
-        "label": "Google: what crawl budget means",
-        "url": "https://developers.google.com/search/blog/2017/01/what-crawl-budget-means-for-googlebot"
+        "label": "Google: crawl budget management",
+        "url": "https://developers.google.com/crawling/docs/crawl-budget"
       },
       {
         "label": "web.dev: Core Web Vitals",

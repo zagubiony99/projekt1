@@ -209,6 +209,22 @@ const extraLd = [
             </li>
           ))}
         </ol>
+        {s.who && (
+          <div class="who" data-reveal>
+            <header>
+              <h2 id="who-h">{s.who.title}</h2>
+              <p>{s.who.lead}</p>
+            </header>
+            <ul>
+              {s.who.items.map((w) => (
+                <li>
+                  <h3>{w.t}</h3>
+                  <p>{w.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
 
@@ -559,6 +575,50 @@ const extraLd = [
     width: 40%;
     height: 2px;
     background: var(--ai);
+  }
+  .who {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(28px, 4vw, 64px);
+    margin-top: clamp(56px, 7vw, 96px);
+    padding: clamp(28px, 4vw, 56px);
+    border-radius: var(--r-lg);
+    background: var(--gray);
+  }
+  .who header {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+  .who h2 {
+    font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .who header p { color: var(--ink-2); }
+  .who ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 32px;
+  }
+  .who li {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+  }
+  .who h3 {
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+  }
+  .who li p { color: var(--ink-2); }
+  @media (max-width: 860px) {
+    .who { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .who ul { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   }
   .num {
     font-size: 3.25rem;

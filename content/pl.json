@@ -125,7 +125,7 @@
     "items": [
       "Botify",
       "Lumar",
-      "OnCrawl",
+      "Oncrawl",
       "Screaming Frog",
       "Adobe Analytics",
       "Google Search Console",
@@ -298,7 +298,7 @@
       },
       {
         "name": "Wdrożenie",
-        "desc": "Piszę zadania dla programistów, sprawdzam zmiany przed publikacją i odpowiadam na pytania zespołu. Część rzeczy wdrażam sam."
+        "desc": "Na początku ustalamy, kto wdraża: Twój zespół, agencja czy częściowo ja. Piszę zadania, odpowiadam na pytania i sprawdzam zmiany przed publikacją."
       },
       {
         "name": "Pomiar",
@@ -378,7 +378,7 @@
       },
       {
         "q": "Tylko doradzasz, czy też wdrażasz?",
-        "a": "Jedno i drugie. Najczęściej piszę zadania dla programistów i sprawdzam ich wdrożenie, ale część rzeczy robię sam."
+        "a": "To zależy od Ciebie. Najczęściej piszę zadania, a wdraża je Twój zespół, agencja albo software house. Potem sprawdzam efekt. Prostsze rzeczy mogę zrobić sam. Możesz też wziąć sam audyt, bez dalszej współpracy."
       },
       {
         "q": "Współpracujesz z naszą agencją albo software housem?",

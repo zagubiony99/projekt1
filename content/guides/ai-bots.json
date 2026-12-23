@@ -1,6 +1,6 @@
 {
   "published": "2026-10-19",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "pl": {
     "metaTitle": "Boty AI w robots.txt: GPTBot, ClaudeBot i inne",
     "metaDescription": "Które boty AI blokować, a które wpuszczać? GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot i Google-Extended: do czego służą i jak je ustawić w robots.txt.",
@@ -29,7 +29,7 @@
       },
       {
         "h": "Jak to sprawdzić na swojej stronie",
-        "body": "<ol><li>Otwórz <code>twojadomena.pl/robots.txt</code> i wklej zawartość do mojego <a href='/narzedzia/robots-txt-boty-ai/'>darmowego testera robots.txt dla botów AI</a>. Od razu zobaczysz, które boty mają dostęp.</li><li>Zajrzyj do logów serwera: czy OAI-SearchBot, Claude-SearchBot i PerplexityBot w ogóle odwiedzają stronę i jakie dostają kody odpowiedzi.</li><li>Sprawdź, czy ruch podpisany jako bot AI naprawdę od niego pochodzi. Większość dostawców publikuje zakresy adresów IP swoich botów.</li><li>Porównaj kod HTML strony bez JavaScriptu z tym, co widzi przeglądarka. Kluczowe treści powinny być w samym HTML.</li></ol><p>Jeśli chcesz, żebym sprawdził to za Ciebie razem z danymi strukturalnymi i treścią, zobacz usługę <a href='/uslugi/widocznosc-w-ai-search/'>widoczność w odpowiedziach AI</a>.</p>"
+        "body": "<ol><li>Otwórz <code>twojadomena.pl/robots.txt</code> i wklej zawartość do mojego <a href='/narzedzia/robots-txt-boty-ai/'>darmowego testera robots.txt dla botów AI</a>. Od razu zobaczysz, które boty mają dostęp.</li><li>Zajrzyj do logów serwera: czy OAI-SearchBot, Claude-SearchBot i PerplexityBot w ogóle odwiedzają stronę i jakie dostają kody odpowiedzi.</li><li>Sprawdź, czy ruch podpisany jako bot AI naprawdę od niego pochodzi. Większość dostawców publikuje zakresy adresów IP swoich botów.</li><li>Porównaj kod HTML strony bez JavaScriptu z tym, co widzi przeglądarka. Kluczowe treści powinny być w samym HTML.</li></ol><p>Jeśli chcesz, żebym sprawdził to za Ciebie razem z danymi strukturalnymi i treścią, zobacz usługę <a href='/uslugi/widocznosc-w-ai-search/'>widoczność w odpowiedziach AI</a>.</p><p>Jak zdobyć logi i odróżnić prawdziwego bota od fałszywego, pokazuję w poradniku <a href=\"/poradniki/analiza-logow-serwera-seo/\">analiza logów serwera w SEO</a>.</p>"
       }
     ],
     "faq": [
@@ -101,7 +101,7 @@
       },
       {
         "h": "How to check your own site",
-        "body": "<ol><li>Open <code>yourdomain.com/robots.txt</code> and paste it into my <a href='/en/tools/robots-txt-ai-bot-checker/'>free robots.txt checker for AI bots</a>. You will see straight away which bots have access.</li><li>Look at your server logs: do OAI-SearchBot, Claude-SearchBot and PerplexityBot visit at all, and which status codes do they get?</li><li>Check that traffic claiming to be an AI bot really comes from it. Most providers publish the IP ranges of their bots.</li><li>Compare the page’s HTML without JavaScript with what the browser shows. Key content should be in the HTML itself.</li></ol><p>If you would like me to check this for you, together with structured data and content, see the <a href='/en/services/ai-search-visibility/'>AI search visibility</a> service.</p>"
+        "body": "<ol><li>Open <code>yourdomain.com/robots.txt</code> and paste it into my <a href='/en/tools/robots-txt-ai-bot-checker/'>free robots.txt checker for AI bots</a>. You will see straight away which bots have access.</li><li>Look at your server logs: do OAI-SearchBot, Claude-SearchBot and PerplexityBot visit at all, and which status codes do they get?</li><li>Check that traffic claiming to be an AI bot really comes from it. Most providers publish the IP ranges of their bots.</li><li>Compare the page’s HTML without JavaScript with what the browser shows. Key content should be in the HTML itself.</li></ol><p>If you would like me to check this for you, together with structured data and content, see the <a href='/en/services/ai-search-visibility/'>AI search visibility</a> service.</p><p>I show how to get the logs and tell a real bot from a fake one in <a href=\"/en/guides/server-log-analysis-seo/\">server log analysis for SEO</a>.</p>"
       }
     ],
     "faq": [

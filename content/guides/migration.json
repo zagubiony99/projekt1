@@ -1,6 +1,6 @@
 {
   "published": "2026-10-19",
-  "updated": "2026-10-19",
+  "updated": "2026-12-23",
   "pl": {
     "metaTitle": "Migracja strony bez utraty ruchu: checklista SEO",
     "metaDescription": "Checklista SEO na migrację strony: inwentaryzacja adresów, mapa przekierowań 301, testy na stagingu, dzień startu i monitoring. Bez utraty ruchu.",
@@ -9,7 +9,7 @@
     "sections": [
       {
         "h": "1. Zanim cokolwiek zmienisz: inwentaryzacja",
-        "body": "<p>Nie przeniesiesz tego, czego nie znasz. Zbierz pełną listę adresów starej strony z kilku źródeł, bo każde widzi coś innego:</p><ul><li>pełny crawl obecnej strony (Screaming Frog, Botify, Lumar albo OnCrawl),</li><li>Google Search Console: strony z wyświetleniami i kliknięciami,</li><li>analityka: strony z wejściami z wyszukiwarki,</li><li>mapy witryn XML,</li><li>logi serwera: adresy, które odwiedza Googlebot,</li><li>adresy z linkami zewnętrznymi z narzędzi do analizy linków.</li></ul><p>Zapisz też punkt odniesienia: ruch organiczny, pozycje najważniejszych fraz i liczbę stron w indeksie. Bez tego po starcie nie odróżnisz normalnych wahań od problemu.</p>"
+        "body": "<p>Nie przeniesiesz tego, czego nie znasz. Zbierz pełną listę adresów starej strony z kilku źródeł, bo każde widzi coś innego:</p><ul><li>pełny crawl obecnej strony (Screaming Frog, Botify, Lumar albo Oncrawl),</li><li>Google Search Console: strony z wyświetleniami i kliknięciami,</li><li>analityka: strony z wejściami z wyszukiwarki,</li><li>mapy witryn XML,</li><li>logi serwera: adresy, które odwiedza Googlebot,</li><li>adresy z linkami zewnętrznymi z narzędzi do analizy linków.</li></ul><p>Zapisz też punkt odniesienia: ruch organiczny, pozycje najważniejszych fraz i liczbę stron w indeksie. Bez tego po starcie nie odróżnisz normalnych wahań od problemu.</p>"
       },
       {
         "h": "2. Mapa przekierowań",
@@ -25,7 +25,7 @@
       },
       {
         "h": "5. Po starcie: monitoring",
-        "body": "<ul><li>Codziennie przez pierwsze dwa tygodnie przeglądaj błędy 404 i 5xx w logach i w Search Console.</li><li>Obserwuj raport indeksowania stron i statystyki indeksowania w Search Console.</li><li>W logach sprawdź, czy Googlebot dociera do nowych adresów i jakie dostaje kody odpowiedzi.</li><li>Porównuj ruch i pozycje z punktem odniesienia z kroku 1.</li><li>Przekierowania utrzymuj co najmniej rok, a najlepiej na stałe.</li></ul><p>Jeśli planujesz migrację i chcesz, żeby ktoś przeprowadził Cię przez cały proces, zobacz usługę <a href='/uslugi/migracja-strony-seo/'>migracja strony bez utraty ruchu</a>.</p>"
+        "body": "<ul><li>Codziennie przez pierwsze dwa tygodnie przeglądaj błędy 404 i 5xx w logach i w Search Console.</li><li>Obserwuj raport indeksowania stron i statystyki indeksowania w Search Console.</li><li>W logach sprawdź, czy Googlebot dociera do nowych adresów i jakie dostaje kody odpowiedzi.</li><li>Porównuj ruch i pozycje z punktem odniesienia z kroku 1.</li><li>Przekierowania utrzymuj co najmniej rok, a najlepiej na stałe.</li></ul><p>Jeśli planujesz migrację i chcesz, żeby ktoś przeprowadził Cię przez cały proces, zobacz usługę <a href='/uslugi/migracja-strony-seo/'>migracja strony bez utraty ruchu</a>.</p><p>Logi starej strony zapisz jeszcze przed startem, bo potem nie będzie z czym porównać. Szczegóły w poradniku <a href=\"/poradniki/analiza-logow-serwera-seo/\">analiza logów serwera w SEO</a>.</p>"
       }
     ],
     "faq": [
@@ -65,7 +65,7 @@
     "sections": [
       {
         "h": "1. Before you change anything: inventory",
-        "body": "<p>You can’t move what you don’t know about. Build a full list of the old site’s URLs from several sources, because each one sees something different:</p><ul><li>a full crawl of the current site (Screaming Frog, Botify, Lumar or OnCrawl),</li><li>Google Search Console: pages with impressions and clicks,</li><li>analytics: pages with organic entrances,</li><li>XML sitemaps,</li><li>server logs: URLs Googlebot visits,</li><li>URLs with external links, from your backlink tools.</li></ul><p>Record a baseline too: organic traffic, rankings for your key queries and the number of indexed pages. Without it you won’t be able to tell normal fluctuation from a real problem after launch.</p>"
+        "body": "<p>You can’t move what you don’t know about. Build a full list of the old site’s URLs from several sources, because each one sees something different:</p><ul><li>a full crawl of the current site (Screaming Frog, Botify, Lumar or Oncrawl),</li><li>Google Search Console: pages with impressions and clicks,</li><li>analytics: pages with organic entrances,</li><li>XML sitemaps,</li><li>server logs: URLs Googlebot visits,</li><li>URLs with external links, from your backlink tools.</li></ul><p>Record a baseline too: organic traffic, rankings for your key queries and the number of indexed pages. Without it you won’t be able to tell normal fluctuation from a real problem after launch.</p>"
       },
       {
         "h": "2. The redirect map",
@@ -81,7 +81,7 @@
       },
       {
         "h": "5. After launch: monitoring",
-        "body": "<ul><li>Every day for the first two weeks, review 404 and 5xx errors in your logs and in Search Console.</li><li>Watch the page indexing report and crawl stats in Search Console.</li><li>Check in the logs that Googlebot reaches the new URLs and which status codes it gets.</li><li>Compare traffic and rankings with the baseline from step 1.</li><li>Keep redirects for at least a year, ideally for good.</li></ul><p>If you are planning a migration and want someone to guide you through the whole process, see the <a href='/en/services/website-migration-seo/'>website migration</a> service.</p>"
+        "body": "<ul><li>Every day for the first two weeks, review 404 and 5xx errors in your logs and in Search Console.</li><li>Watch the page indexing report and crawl stats in Search Console.</li><li>Check in the logs that Googlebot reaches the new URLs and which status codes it gets.</li><li>Compare traffic and rankings with the baseline from step 1.</li><li>Keep redirects for at least a year, ideally for good.</li></ul><p>If you are planning a migration and want someone to guide you through the whole process, see the <a href='/en/services/website-migration-seo/'>website migration</a> service.</p><p>Save the old site’s logs before launch, or you will have nothing to compare with. Details in <a href=\"/en/guides/server-log-analysis-seo/\">server log analysis for SEO</a>.</p>"
       }
     ],
     "faq": [
