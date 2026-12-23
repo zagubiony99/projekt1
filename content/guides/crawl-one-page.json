@@ -1,0 +1,132 @@
+{
+  "published": "2026-12-23",
+  "updated": "2026-12-23",
+  "pl": {
+    "metaTitle": "Crawler widzi tylko 1 stronę? Przyczyny i rozwiązania",
+    "metaDescription": "Crawl kończy się na jednym adresie? Sprawdź po kolei: blokadę WAF, adres startowy, przekierowania, linki w JavaScripcie, robots.txt i limity crawla.",
+    "title": "Dlaczego crawler widzi tylko jedną stronę",
+    "lead": "Uruchamiasz crawl dużego serwisu, a raport pokazuje jeden adres. Prawie nigdy nie znaczy to, że zepsuło się narzędzie. Najczęściej crawler został zablokowany albo na pierwszej stronie nie znalazł żadnego linku. Oto, co sprawdzić i w jakiej kolejności.",
+    "sections": [
+      {
+        "h": "Zacznij od kodu odpowiedzi",
+        "body": "<p>Zanim zmienisz ustawienia, zobacz, co crawler dostał pod pierwszym adresem. Kod odpowiedzi od razu zawęża listę przyczyn.</p><table><thead><tr><th>Co widzisz</th><th>Najczęstsza przyczyna</th></tr></thead><tbody><tr><td>403, 429 albo brak połączenia</td><td>Blokada na firewallu (WAF) lub CDN</td></tr><tr><td>301 lub 302</td><td>Adres startowy przekierowuje, na przykład do wersji językowej albo na inną domenę</td></tr><tr><td>200, ale zero linków</td><td>Linki dodaje JavaScript albo crawler dostał stronę z weryfikacją</td></tr><tr><td>200 i linki są</td><td>Ustawienia crawla: zakres, głębokość, limit albo tryb listy adresów</td></tr><tr><td>Zablokowany przez robots.txt</td><td>Reguła <code>Disallow</code> dla tego crawlera albo dla wszystkich</td></tr></tbody></table><p>Kod 200 nie zawsze oznacza sukces. Część zabezpieczeń zwraca 200 i stronę z testem „czy jesteś człowiekiem”. Dlatego obejrzyj zapisany HTML, a nie tylko kod.</p>"
+      },
+      {
+        "h": "Przyczyna 1: firewall albo CDN",
+        "body": "<p>Na dużych serwisach to pierwszy podejrzany. Crawler wysyła dużo zapytań z jednego miejsca, więc ochrona przed botami traktuje go jak atak.</p><ol><li>Otwórz ten sam adres w przeglądarce. Jeśli działa, a crawler dostaje 403, to blokada.</li><li>Ustal, skąd wychodzi crawl: z chmury narzędzia, z Twojego komputera czy przez proxy firmy.</li><li>Przekaż zespołowi bezpieczeństwa adresy IP crawlera, jego user agenta, listę domen oraz planowane godziny i tempo.</li><li>Poproś o wyjątek dla adresów IP, a nie samej nazwy bota. User agenta każdy może podrobić.</li></ol><p><strong>Nie podszywaj się pod Googlebota.</strong> Dobrze ustawiony firewall sprawdza, czy zapytanie naprawdę pochodzi od Google, więc taki crawl i tak zostanie odrzucony, a Ty zostaniesz w logach jako fałszywy bot.</p>"
+      },
+      {
+        "h": "Przyczyna 2: zły adres startowy",
+        "body": "<ul><li><strong>Przekierowanie poza zakres.</strong> Startujesz z <code>example.com</code>, serwis przenosi na <code>www.example.com</code>, a crawl obejmuje tylko pierwszą wersję.</li><li><strong>Przekierowanie na język lub kraj.</strong> Crawler z serwera w USA może trafić na inną wersję niż Ty.</li><li><strong>Przekierowanie do samego siebie.</strong> Strona ustawia ciasteczko i przeładowuje ten sam adres. Crawler odwiedza każdy adres raz, więc na tym kończy.</li><li><strong>Bramka na wejściu.</strong> Ekran wyboru kraju lub języka bez zwykłych linków w HTML zatrzymuje crawl na pierwszym ekranie.</li></ul><p>Rozwiązanie jest zwykle proste: podaj końcowy adres, ten po wszystkich przekierowaniach, a przy bramce zacznij od strony za nią albo od mapy witryny.</p>"
+      },
+      {
+        "h": "Przyczyna 3: linki, których nie ma w HTML",
+        "body": "<p>Wiele crawlerów domyślnie czyta sam kod źródłowy, bez uruchamiania JavaScriptu. Jeśli menu i listy powstają dopiero w przeglądarce, crawler nie ma dokąd pójść.</p><ul><li>Wyłącz JavaScript i sprawdź, czy na stronie nadal są linki.</li><li>Poszukaj w źródle znaczników <code>&lt;a href&gt;</code>. Przycisk ze skryptem nie jest linkiem.</li><li>Włącz w narzędziu renderowanie JavaScriptu i porównaj wynik.</li></ul><p>Jeśli crawl działa dopiero z renderowaniem, potraktuj to jako problem serwisu, a nie tylko ustawienie narzędzia. Google renderuje JavaScript, ale wiele botów AI tego nie robi. Możesz to sprawdzić w <a href=\"/narzedzia/gotowosc-strony-na-ai/\">teście gotowości na AI</a>.</p>"
+      },
+      {
+        "h": "Przyczyna 4: ustawienia crawla",
+        "body": "<ul><li><strong>Tryb listy adresów:</strong> crawler sprawdza tylko podane adresy i nie idzie za linkami.</li><li><strong>Maksymalna głębokość:</strong> przy wartości 1 raport skończy się na stronie startowej.</li><li><strong>Reguły „tylko te adresy”:</strong> jeśli strona startowa nie linkuje do pasujących adresów, crawl nie ma od czego zacząć.</li><li><strong>robots.txt i nofollow:</strong> sprawdź, czy narzędzie ich przestrzega i co mówi reguła dla jego nazwy.</li><li><strong>Filtr w raporcie:</strong> czasem crawl jest pełny, a raport pokazuje tylko strony indeksowalne.</li></ul>"
+      },
+      {
+        "h": "Jak nie wrócić do tego za miesiąc",
+        "body": "<p>Wyjątki na firewallu znikają: ktoś zmienia dostawcę, porządkuje reguły albo włącza nową ochronę. Dlatego:</p><ul><li>przed dużym crawlem puść próbny na 50–100 adresów,</li><li>ustaw alert, gdy liczba stron spadnie o więcej niż ustalony próg względem poprzedniego crawla,</li><li>zapisz, kto po stronie IT odpowiada za wyjątek i do kiedy on obowiązuje,</li><li>nie wyciągaj wniosków z crawla, którego kompletności nikt nie sprawdził.</li></ul><p>Pustego crawla łatwo nie zauważyć: narzędzie zgłosi mniej błędów, bo zobaczyło mniej stron. Jeśli potrzebujesz monitoringu, który sam to wyłapie, zobacz usługę <a href=\"/uslugi/webops-seo-operations/\">WebOps i SEO Operations</a>.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Strona działa w przeglądarce. Dlaczego crawler dostaje 403?",
+        "a": "Firewall ocenia nie tylko adres strony, ale też skąd i jak często przychodzą zapytania oraz jak przedstawia się klient. Crawler z chmury wygląda inaczej niż Twoja przeglądarka."
+      },
+      {
+        "q": "Czy wystarczy zmienić user agenta?",
+        "a": "Czasem pomaga, gdy blokada dotyczy nazwy bota. Na serwisie, za który odpowiadasz, lepszy jest wyjątek dla adresów IP uzgodniony z zespołem bezpieczeństwa."
+      },
+      {
+        "q": "Czy to znaczy, że Google też widzi jedną stronę?",
+        "a": "Niekoniecznie. Firewalle zwykle przepuszczają prawdziwego Googlebota. Sprawdź to w Search Console: w inspekcji adresu URL i w statystykach indeksowania."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Oncrawl: dlaczego crawl zatrzymuje się na jednym adresie",
+        "url": "https://help.oncrawl.com/faq/trouble-shooting/why-is-my-crawl-blocked-at-one-url-why-wont-my-crawl-start"
+      },
+      {
+        "label": "Lumar: jak naprawić nieudany crawl",
+        "url": "https://help.lumar.io/hc/en-us/articles/24051014723985-How-to-fix-failed-website-crawls"
+      },
+      {
+        "label": "Screaming Frog: kody odpowiedzi podczas crawla",
+        "url": "https://www.screamingfrog.co.uk/seo-spider/tutorials/http-status-codes-when-crawling/"
+      },
+      {
+        "label": "Google: jak zweryfikować zapytania od Google",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+      }
+    ]
+  },
+  "en": {
+    "metaTitle": "Crawler Finds Only One Page? Causes and Fixes",
+    "metaDescription": "Does your crawl stop at a single URL? Check these in order: WAF blocking, the start URL, redirects, JavaScript links, robots.txt and crawl limits.",
+    "title": "Why your crawler finds only one page",
+    "lead": "You start a crawl of a large site and the report shows one URL. The tool is almost never broken. Usually the crawler was blocked, or it found no links on the first page. Here is what to check, and in what order.",
+    "sections": [
+      {
+        "h": "Start with the status code",
+        "body": "<p>Before you change any settings, look at what the crawler received at the first URL. The status code narrows the list of causes straight away.</p><table><thead><tr><th>What you see</th><th>Most common cause</th></tr></thead><tbody><tr><td>403, 429 or no connection</td><td>Blocked by a firewall (WAF) or CDN</td></tr><tr><td>301 or 302</td><td>The start URL redirects, for example to a language version or another domain</td></tr><tr><td>200, but no links</td><td>Links are added by JavaScript, or the crawler got a verification page</td></tr><tr><td>200 and the links are there</td><td>Crawl settings: scope, depth, limit or URL list mode</td></tr><tr><td>Blocked by robots.txt</td><td>A <code>Disallow</code> rule for this crawler or for all of them</td></tr></tbody></table><p>A 200 does not always mean success. Some protection systems return 200 with an “are you human” page. So look at the stored HTML, not only at the code.</p>"
+      },
+      {
+        "h": "Cause 1: a firewall or CDN",
+        "body": "<p>On large sites this is the first suspect. A crawler sends many requests from one place, so bot protection treats it like an attack.</p><ol><li>Open the same URL in a browser. If it works while the crawler gets a 403, you are being blocked.</li><li>Find out where the crawl comes from: the tool’s cloud, your computer or a company proxy.</li><li>Give the security team the crawler’s IP addresses, its user agent, the list of domains, and the planned times and speed.</li><li>Ask for an exception based on IP addresses, not on the bot’s name alone. Anyone can fake a user agent.</li></ol><p><strong>Don’t pretend to be Googlebot.</strong> A well-configured firewall checks whether a request really comes from Google, so the crawl will be rejected anyway and you will show up in the logs as a fake bot.</p>"
+      },
+      {
+        "h": "Cause 2: the wrong start URL",
+        "body": "<ul><li><strong>A redirect out of scope.</strong> You start at <code>example.com</code>, the site moves you to <code>www.example.com</code>, and the crawl only covers the first version.</li><li><strong>A language or country redirect.</strong> A crawler on a US server may land on a different version than you do.</li><li><strong>A redirect to itself.</strong> The page sets a cookie and reloads the same URL. A crawler visits each URL once, so it stops there.</li><li><strong>An entry gate.</strong> A country or language selector with no ordinary links in the HTML stops the crawl on the first screen.</li></ul><p>The fix is usually simple: enter the final URL, after all redirects. If there is a gate, start from a page behind it or from the sitemap.</p>"
+      },
+      {
+        "h": "Cause 3: links missing from the HTML",
+        "body": "<p>Many crawlers read only the source code by default and do not run JavaScript. If menus and listings are built in the browser, the crawler has nowhere to go.</p><ul><li>Turn JavaScript off and check whether the page still has links.</li><li>Look for <code>&lt;a href&gt;</code> tags in the source. A button with a script is not a link.</li><li>Turn on JavaScript rendering in the tool and compare the result.</li></ul><p>If the crawl only works with rendering, treat it as a problem with the site, not just a tool setting. Google renders JavaScript, but many AI bots don’t. You can check this with the <a href=\"/en/tools/ai-readiness-checker/\">AI readiness checker</a>.</p>"
+      },
+      {
+        "h": "Cause 4: crawl settings",
+        "body": "<ul><li><strong>URL list mode:</strong> the crawler checks only the URLs you gave it and follows no links.</li><li><strong>Maximum depth:</strong> with a value of 1 the report ends at the start page.</li><li><strong>“Include only” rules:</strong> if the start page does not link to matching URLs, the crawl has nothing to begin with.</li><li><strong>robots.txt and nofollow:</strong> check whether the tool obeys them and what the rule for its name says.</li><li><strong>A report filter:</strong> sometimes the crawl is complete and the report shows only indexable pages.</li></ul>"
+      },
+      {
+        "h": "How to avoid it next month",
+        "body": "<p>Firewall exceptions disappear: someone changes the provider, tidies up the rules or turns on new protection. So:</p><ul><li>run a test crawl of 50–100 URLs before a big one,</li><li>set an alert for when the number of pages drops by more than an agreed threshold compared with the previous crawl,</li><li>write down who in IT owns the exception and when it expires,</li><li>don’t draw conclusions from a crawl nobody has checked for completeness.</li></ul><p>An empty crawl is easy to miss: the tool reports fewer errors because it saw fewer pages. If you need monitoring that catches this by itself, see the <a href=\"/en/services/webops-seo-operations/\">WebOps & SEO operations</a> service.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "The page works in my browser. Why does the crawler get a 403?",
+        "a": "A firewall looks at more than the URL: it also considers where requests come from, how often, and how the client identifies itself. A cloud crawler looks different from your browser."
+      },
+      {
+        "q": "Is changing the user agent enough?",
+        "a": "Sometimes, when the block targets the bot’s name. On a site you are responsible for, an IP-based exception agreed with the security team is the better solution."
+      },
+      {
+        "q": "Does this mean Google sees only one page too?",
+        "a": "Not necessarily. Firewalls usually let the real Googlebot through. Check it in Search Console, in URL Inspection and in the Crawl Stats report."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Oncrawl: why a crawl stops at one URL",
+        "url": "https://help.oncrawl.com/faq/trouble-shooting/why-is-my-crawl-blocked-at-one-url-why-wont-my-crawl-start"
+      },
+      {
+        "label": "Lumar: how to fix failed website crawls",
+        "url": "https://help.lumar.io/hc/en-us/articles/24051014723985-How-to-fix-failed-website-crawls"
+      },
+      {
+        "label": "Screaming Frog: status codes when crawling",
+        "url": "https://www.screamingfrog.co.uk/seo-spider/tutorials/http-status-codes-when-crawling/"
+      },
+      {
+        "label": "Google: verifying requests from Google",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+      }
+    ]
+  }
+}

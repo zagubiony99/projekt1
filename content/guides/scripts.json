@@ -1,0 +1,124 @@
+{
+  "published": "2026-12-23",
+  "updated": "2026-12-23",
+  "pl": {
+    "metaTitle": "Skrypty SEO w Pythonie: 4 gotowe przykłady",
+    "metaDescription": "Cztery krótkie skrypty SEO w Pythonie do skopiowania: adresy z mapy witryny, kontrola noindex i canonicali, porównanie zmian i boty AI w logach.",
+    "title": "Cztery skrypty SEO w Pythonie, które oszczędzają czas",
+    "lead": "Nie każda kontrola wymaga płatnej platformy. Te cztery krótkie skrypty sprawdzają mapę witryny, wyłapują przypadkowy noindex, pokazują, co się zmieniło od wczoraj, i liczą wizyty botów AI. Wystarczy sam Python, bez instalowania dodatków.",
+    "sections": [
+      {
+        "h": "Zanim zaczniesz",
+        "body": "<p>Potrzebujesz Pythona 3.8 lub nowszego. Każdy skrypt zapisz w osobnym pliku pod podaną nazwą, w tym samym folderze. Sprawdzaj nimi strony, za które odpowiadasz: skrypt wysyła najwyżej dwa zapytania na sekundę, ale to nadal ruch na czyimś serwerze.</p>"
+      },
+      {
+        "h": "1. Lista adresów z mapy witryny",
+        "body": "<p>Plik <code>sitemap.py</code>. Czyta mapę witryny, także taką, która składa się z wielu mniejszych, i wypisuje wszystkie adresy.</p><pre><code>import sys\nimport xml.etree.ElementTree as ET\nfrom urllib.request import Request, urlopen\n\nUA = {\"User-Agent\": \"seo-check/1.0\"}\n\ndef urls(sitemap):\n    with urlopen(Request(sitemap, headers=UA), timeout=20) as r:\n        root = ET.fromstring(r.read())\n    locs = [e.text.strip() for e in root.findall(\"{*}*/{*}loc\")]\n    if root.tag.endswith(\"sitemapindex\"):\n        for loc in locs:\n            yield from urls(loc)\n    else:\n        yield from locs\n\nfor url in urls(sys.argv[1]):\n    print(url)</code></pre><pre><code>python3 sitemap.py https://example.com/sitemap.xml &gt; urls.txt</code></pre>"
+      },
+      {
+        "h": "2. Kontrola kodów, noindex i canonicali",
+        "body": "<p>Plik <code>check.py</code>. Dla każdego adresu zapisuje kod odpowiedzi, adres po przekierowaniach, noindex (z kodu strony i z nagłówka), canonical i tytuł. Wynik otworzysz w Excelu lub Arkuszach Google.</p><pre><code>import csv, sys, time\nfrom html.parser import HTMLParser\nfrom urllib.error import HTTPError, URLError\nfrom urllib.request import Request, urlopen\n\nUA = {\"User-Agent\": \"seo-check/1.0\"}\n\nclass Page(HTMLParser):\n    title = robots = canonical = \"\"\n    in_title = False\n\n    def handle_starttag(self, tag, attrs):\n        a = {k: v or \"\" for k, v in attrs}\n        if tag == \"title\" and not self.title:\n            self.in_title = True\n        elif tag == \"meta\" and a.get(\"name\", \"\").lower() in (\"robots\", \"googlebot\"):\n            self.robots += \" \" + a.get(\"content\", \"\").lower()\n        elif tag == \"link\" and \"canonical\" in a.get(\"rel\", \"\").lower().split():\n            self.canonical = a.get(\"href\", \"\")\n\n    def handle_endtag(self, tag):\n        if tag == \"title\":\n            self.in_title = False\n\n    def handle_data(self, data):\n        if self.in_title:\n            self.title += data.strip()\n\nout = csv.writer(sys.stdout)\nout.writerow([\"url\", \"status\", \"final_url\", \"noindex\", \"canonical\", \"title\"])\nfor url in open(sys.argv[1], encoding=\"utf-8\").read().split():\n    page = Page()\n    try:\n        with urlopen(Request(url, headers=UA), timeout=20) as r:\n            status, final = r.status, r.url\n            header = r.headers.get(\"X-Robots-Tag\", \"\").lower()\n            page.feed(r.read().decode(\"utf-8\", \"replace\"))\n        noindex = \"noindex\" in page.robots + header\n        out.writerow([url, status, final, noindex, page.canonical, page.title])\n    except HTTPError as e:\n        out.writerow([url, e.code, e.url, \"\", \"\", \"\"])\n    except (URLError, TimeoutError) as e:\n        out.writerow([url, \"error\", \"\", \"\", \"\", \"\"])\n    time.sleep(0.5)</code></pre><pre><code>python3 check.py urls.txt &gt; dzis.csv</code></pre><p>Najpierw szukaj w wyniku trzech rzeczy: kodów innych niż 200, wartości <code>True</code> w kolumnie noindex i canonicali prowadzących do innego adresu. Strona z mapy witryny nie powinna mieć żadnej z nich.</p>"
+      },
+      {
+        "h": "3. Co się zmieniło od wczoraj",
+        "body": "<p>Plik <code>compare.py</code>. Porównuje dwa wyniki poprzedniego skryptu i wypisuje różnice. To najprostszy alert SEO, jaki można mieć.</p><pre><code>import csv, sys\n\ndef load(path):\n    with open(path, encoding=\"utf-8\", newline=\"\") as f:\n        return {row[\"url\"]: row for row in csv.DictReader(f)}\n\nold, new = load(sys.argv[1]), load(sys.argv[2])\nchanges = [f\"MISSING {url}\" for url in old if url not in new]\nfor url, row in new.items():\n    if url not in old:\n        changes.append(f\"NEW {url}\")\n        continue\n    for field in (\"status\", \"final_url\", \"noindex\", \"canonical\", \"title\"):\n        if old[url][field] != row[field]:\n            changes.append(f\"{field} {url}: {old[url][field]} -&gt; {row[field]}\")\n\nprint(\"\\n\".join(changes) or \"OK\")\nsys.exit(1 if changes else 0)</code></pre><pre><code>python3 compare.py wczoraj.csv dzis.csv</code></pre><p>Gdy coś się zmieniło, skrypt kończy się kodem 1. Dzięki temu można go podpiąć do harmonogramu albo procesu wdrożeń, który wyśle powiadomienie. Co jeszcze warto tam sprawdzać, opisuję w <a href=\"/poradniki/seo-przed-wdrozeniem-checklista/\">checkliście przed wdrożeniem</a>.</p>"
+      },
+      {
+        "h": "4. Boty Google i AI w logach serwera",
+        "body": "<p>Plik <code>bots.py</code>. Liczy wizyty botów i kody, które dostały. Działa z typowym formatem logów Apache i Nginx (combined).</p><pre><code>import re, sys\nfrom collections import Counter\n\nBOTS = [\"Googlebot\", \"bingbot\", \"GPTBot\", \"OAI-SearchBot\",\n        \"ChatGPT-User\", \"ClaudeBot\", \"PerplexityBot\"]\nhits = Counter()\n\nwith open(sys.argv[1], encoding=\"utf-8\", errors=\"replace\") as log:\n    for line in log:\n        status = re.search(r'\" (\\d{3}) ', line)\n        bot = next((b for b in BOTS if b.lower() in line.lower()), None)\n        if bot and status:\n            hits[bot, status[1]] += 1\n\nfor (bot, status), count in sorted(hits.items()):\n    print(f\"{bot:15} {status} {count:&gt;8}\")</code></pre><pre><code>python3 bots.py access.log</code></pre><p>Dużo kodów 403 przy GPTBocie lub ClaudeBocie zwykle oznacza, że blokuje je firewall, nawet jeśli robots.txt je wpuszcza. Reguły sprawdzisz w <a href=\"/narzedzia/robots-txt-boty-ai/\">testerze robots.txt</a>.</p><p>Skrypt ufa nazwie bota, a tę każdy może podrobić. Do dokładnej analizy trzeba jeszcze sprawdzić adresy IP.</p>"
+      },
+      {
+        "h": "Kiedy skrypt nie wystarczy",
+        "body": "<ul><li><strong>Strona oparta na JavaScripcie:</strong> skrypt widzi tylko HTML z serwera, bez renderowania.</li><li><strong>Setki tysięcy adresów:</strong> przy dwóch zapytaniach na sekundę potrwa to dni.</li><li><strong>Linkowanie wewnętrzne i duplikaty:</strong> tu lepszy jest pełny crawler. Zobacz, <a href=\"/poradniki/crawlery-seo-porownanie/\">co potrafią popularne crawlery</a>.</li></ul><p>Potrzebujesz czegoś dopasowanego do swojej strony, na przykład raportu z kilku źródeł albo alertów na Slacku? To część usługi <a href=\"/uslugi/data-scraping-automatyzacje/\">data scraping i automatyzacje</a>.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy muszę umieć programować?",
+        "a": "Nie. Wystarczy zainstalować Pythona, zapisać skrypty w plikach i wpisać podane polecenia w terminalu."
+      },
+      {
+        "q": "Skrypt pokazuje 403, a strona działa. Dlaczego?",
+        "a": "Najpewniej firewall blokuje ruch, który nie wygląda na zwykłą przeglądarkę. Na własnej stronie poproś o wyjątek osobę, która odpowiada za serwer."
+      },
+      {
+        "q": "Jak uruchamiać je codziennie?",
+        "a": "Na Linuksie i Macu użyj crona, a w Windows Harmonogramu zadań. Dobrym miejscem jest też GitHub Actions albo inny system, którego używa Twój zespół."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: meta robots i X-Robots-Tag",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "label": "Python: urllib.request",
+        "url": "https://docs.python.org/3/library/urllib.request.html"
+      },
+      {
+        "label": "Sitemaps.org: format mapy witryny",
+        "url": "https://www.sitemaps.org/protocol.html"
+      }
+    ]
+  },
+  "en": {
+    "metaTitle": "Python SEO Scripts: 4 Ready-to-Use Examples",
+    "metaDescription": "Four short Python SEO scripts to copy: list sitemap URLs, check noindex and canonicals, compare changes between days and count AI bots in your logs.",
+    "title": "Four Python SEO scripts that save time",
+    "lead": "Not every check needs a paid platform. These four short scripts read your sitemap, catch an accidental noindex, show what has changed since yesterday and count AI bot visits. All you need is Python, with nothing extra to install.",
+    "sections": [
+      {
+        "h": "Before you start",
+        "body": "<p>You need Python 3.8 or newer. Save each script in its own file under the given name, all in the same folder. Use them on sites you are responsible for: the script sends at most two requests per second, but that is still traffic on someone’s server.</p>"
+      },
+      {
+        "h": "1. List the URLs in a sitemap",
+        "body": "<p>File <code>sitemap.py</code>. It reads a sitemap, including one made up of many smaller ones, and prints every URL.</p><pre><code>import sys\nimport xml.etree.ElementTree as ET\nfrom urllib.request import Request, urlopen\n\nUA = {\"User-Agent\": \"seo-check/1.0\"}\n\ndef urls(sitemap):\n    with urlopen(Request(sitemap, headers=UA), timeout=20) as r:\n        root = ET.fromstring(r.read())\n    locs = [e.text.strip() for e in root.findall(\"{*}*/{*}loc\")]\n    if root.tag.endswith(\"sitemapindex\"):\n        for loc in locs:\n            yield from urls(loc)\n    else:\n        yield from locs\n\nfor url in urls(sys.argv[1]):\n    print(url)</code></pre><pre><code>python3 sitemap.py https://example.com/sitemap.xml &gt; urls.txt</code></pre>"
+      },
+      {
+        "h": "2. Check status codes, noindex and canonicals",
+        "body": "<p>File <code>check.py</code>. For each URL it saves the status code, the URL after redirects, noindex (from the page code and the header), the canonical and the title. You can open the result in Excel or Google Sheets.</p><pre><code>import csv, sys, time\nfrom html.parser import HTMLParser\nfrom urllib.error import HTTPError, URLError\nfrom urllib.request import Request, urlopen\n\nUA = {\"User-Agent\": \"seo-check/1.0\"}\n\nclass Page(HTMLParser):\n    title = robots = canonical = \"\"\n    in_title = False\n\n    def handle_starttag(self, tag, attrs):\n        a = {k: v or \"\" for k, v in attrs}\n        if tag == \"title\" and not self.title:\n            self.in_title = True\n        elif tag == \"meta\" and a.get(\"name\", \"\").lower() in (\"robots\", \"googlebot\"):\n            self.robots += \" \" + a.get(\"content\", \"\").lower()\n        elif tag == \"link\" and \"canonical\" in a.get(\"rel\", \"\").lower().split():\n            self.canonical = a.get(\"href\", \"\")\n\n    def handle_endtag(self, tag):\n        if tag == \"title\":\n            self.in_title = False\n\n    def handle_data(self, data):\n        if self.in_title:\n            self.title += data.strip()\n\nout = csv.writer(sys.stdout)\nout.writerow([\"url\", \"status\", \"final_url\", \"noindex\", \"canonical\", \"title\"])\nfor url in open(sys.argv[1], encoding=\"utf-8\").read().split():\n    page = Page()\n    try:\n        with urlopen(Request(url, headers=UA), timeout=20) as r:\n            status, final = r.status, r.url\n            header = r.headers.get(\"X-Robots-Tag\", \"\").lower()\n            page.feed(r.read().decode(\"utf-8\", \"replace\"))\n        noindex = \"noindex\" in page.robots + header\n        out.writerow([url, status, final, noindex, page.canonical, page.title])\n    except HTTPError as e:\n        out.writerow([url, e.code, e.url, \"\", \"\", \"\"])\n    except (URLError, TimeoutError) as e:\n        out.writerow([url, \"error\", \"\", \"\", \"\", \"\"])\n    time.sleep(0.5)</code></pre><pre><code>python3 check.py urls.txt &gt; today.csv</code></pre><p>Look for three things first: codes other than 200, <code>True</code> in the noindex column, and canonicals pointing to a different URL. A page listed in your sitemap should have none of them.</p>"
+      },
+      {
+        "h": "3. See what changed since yesterday",
+        "body": "<p>File <code>compare.py</code>. It compares two results of the previous script and prints the differences. It is the simplest SEO alert you can have.</p><pre><code>import csv, sys\n\ndef load(path):\n    with open(path, encoding=\"utf-8\", newline=\"\") as f:\n        return {row[\"url\"]: row for row in csv.DictReader(f)}\n\nold, new = load(sys.argv[1]), load(sys.argv[2])\nchanges = [f\"MISSING {url}\" for url in old if url not in new]\nfor url, row in new.items():\n    if url not in old:\n        changes.append(f\"NEW {url}\")\n        continue\n    for field in (\"status\", \"final_url\", \"noindex\", \"canonical\", \"title\"):\n        if old[url][field] != row[field]:\n            changes.append(f\"{field} {url}: {old[url][field]} -&gt; {row[field]}\")\n\nprint(\"\\n\".join(changes) or \"OK\")\nsys.exit(1 if changes else 0)</code></pre><pre><code>python3 compare.py yesterday.csv today.csv</code></pre><p>When something has changed, the script exits with code 1. That lets you connect it to a scheduler or a release process that sends a notification. I describe what else to check there in the <a href=\"/en/guides/pre-release-seo-checklist/\">pre-release checklist</a>.</p>"
+      },
+      {
+        "h": "4. Google and AI bots in your server logs",
+        "body": "<p>File <code>bots.py</code>. It counts bot visits and the status codes they received. It works with the usual Apache and Nginx log format (combined).</p><pre><code>import re, sys\nfrom collections import Counter\n\nBOTS = [\"Googlebot\", \"bingbot\", \"GPTBot\", \"OAI-SearchBot\",\n        \"ChatGPT-User\", \"ClaudeBot\", \"PerplexityBot\"]\nhits = Counter()\n\nwith open(sys.argv[1], encoding=\"utf-8\", errors=\"replace\") as log:\n    for line in log:\n        status = re.search(r'\" (\\d{3}) ', line)\n        bot = next((b for b in BOTS if b.lower() in line.lower()), None)\n        if bot and status:\n            hits[bot, status[1]] += 1\n\nfor (bot, status), count in sorted(hits.items()):\n    print(f\"{bot:15} {status} {count:&gt;8}\")</code></pre><pre><code>python3 bots.py access.log</code></pre><p>Many 403 codes for GPTBot or ClaudeBot usually mean a firewall is blocking them, even if robots.txt lets them in. You can check the rules with the <a href=\"/en/tools/robots-txt-ai-bot-checker/\">robots.txt checker</a>.</p><p>The script trusts the bot’s name, and anyone can fake that. A precise analysis also needs an IP address check.</p>"
+      },
+      {
+        "h": "When a script is not enough",
+        "body": "<ul><li><strong>A site built on JavaScript:</strong> the script sees only the HTML from the server, without rendering.</li><li><strong>Hundreds of thousands of URLs:</strong> at two requests per second it would take days.</li><li><strong>Internal linking and duplicates:</strong> a full crawler is better here. See <a href=\"/en/guides/seo-crawlers-compared/\">what popular crawlers can do</a>.</li></ul><p>Need something tailored to your site, such as a report from several sources or Slack alerts? That is part of my <a href=\"/en/services/data-scraping-automation/\">data scraping and automation</a> service.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need to know how to code?",
+        "a": "No. Install Python, save the scripts as files and type the commands above in a terminal."
+      },
+      {
+        "q": "The script shows 403 but the site works. Why?",
+        "a": "Most likely a firewall blocks traffic that does not look like an ordinary browser. On your own site, ask whoever looks after the server for an exception."
+      },
+      {
+        "q": "How do I run them every day?",
+        "a": "Use cron on Linux and Mac, or Task Scheduler on Windows. GitHub Actions or another system your team already uses works well too."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: robots meta tag and X-Robots-Tag",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "label": "Python: urllib.request",
+        "url": "https://docs.python.org/3/library/urllib.request.html"
+      },
+      {
+        "label": "Sitemaps.org: sitemap protocol",
+        "url": "https://www.sitemaps.org/protocol.html"
+      }
+    ]
+  }
+}

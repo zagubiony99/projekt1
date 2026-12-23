@@ -1,0 +1,148 @@
+{
+  "published": "2026-12-23",
+  "updated": "2026-12-23",
+  "pl": {
+    "metaTitle": "Crawlery SEO: Screaming Frog, Lumar, Botify, Oncrawl",
+    "metaDescription": "Co potrafią Screaming Frog, Lumar, Botify i Oncrawl? Najważniejsze funkcje, różnice i podpowiedź, który crawler SEO pasuje do Twojej strony.",
+    "title": "Crawlery SEO: co potrafią Screaming Frog, Lumar, Botify i Oncrawl",
+    "lead": "Crawler przechodzi po stronie jak bot wyszukiwarki i pokazuje, co jest zepsute. Podstawy robi każdy z nich. Różnice zaczynają się przy skali, logach serwera, alertach i automatyzacji. Oto, co daje każde z czterech popularnych narzędzi i kiedy wystarczy prostsze.",
+    "sections": [
+      {
+        "h": "Porównanie w skrócie",
+        "body": "<table><thead><tr><th>Narzędzie</th><th>Najmocniejsza strona</th><th>Dobre dla</th></tr></thead><tbody><tr><td>Screaming Frog</td><td>Szybki, dokładny audyt i duża swoboda ustawień</td><td>Specjalisty, małej i średniej strony</td></tr><tr><td>Lumar</td><td>Testy przed wdrożeniem i monitoring wielu serwisów</td><td>Zespołów, które często wydają zmiany</td></tr><tr><td>Botify</td><td>Połączenie crawla, logów i danych z Search Console</td><td>Bardzo dużych serwisów i sklepów</td></tr><tr><td>Oncrawl</td><td>Logi, segmentacja i łączenie własnych danych</td><td>Zespołów, które lubią pracować na danych</td></tr></tbody></table><p>Screaming Frog działa na Twoim komputerze, pozostałe trzy w chmurze. Producenci często zmieniają funkcje i pakiety, więc przed zakupem sprawdź aktualny zakres na ich stronach.</p>"
+      },
+      {
+        "h": "Screaming Frog SEO Spider",
+        "body": "<p>Program instalowany na komputerze i zwykle pierwszy wybór przy audycie. Bezpłatna wersja sprawdza do 500 adresów naraz. Licencja znosi ten limit i odblokowuje zaawansowane funkcje.</p><ul><li><strong>Własna ekstrakcja:</strong> wyciągasz z kodu dowolny element, na przykład cenę, autora albo datę.</li><li><strong>Renderowanie JavaScriptu:</strong> widzisz stronę po uruchomieniu skryptów.</li><li><strong>Integracje:</strong> Google Analytics, Search Console, PageSpeed Insights i modele AI.</li><li><strong>Harmonogram:</strong> crawl może ruszać sam o ustalonej porze.</li></ul><p><strong>Ograniczenie:</strong> korzysta z zasobów Twojego komputera. Przy milionach adresów i pracy w kilka osób robi się niewygodnie.</p>"
+      },
+      {
+        "h": "Lumar",
+        "body": "<p>Dawniej DeepCrawl. Platforma w chmurze podzielona na kilka części:</p><ul><li><strong>Analyze:</strong> crawle i raporty o SEO technicznym, szybkości, dostępności i widoczności w AI.</li><li><strong>Monitor:</strong> stan wielu serwisów w jednym miejscu i alerty w e-mailu, Slacku lub Microsoft Teams.</li><li><strong>Protect:</strong> automatyczne testy szablonów, które można wpiąć w proces wdrożeń i zatrzymać błędną zmianę przed publikacją.</li></ul><p>Najwięcej zyskują zespoły, w których strona zmienia się co tydzień. O tym, co sprawdzać przy każdym wydaniu, piszę w <a href=\"/poradniki/seo-przed-wdrozeniem-checklista/\">checkliście przed wdrożeniem</a>.</p>"
+      },
+      {
+        "h": "Botify",
+        "body": "<p>Platforma dla największych serwisów. Łączy trzy pytania: co jest na stronie, co odwiedzają boty i co z tego daje ruch.</p><ul><li><strong>SiteCrawler:</strong> crawl dużych serwisów z renderowaniem stron.</li><li><strong>LogAnalyzer:</strong> logi serwera i wizyty botów, także GPTBota, ClaudeBota i PerplexityBota.</li><li><strong>RealKeywords:</strong> dane z Search Console zestawione z wynikami crawla.</li></ul><p>Taki układ szybko pokazuje na przykład strony, które Google często odwiedza, choć nic nie wnoszą. To typowy problem przy <a href=\"/poradniki/filtry-w-sklepie-seo/\">filtrach w sklepach</a>.</p>"
+      },
+      {
+        "h": "Oncrawl",
+        "body": "<p>Platforma w chmurze nastawiona na analizę danych.</p><ul><li><strong>Logi:</strong> rozpoznaje prawdziwe boty wyszukiwarek i AI po oficjalnych adresach IP.</li><li><strong>Segmentacja:</strong> dzielisz strony według dowolnej metryki i oglądasz każdy raport w tym podziale.</li><li><strong>Łączenie danych:</strong> crawl, logi, Search Console, analityka i własne pliki CSV.</li><li><strong>Alerty:</strong> po każdej analizie, gdy metryka przekroczy ustalony próg.</li><li><strong>API:</strong> pobieranie wyników i sterowanie crawlami ze skryptu.</li></ul>"
+      },
+      {
+        "h": "Który wybrać",
+        "body": "<ol><li><strong>Strona do kilku tysięcy adresów:</strong> Screaming Frog w zupełności wystarczy.</li><li><strong>Częste wydania i kilka zespołów:</strong> szukaj testów przed publikacją i alertów.</li><li><strong>Setki tysięcy adresów:</strong> potrzebujesz logów serwera, bo sam crawl nie powie, co naprawdę odwiedza Google.</li><li><strong>Wiele krajów lub marek:</strong> liczą się segmenty, uprawnienia i wspólny widok wszystkich serwisów.</li></ol><p>Przed podpisaniem umowy poproś o test na własnej stronie. Sprawdź, czy narzędzie przechodzi przez Wasz firewall (<a href=\"/poradniki/crawler-widzi-jedna-strone/\">typowy problem: crawler widzi jedną stronę</a>), jak rozlicza adresy z renderowaniem i czy da się pobrać dane przez API.</p><p>Do prostych, powtarzalnych kontroli płatna platforma nie jest konieczna. Zobacz <a href=\"/poradniki/skrypty-seo-python/\">cztery skrypty SEO w Pythonie</a>.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy darmowa wersja Screaming Froga wystarczy?",
+        "a": "Do strony, która ma mniej niż 500 adresów, często tak. Pamiętaj, że limit obejmuje też obrazy, skrypty i inne pliki, jeśli je sprawdzasz."
+      },
+      {
+        "q": "Czym crawler różni się od Search Console?",
+        "a": "Search Console pokazuje, co Google już zrobił z Twoją stroną. Crawler pokazuje, co jest na stronie teraz, także na adresach, których Google jeszcze nie odwiedził. Najlepiej używać obu."
+      },
+      {
+        "q": "Czy crawler może przeciążyć stronę?",
+        "a": "Może, jeśli wysyła za dużo zapytań naraz. Ustaw niższe tempo, uruchamiaj duże crawle poza godzinami ruchu i uprzedź osobę, która odpowiada za serwer."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Screaming Frog: SEO Spider",
+        "url": "https://www.screamingfrog.co.uk/seo-spider/"
+      },
+      {
+        "label": "Lumar: platforma",
+        "url": "https://www.lumar.io/collection/seo-platform-built-for-scale/"
+      },
+      {
+        "label": "Botify: SiteCrawler",
+        "url": "https://www.botify.com/platform/visibility/sitecrawler-feature"
+      },
+      {
+        "label": "Botify: LogAnalyzer",
+        "url": "https://www.botify.com/platform/visibility/loganalyzer-feature"
+      },
+      {
+        "label": "Oncrawl: audyt i analiza logów",
+        "url": "https://www.oncrawl.com/platform/control-your-technical-performance/"
+      },
+      {
+        "label": "Oncrawl: alerty",
+        "url": "https://help.oncrawl.com/en/articles/6984784-how-to-use-alerts-for-seo-monitoring-in-oncrawl"
+      }
+    ]
+  },
+  "en": {
+    "metaTitle": "SEO Crawlers: Screaming Frog, Lumar, Botify, Oncrawl",
+    "metaDescription": "What can Screaming Frog, Lumar, Botify and Oncrawl do? The key features, the differences and how to pick the right SEO crawler for your website.",
+    "title": "SEO crawlers: what Screaming Frog, Lumar, Botify and Oncrawl can do",
+    "lead": "A crawler moves through a site like a search engine bot and shows what is broken. They all cover the basics. The differences start with scale, server logs, alerts and automation. Here is what four popular tools offer, and when a simpler one is enough.",
+    "sections": [
+      {
+        "h": "Quick comparison",
+        "body": "<table><thead><tr><th>Tool</th><th>Strongest point</th><th>Good for</th></tr></thead><tbody><tr><td>Screaming Frog</td><td>Fast, thorough audits with very flexible settings</td><td>Specialists, small and medium sites</td></tr><tr><td>Lumar</td><td>Pre-release tests and monitoring of many sites</td><td>Teams that ship changes often</td></tr><tr><td>Botify</td><td>Crawl, logs and Search Console data combined</td><td>Very large sites and stores</td></tr><tr><td>Oncrawl</td><td>Logs, segmentation and blending your own data</td><td>Teams that like working with data</td></tr></tbody></table><p>Screaming Frog runs on your computer, the other three in the cloud. Vendors change features and plans often, so check the current scope on their sites before you buy.</p>"
+      },
+      {
+        "h": "Screaming Frog SEO Spider",
+        "body": "<p>A desktop program, and usually the first choice for an audit. The free version checks up to 500 URLs at a time. A licence removes that limit and unlocks the advanced features.</p><ul><li><strong>Custom extraction:</strong> pull any element out of the code, such as a price, an author or a date.</li><li><strong>JavaScript rendering:</strong> see the page after its scripts have run.</li><li><strong>Integrations:</strong> Google Analytics, Search Console, PageSpeed Insights and AI models.</li><li><strong>Scheduling:</strong> a crawl can start by itself at a set time.</li></ul><p><strong>The limit:</strong> it uses your computer’s resources. With millions of URLs and several people working together, it gets awkward.</p>"
+      },
+      {
+        "h": "Lumar",
+        "body": "<p>Formerly DeepCrawl. A cloud platform split into several parts:</p><ul><li><strong>Analyze:</strong> crawls and reports on technical SEO, speed, accessibility and AI visibility.</li><li><strong>Monitor:</strong> the health of many sites in one place, with alerts by email, Slack or Microsoft Teams.</li><li><strong>Protect:</strong> automated template tests you can plug into your release process to stop a bad change before it goes live.</li></ul><p>Teams whose site changes every week gain the most. I cover what to check in each release in the <a href=\"/en/guides/pre-release-seo-checklist/\">pre-release checklist</a>.</p>"
+      },
+      {
+        "h": "Botify",
+        "body": "<p>A platform for the largest sites. It connects three questions: what is on the site, what bots visit, and which of it brings traffic.</p><ul><li><strong>SiteCrawler:</strong> crawls of large sites, with page rendering.</li><li><strong>LogAnalyzer:</strong> server logs and bot visits, including GPTBot, ClaudeBot and PerplexityBot.</li><li><strong>RealKeywords:</strong> Search Console data set against crawl results.</li></ul><p>This quickly shows, for example, pages Google visits often although they add nothing. It is a typical problem with <a href=\"/en/guides/faceted-navigation-seo/\">store filters</a>.</p>"
+      },
+      {
+        "h": "Oncrawl",
+        "body": "<p>A cloud platform built around data analysis.</p><ul><li><strong>Logs:</strong> recognises real search and AI bots by their official IP addresses.</li><li><strong>Segmentation:</strong> group pages by any metric and view every report with that split.</li><li><strong>Data blending:</strong> crawl, logs, Search Console, analytics and your own CSV files.</li><li><strong>Alerts:</strong> after each analysis, when a metric crosses the threshold you set.</li><li><strong>API:</strong> fetch results and control crawls from a script.</li></ul>"
+      },
+      {
+        "h": "Which one to choose",
+        "body": "<ol><li><strong>A site of up to a few thousand URLs:</strong> Screaming Frog is plenty.</li><li><strong>Frequent releases and several teams:</strong> look for pre-release tests and alerts.</li><li><strong>Hundreds of thousands of URLs:</strong> you need server logs, because a crawl alone won’t tell you what Google really visits.</li><li><strong>Many countries or brands:</strong> segments, permissions and one view of all sites matter most.</li></ol><p>Ask for a trial on your own site before you sign. Check whether the tool gets through your firewall (<a href=\"/en/guides/crawler-finds-one-page/\">a typical problem: the crawler finds one page</a>), how it bills for rendered URLs and whether you can get the data through an API.</p><p>Simple, repeatable checks don’t need a paid platform. See <a href=\"/en/guides/python-seo-scripts/\">four SEO scripts in Python</a>.</p>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is the free version of Screaming Frog enough?",
+        "a": "For a site with fewer than 500 URLs, often yes. Remember that images, scripts and other files count towards the limit if you check them."
+      },
+      {
+        "q": "How is a crawler different from Search Console?",
+        "a": "Search Console shows what Google has already done with your site. A crawler shows what is on the site now, including URLs Google has not visited yet. It is best to use both."
+      },
+      {
+        "q": "Can a crawler overload a website?",
+        "a": "It can, if it sends too many requests at once. Lower the speed, run large crawls outside busy hours and warn whoever looks after the server."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Screaming Frog: SEO Spider",
+        "url": "https://www.screamingfrog.co.uk/seo-spider/"
+      },
+      {
+        "label": "Lumar: platform",
+        "url": "https://www.lumar.io/collection/seo-platform-built-for-scale/"
+      },
+      {
+        "label": "Botify: SiteCrawler",
+        "url": "https://www.botify.com/platform/visibility/sitecrawler-feature"
+      },
+      {
+        "label": "Botify: LogAnalyzer",
+        "url": "https://www.botify.com/platform/visibility/loganalyzer-feature"
+      },
+      {
+        "label": "Oncrawl: audits and log analysis",
+        "url": "https://www.oncrawl.com/platform/control-your-technical-performance/"
+      },
+      {
+        "label": "Oncrawl: alerts",
+        "url": "https://help.oncrawl.com/en/articles/6984784-how-to-use-alerts-for-seo-monitoring-in-oncrawl"
+      }
+    ]
+  }
+}

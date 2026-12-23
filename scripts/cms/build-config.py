@@ -342,6 +342,9 @@ GUIDES = [  # key, label in the CMS menu
     ('audit', 'Audyt techniczny: checklista'),
     ('migration', 'Migracja strony: checklista'),
     ('release', 'SEO przed wdrożeniem: checklista'),
+    ('crawlers', 'Crawlery SEO: porównanie'),
+    ('scripts', 'Skrypty SEO w Pythonie'),
+    ('crawl-one-page', 'Crawler widzi jedną stronę'),
     ('hreflang', 'Hreflang: najczęstsze błędy'),
     ('facets', 'Filtry w sklepie a SEO'),
 ]

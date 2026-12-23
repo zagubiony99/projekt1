@@ -6,12 +6,16 @@ import { parseInput, checkHreflang, codeProblem } from '../src/lib/hreflang.ts';
 import { analyse, summary, visibleText, jsonLdTypes } from '../src/lib/ai-ready.ts';
 import { safeUrl } from '../src/lib/ai-ready-fetch.ts';
 import { isPublicIp, publicFetch } from '../netlify/lib/public-fetch.ts';
+import { polishTypo } from '../src/i18n/typo.ts';
 let pass = 0, fail = 0;
 const eq = (name: string, got: unknown, want: unknown) => {
   const ok = JSON.stringify(got) === JSON.stringify(want);
   ok ? pass++ : fail++;
   if (!ok) console.log('FAIL', name, 'got', JSON.stringify(got), 'want', JSON.stringify(want));
 };
+// Polish typography
+eq('typo glues text', polishTypo('kot i pies'), 'kot i\u00a0pies');
+eq('typo leaves code alone', polishTypo('<p>kot i pies</p><pre><code>a = 1\ni in x</code></pre>'), '<p>kot i\u00a0pies</p><pre><code>a = 1\ni in x</code></pre>');
 // robots.txt (RFC 9309)
 const g = parseRobots('User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /cart/\nAllow: /cart/public\n\nUser-agent: googlebot\nDisallow: /*.pdf$\n');
 eq('gptbot blocked', check(g, 'GPTBot', '/').allowed, false);
