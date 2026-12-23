@@ -1,0 +1,222 @@
+{
+  "pl": {
+    "name": "Audyt linków i spamu",
+    "card": {
+      "desc": "Sprawdzam, czy na Twojej stronie nie ma podrzuconych linków do kasyn, ukrytych podstron i śladów złośliwego kodu oraz czy nie szkodzą Ci toksyczne linki z zewnątrz.",
+      "tags": [
+        "Toksyczne linki",
+        "Spam kasynowy",
+        "Ślady malware",
+        "Search Console"
+      ]
+    },
+    "metaTitle": "Audyt toksycznych linków i spamu | Maciej Zięciak",
+    "metaDescription": "Spam kasynowy na stronie, ukryte podstrony, ślady malware i toksyczne linki. Sprawdzam, skąd się wzięły, i przygotowuję plan usunięcia ich z Google.",
+    "eyebrow": "Audyt linków i spamu",
+    "title": "Kasyno w Google pod Twoją domeną? Sprawdzę, skąd się wzięło.",
+    "lead": "Włamania na stronę często nie widać. Strona główna wygląda normalnie, a w Google pojawiają się pod Twoją domeną podstrony o kasynach, pożyczkach albo lekach. Sprawdzam, co ktoś dodał na stronie, jakie linki do niej prowadzą i co z tym zrobić, żeby nie zaszkodzić sobie jeszcze bardziej.",
+    "painTitle": "Brzmi znajomo?",
+    "pains": [
+      "Po wpisaniu w Google „site:twojadomena.pl” widzisz podstrony, których nikt u Was nie tworzył.",
+      "W Search Console pojawiły się zapytania o kasyna albo słowa w obcym języku.",
+      "Google ostrzega, że strona mogła paść ofiarą ataku.",
+      "Przybyło linków z dziwnych domen i nie wiesz, czy to groźne.",
+      "Narzędzie pokazuje wysoki „toxic score” i ktoś radzi, żeby zrzec się wszystkich linków.",
+      "Poprzednia agencja kupowała linki, a Ty nie masz ich listy."
+    ],
+    "getTitle": "Co dostajesz",
+    "gets": [
+      {
+        "t": "Listę podrzuconych stron i linków",
+        "d": "Crawl i dane z Google porównane z tym, co naprawdę powinno być na stronie. Osobno linki do kasyn, ukryty tekst i przekierowania."
+      },
+      {
+        "t": "Kontrolę tego, co widzi Googlebot",
+        "d": "Zainfekowana strona potrafi pokazywać spam tylko botom albo tylko osobom wchodzącym z Google. Porównuję te wersje."
+      },
+      {
+        "t": "Ślady złośliwego kodu",
+        "d": "Obce skrypty, przekierowania i ramki widoczne w kodzie strony, z adresami, na których je znalazłem."
+      },
+      {
+        "t": "Ocenę linków z zewnątrz",
+        "d": "Które linki są naprawdę ryzykowne, a które Google i tak pomija. Bez straszenia wynikiem z jednego narzędzia."
+      },
+      {
+        "t": "Plan sprzątania",
+        "d": "Zadania dla programisty lub hostingu: co usunąć, jakie kody zwracać i co zabezpieczyć, żeby spam nie wrócił."
+      },
+      {
+        "t": "Pomoc z Google",
+        "d": "Prośba o sprawdzenie w Search Console, a plik disavow tylko wtedy, gdy naprawdę jest potrzebny."
+      }
+    ],
+    "stepsTitle": "Jak to przebiega",
+    "steps": [
+      {
+        "t": "Szybkie rozpoznanie",
+        "when": "Na start",
+        "d": "Sprawdzam wyniki Google, Search Console i kod strony. Od razu mówię, czy to wygląda na włamanie."
+      },
+      {
+        "t": "Pełna kontrola",
+        "when": "Potem",
+        "d": "Crawl serwisu, porównanie wersji dla botów i ludzi, przegląd linków i, jeśli są dostępne, logów serwera."
+      },
+      {
+        "t": "Sprzątanie",
+        "when": "Z Twoim zespołem",
+        "d": "Programista lub hosting usuwa spam i zamyka lukę, a ja odpowiadam na pytania i sprawdzam efekty."
+      },
+      {
+        "t": "Powrót do porządku",
+        "when": "Po sprzątaniu",
+        "d": "Prośba o sprawdzenie w Google i kontrola, czy fałszywe adresy znikają z wyników."
+      }
+    ],
+    "forTitle": "Dla kogo to jest",
+    "forYes": [
+      "Strony i sklepy, które znalazły w Google obce podstrony pod swoją domeną",
+      "Firmy z ręcznym działaniem lub ostrzeżeniem w Search Console",
+      "Serwisy na CMS-ach z wieloma wtyczkami, dawno nieaktualizowane",
+      "Osoby, które przejmują domenę albo stronę po poprzedniej agencji"
+    ],
+    "forNo": [
+      "Firmy, które szukają zakupu linków",
+      "Sytuacje, w których trwa atak na serwer lub wyciekły dane: najpierw potrzebny jest hosting i specjalista od bezpieczeństwa"
+    ],
+    "proof": "Od 9 lat zajmuję się SEO. Crawle, logi serwera i Search Console to moje codzienne narzędzia, a właśnie w nich najszybciej widać podstrony i linki, których nie powinno być.",
+    "faq": [
+      {
+        "q": "Czy toksyczne linki naprawdę szkodzą?",
+        "a": "Zwykle mniej, niż sugerują narzędzia. Google w większości przypadków sam ocenia, którym linkom ufać, i pisze, że większość stron nie potrzebuje narzędzia disavow. Problem zaczyna się przy dużej liczbie sztucznych linków, zwłaszcza kupionych, albo przy ręcznym działaniu."
+      },
+      {
+        "q": "Skąd na mojej stronie wzięły się linki do kasyna?",
+        "a": "Najczęściej z włamania przez nieaktualną wtyczkę, motyw albo słabe hasło. Zdarza się też, że spam trafia przez komentarze, profile użytkowników lub wewnętrzną wyszukiwarkę. Od przyczyny zależy, co trzeba naprawić."
+      },
+      {
+        "q": "Czy usuwasz też malware z serwera?",
+        "a": "Znajduję ślady widoczne w stronie i w Google oraz przygotowuję listę zadań. Czyszczenie serwera robi hosting, programista albo specjalista od bezpieczeństwa. Potem sprawdzam, czy nic nie zostało."
+      },
+      {
+        "q": "Jak długo spam znika z Google?",
+        "a": "Po usunięciu przyczyny i ustawieniu kodów 404 lub 410 adresy znikają stopniowo. Sprawdzenie zgłoszenia przez Google może potrwać nawet kilka tygodni."
+      },
+      {
+        "q": "Czego potrzebujesz na start?",
+        "a": "Adresu strony i dostępu do Search Console. Logi serwera i informacja o ostatnich zmianach bardzo pomagają."
+      }
+    ]
+  },
+  "en": {
+    "name": "Backlink & spam audit",
+    "card": {
+      "desc": "I check your site for injected casino links, hidden pages and traces of malicious code, and whether toxic links from other sites are doing you any harm.",
+      "tags": [
+        "Toxic backlinks",
+        "Casino spam",
+        "Malware traces",
+        "Search Console"
+      ]
+    },
+    "metaTitle": "Toxic Backlink & Spam Audit | Maciej Zięciak",
+    "metaDescription": "Casino spam on your site, hidden pages, malware traces and toxic backlinks. I find out where they came from and prepare a plan to clear them from Google.",
+    "eyebrow": "Backlink & spam audit",
+    "title": "Casino pages in Google under your domain? I’ll find out how they got there.",
+    "lead": "A hacked site often looks fine. The home page is normal, while Google shows pages about casinos, loans or pills under your domain. I check what somebody added to the site, which links point to it, and what to do about it without making things worse.",
+    "painTitle": "Sound familiar?",
+    "pains": [
+      "You search Google for “site:yourdomain.com” and see pages nobody on your team created.",
+      "Search Console shows queries about casinos or words in a foreign language.",
+      "Google warns that your site may be hacked.",
+      "You have new links from strange domains and don’t know if they are dangerous.",
+      "A tool shows a high “toxic score” and someone tells you to disavow everything.",
+      "A previous agency bought links and you don’t have the list."
+    ],
+    "getTitle": "What you get",
+    "gets": [
+      {
+        "t": "A list of injected pages and links",
+        "d": "A crawl and Google data compared with what should really be on the site. Casino links, hidden text and redirects are listed separately."
+      },
+      {
+        "t": "A check of what Googlebot sees",
+        "d": "A hacked site can show spam only to bots, or only to people coming from Google. I compare the versions."
+      },
+      {
+        "t": "Traces of malicious code",
+        "d": "Foreign scripts, redirects and frames visible in the page code, with the URLs where I found them."
+      },
+      {
+        "t": "A review of links from other sites",
+        "d": "Which links are really risky, and which ones Google ignores anyway. No scare stories based on one tool’s score."
+      },
+      {
+        "t": "A clean-up plan",
+        "d": "Tasks for your developer or host: what to remove, which status codes to return and what to secure so the spam doesn’t come back."
+      },
+      {
+        "t": "Help with Google",
+        "d": "The review request in Search Console, and a disavow file only when it is really needed."
+      }
+    ],
+    "stepsTitle": "How it works",
+    "steps": [
+      {
+        "t": "Quick check",
+        "when": "To start",
+        "d": "I look at Google results, Search Console and the page code, and tell you straight away if it looks like a hack."
+      },
+      {
+        "t": "Full review",
+        "when": "Next",
+        "d": "A crawl, a comparison of what bots and people see, and a review of links and, if available, server logs."
+      },
+      {
+        "t": "Clean-up",
+        "when": "With your team",
+        "d": "Your developer or host removes the spam and closes the hole. I answer questions and check the result."
+      },
+      {
+        "t": "Back to normal",
+        "when": "After the clean-up",
+        "d": "A review request to Google, and checks that the fake URLs are dropping out of the results."
+      }
+    ],
+    "forTitle": "Who it is for",
+    "forYes": [
+      "Sites and stores that found foreign pages under their domain in Google",
+      "Companies with a manual action or a warning in Search Console",
+      "Sites on a CMS with many plugins that haven’t been updated for a while",
+      "Anyone taking over a domain or a site from a previous agency"
+    ],
+    "forNo": [
+      "Companies looking to buy links",
+      "An ongoing attack on a server or a data leak: you need your host and a security specialist first"
+    ],
+    "proof": "I have worked in SEO for 9 years. Crawls, server logs and Search Console are my everyday tools, and they are where pages and links that shouldn’t exist show up first.",
+    "faq": [
+      {
+        "q": "Are toxic backlinks really harmful?",
+        "a": "Usually less than tools suggest. In most cases Google decides for itself which links to trust, and it says most sites don’t need the disavow tool. The trouble starts with a large number of artificial links, especially paid ones, or a manual action."
+      },
+      {
+        "q": "How did casino links get onto my site?",
+        "a": "Most often through a hack: an outdated plugin or theme, or a weak password. Spam can also come in through comments, user profiles or the internal search. The cause decides what needs fixing."
+      },
+      {
+        "q": "Do you remove malware from the server too?",
+        "a": "I find the traces visible on the site and in Google, and prepare a task list. Your host, developer or a security specialist cleans the server. Then I check that nothing is left."
+      },
+      {
+        "q": "How long does spam take to disappear from Google?",
+        "a": "Once the cause is fixed and the URLs return 404 or 410, they drop out gradually. Google’s review of your request can take up to several weeks."
+      },
+      {
+        "q": "What do you need to start?",
+        "a": "Your website address and access to Search Console. Server logs and a note on recent changes help a lot."
+      }
+    ]
+  }
+}

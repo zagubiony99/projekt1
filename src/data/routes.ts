@@ -12,6 +12,7 @@ export const serviceRoutes = [
   { key: 'large', slug: { pl: 'seo-duzych-serwisow', en: 'large-website-seo' }, topic: { pl: 'Duży serwis', en: 'Large website' } },
   { key: 'intl', slug: { pl: 'seo-enterprise-miedzynarodowe', en: 'enterprise-international-seo' }, topic: { pl: 'Enterprise / CMS', en: 'Enterprise / CMS' } },
   { key: 'migration', slug: { pl: 'migracja-strony-seo', en: 'website-migration-seo' }, topic: { pl: 'Migracja', en: 'Migration' } },
+  { key: 'spam', slug: { pl: 'audyt-linkow-i-spamu', en: 'backlink-spam-audit' }, topic: { pl: 'Linki i spam', en: 'Links & spam' } },
   { key: 'ecom', slug: { pl: 'seo-ecommerce', en: 'ecommerce-seo' }, topic: { pl: 'E-commerce', en: 'E-commerce' } },
   { key: 'ha', slug: { pl: 'home-assistant-krakow', en: 'home-assistant-krakow' }, topic: { pl: 'Home Assistant', en: 'Home Assistant' } },
 ] as const;
