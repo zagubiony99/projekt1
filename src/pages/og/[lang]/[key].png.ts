@@ -9,6 +9,6 @@ export function getStaticPaths() {
 
 export const GET: APIRoute = async ({ props }) => {
   const { card } = props as { card: OgCard };
-  const png = await renderOg({ eyebrow: card.eyebrow, title: card.title, name: site.name, site: new URL(site.url).host });
+  const png = await renderOg({ eyebrow: card.eyebrow, title: card.title, accent: card.accent, name: site.name, site: new URL(site.url).host });
   return new Response(png, { headers: { 'Content-Type': 'image/png' } });
 };

@@ -27,6 +27,7 @@ const r = aiReady[lang];
   }
   .in {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* the field must not widen the page on 320px phones */
     justify-items: center;
     gap: 14px;
     text-align: center;

@@ -67,7 +67,7 @@
   --err: #e5484d;
   /* Accent gradient stops: the single place the site's signature colours live.
      Components mix them with color-mix() for glows, so changing these four recolours everything
-     (public/favicon.svg is static and carries its own copy). */
+     (the logo carries its own, lighter copy in src/lib/mark.ts). */
   --a1: #2f5bff;
   --a2: #0096d6;
   --a3: #00a87e;

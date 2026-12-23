@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --experimental-strip-types --no-warnings tests/libs.test.ts"
+    "test": "node --experimental-strip-types --no-warnings tests/libs.test.ts",
+    "icons": "node --experimental-strip-types --no-warnings scripts/icons.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

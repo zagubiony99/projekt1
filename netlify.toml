@@ -14,3 +14,19 @@
   to = "https://maciejzieciak.com/:splat"
   status = 301
   force = true
+
+# Old addresses of the icon and the home page share cards
+[[redirects]]
+  from = "/favicon.svg"
+  to = "/icon.svg"
+  status = 301
+
+[[redirects]]
+  from = "/og-pl.png"
+  to = "/og/pl/home.png"
+  status = 301
+
+[[redirects]]
+  from = "/og-en.png"
+  to = "/og/en/home.png"
+  status = 301

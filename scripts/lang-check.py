@@ -47,7 +47,7 @@ for path, p in sorted(pages.items()):
     for href, hl, la, cls in p.links:
         if not href.startswith('/') or href.startswith('//'): continue
         h = href.split('#')[0].split('?')[0]
-        if h in ('', '/favicon.svg') or h.endswith(('.xml', '.txt', '.png', '.json', '.svg', '.woff2')): continue
+        if h == '' or h.endswith(('.ico', '.webmanifest', '.xml', '.txt', '.png', '.json', '.svg', '.woff2')): continue
         if hl or la: continue  # the language switch is marked with hreflang/lang
         if is_en(h) != is_en(path):
             issues.append((path, f'cross-language link {href}'))
