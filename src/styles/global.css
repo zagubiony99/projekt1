@@ -214,6 +214,11 @@ button {
 @media (max-width: 350px) {
   .h2 { font-size: 2rem; }
 }
+/* phones: every section starts at the left edge, with less empty space between sections */
+@media (max-width: 720px) {
+  .section { padding-block: 64px; }
+  .head { justify-items: start; text-align: left; margin-bottom: 36px; gap: 12px; }
+}
 
 /* ---------- Type ---------- */
 .eyebrow {

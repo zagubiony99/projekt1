@@ -2,7 +2,7 @@
   "pl": {
     "name": "Enterprise i SEO międzynarodowe",
     "card": {
-      "desc": "Wiele rynków, języków i zespołów, w każdym systemie CMS: od WordPressa, przez Sitecore i Adobe Experience Manager, po systemy autorskie. Pilnuję hreflangów i wpisuję SEO w procesy firmy, żeby poprawki naprawdę trafiały na produkcję.",
+      "desc": "Wiele rynków, języków i zespołów, w każdym CMS-ie: od WordPressa po Adobe Experience Manager. Pilnuję hreflangów i tego, żeby poprawki trafiały na produkcję.",
       "tags": [
         "Hreflang",
         "130+ rynków",
@@ -103,7 +103,7 @@
   "en": {
     "name": "Enterprise & international SEO",
     "card": {
-      "desc": "Multiple markets, languages and teams, on any CMS: from WordPress through Sitecore and Adobe Experience Manager to custom builds. I keep hreflang in order and build SEO into your processes so fixes actually reach production.",
+      "desc": "Multiple markets, languages and teams, on any CMS from WordPress to Adobe Experience Manager. I keep hreflang in order and make sure fixes reach production.",
       "tags": [
         "Hreflang",
         "130+ markets",

@@ -2,7 +2,7 @@
   "pl": {
     "name": "WebOps i SEO Operations",
     "card": {
-      "desc": "SEO wpięte w procesy, a nie doklejane na końcu. Kontrola każdego wydania, automatyczne testy SEO, monitoring i alerty, żeby błędy nie trafiały na produkcję i nie wisiały tygodniami.",
+      "desc": "SEO wpięte w procesy, a nie doklejane na końcu. Kontrola wydań, automatyczne testy i alerty, żeby błędy nie wisiały na stronie tygodniami.",
       "tags": [
         "Kontrola wydań",
         "Testy SEO",
@@ -106,7 +106,7 @@
   "en": {
     "name": "WebOps & SEO operations",
     "card": {
-      "desc": "SEO built into the process, not bolted on at the end. Release checks, automated SEO tests, monitoring and alerts, so mistakes do not reach production or sit there for weeks.",
+      "desc": "SEO built into the process, not bolted on at the end. Release checks, automated tests and alerts, so mistakes do not sit on the site for weeks.",
       "tags": [
         "Release checks",
         "SEO tests",

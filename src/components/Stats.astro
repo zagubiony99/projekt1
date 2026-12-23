@@ -2,20 +2,14 @@
 import { Image } from 'astro:assets';
 import { getDict, type Lang } from '../i18n';
 import { toolLogo } from '../data/tools';
+import Numbers from './Numbers.astro';
 interface Props { lang: Lang }
 const t = getDict(Astro.props.lang);
 ---
 
 <section class="section stats-sec" aria-label={t.stats.label}>
   <div class="wrap wrap--wide">
-    <dl class="stats" style={`--n:${t.stats.items.length}`}>
-      {t.stats.items.map((s, i) => (
-        <div data-reveal style={`--d:${i}`}>
-          <dt>{s.k}</dt>
-          <dd data-count>{s.v}</dd>
-        </div>
-      ))}
-    </dl>
+    <Numbers lang={Astro.props.lang} size="lg" align="center" />
     <div class="tools" data-reveal>
       <p>{t.tools.label}</p>
       <div class="marquee">
@@ -41,34 +35,6 @@ const t = getDict(Astro.props.lang);
 </section>
 
 <style>
-  /* as many equal columns as there are numbers (set inline), wrapping on smaller screens */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
-    gap: 40px 28px;
-    text-align: center;
-  }
-  .stats div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 10px;
-  }
-  dd {
-    font-size: clamp(2.5rem, 1.4rem + 2.3vw, 3.875rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  dt {
-    color: var(--muted);
-    font-size: 1.0625rem;
-    line-height: 1.35;
-    max-width: 22ch;
-    margin-inline: auto;
-  }
-  dd { white-space: nowrap; }
   .tools {
     margin-top: clamp(72px, 9vw, 120px);
     padding-top: 40px;
@@ -134,17 +100,7 @@ const t = getDict(Astro.props.lang);
   .tools li.icon:hover img {
     filter: none;
   }
-  @media (max-width: 1100px) {
-    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
   @media (max-width: 860px) {
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* an odd last number takes the whole row instead of sitting alone on the left */
-    .stats div:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  }
-  @media (max-width: 520px) {
-    .stats { gap: 36px 16px; }
-    dd { font-size: clamp(2rem, 9.5vw, 2.75rem); }
-    dt { font-size: 0.9375rem; }
+    .tools { margin-top: 48px; padding-top: 32px; }
   }
 </style>

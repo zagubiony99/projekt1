@@ -77,9 +77,7 @@ const here = Astro.url.pathname;
     inset: 0 0 auto;
     z-index: 50;
     view-transition-name: site-nav;
-    background: rgb(253 252 250 / 0.93);
-    backdrop-filter: saturate(1.8) blur(20px);
-    -webkit-backdrop-filter: saturate(1.8) blur(20px);
+    background: #fdfcfa; /* solid: text and dark cards passing under a see-through bar left smudges on it */
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
   }
@@ -87,7 +85,7 @@ const here = Astro.url.pathname;
     border-bottom-color: rgb(0 0 0 / 0.08);
   }
   .nav.is-dark {
-    background: rgb(20 20 20 / 0.93);
+    background: #141414;
     border-bottom-color: rgb(255 255 255 / 0.08);
     color: var(--on-dark);
   }

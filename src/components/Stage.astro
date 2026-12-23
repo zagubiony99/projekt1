@@ -234,6 +234,8 @@ const c = t.hero.card;
     .card { padding: 14px; }
     .card__note { display: none; }
     .sticky .lead { display: none; }
+    /* the headline is there from the start, so the scene never opens on an empty black screen */
+    .sticky .head { opacity: 1; transform: none; }
   }
   @media (max-height: 980px) and (min-width: 521px) {
     .sticky .lead { display: none; }

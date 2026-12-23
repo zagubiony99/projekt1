@@ -33,6 +33,9 @@ const n = i;
     position: relative;
     padding-block: clamp(96px, 20vh, 220px) clamp(48px, 10vh, 110px);
   }
+  @media (max-width: 720px) {
+    .statement { padding-block: 72px 32px; }
+  }
   .txt {
     max-width: calc(940px + 2 * var(--gutter));
     font-size: clamp(2rem, 1.1rem + 3.4vw, 4rem);

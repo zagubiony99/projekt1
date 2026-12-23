@@ -2,7 +2,7 @@
   "pl": {
     "name": "Widoczność w odpowiedziach AI",
     "card": {
-      "desc": "Sprawdzam, czy ChatGPT, Perplexity i Google AI mają dostęp do Twojej strony i czy ją rozumieją. Porządkuję dane strukturalne i informacje o marce, a potem mierzę, jak często pojawiasz się w odpowiedziach.",
+      "desc": "Sprawdzam, czy ChatGPT, Perplexity i Google AI czytają i rozumieją Twoją stronę. Poprawiam, co trzeba, i mierzę, jak często pojawiasz się w odpowiedziach.",
       "tags": [
         "Dostęp botów AI",
         "Dane strukturalne",
@@ -108,7 +108,7 @@
   "en": {
     "name": "AI search & LLM visibility",
     "card": {
-      "desc": "I check whether AI crawlers can access your content and see it without JavaScript, fix structured data and entities, then measure how your brand shows up in ChatGPT, Perplexity and AI Overviews.",
+      "desc": "I check whether ChatGPT, Perplexity and Google AI can read and understand your site, fix what is in the way and measure how often you show up in answers.",
       "tags": [
         "AI crawler access",
         "Schema.org",

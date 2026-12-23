@@ -2,7 +2,7 @@
   "pl": {
     "name": "Dane strukturalne (Schema.org)",
     "card": {
-      "desc": "Projektuję i wdrażam dane strukturalne, dzięki którym Google i modele AI rozumieją, kim jesteś i co oferujesz. Produkty, usługi, organizacja, FAQ: spójnie w całym serwisie i bez błędów.",
+      "desc": "Wdrażam dane strukturalne, dzięki którym Google i modele AI rozumieją, kim jesteś i co oferujesz. Spójnie w całym serwisie i bez błędów.",
       "tags": [
         "JSON-LD",
         "Rich results",
@@ -106,7 +106,7 @@
   "en": {
     "name": "Structured data (Schema.org)",
     "card": {
-      "desc": "I design and implement structured data that helps Google and AI models understand who you are and what you offer. Products, services, organisation, FAQ: consistent across the site and error-free.",
+      "desc": "Structured data that helps Google and AI models understand who you are and what you offer. Consistent across the site and error-free.",
       "tags": [
         "JSON-LD",
         "Rich results",

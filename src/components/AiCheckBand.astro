@@ -73,9 +73,13 @@ const r = aiReady[lang];
   input::placeholder {
     color: var(--dark-muted);
   }
+  @media (max-width: 720px) {
+    .check { padding-block: 32px 64px; }
+    .in { justify-items: start; text-align: left; }
+  }
   @media (max-width: 520px) {
     .ask { flex-direction: column; border-radius: 26px; }
-    input { min-height: 46px; text-align: center; }
+    input { min-height: 46px; }
     .btn { width: 100%; }
   }
 </style>

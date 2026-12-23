@@ -2,7 +2,7 @@
   "pl": {
     "name": "Data scraping i automatyzacje",
     "card": {
-      "desc": "Skrypty, które zbierają dane ze stron i z API, także z dużych marketplace’ów i serwisów powyżej 50 tys. adresów URL, i automatyzacje, które zastępują ręczne kopiowanie do arkuszy.",
+      "desc": "Skrypty, które zbierają dane ze stron i z API, także z serwisów powyżej 50 tys. adresów URL, i automatyzacje zamiast ręcznego kopiowania do arkuszy.",
       "tags": [
         "Własne skrypty",
         "Zbieranie danych",
@@ -117,7 +117,7 @@
   "en": {
     "name": "Data scraping & automation",
     "card": {
-      "desc": "Scripts that collect data from websites and APIs, large marketplaces and sites with 50,000+ URLs included, and automations that replace copying things into spreadsheets by hand.",
+      "desc": "Scripts that collect data from websites and APIs, including sites with 50,000+ URLs, and automations that replace copying into spreadsheets by hand.",
       "tags": [
         "Custom scripts",
         "Data collection",
