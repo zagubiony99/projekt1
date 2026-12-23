@@ -28,8 +28,8 @@
         "body": "<p>Platforma w chmurze nastawiona na analizę danych.</p><ul><li><strong>Logi:</strong> rozpoznaje prawdziwe boty wyszukiwarek i AI po oficjalnych adresach IP.</li><li><strong>Segmentacja:</strong> dzielisz strony według dowolnej metryki i oglądasz każdy raport w tym podziale.</li><li><strong>Łączenie danych:</strong> crawl, logi, Search Console, analityka i własne pliki CSV.</li><li><strong>Alerty:</strong> po każdej analizie, gdy metryka przekroczy ustalony próg.</li><li><strong>API:</strong> pobieranie wyników i sterowanie crawlami ze skryptu.</li></ul>"
       },
       {
-        "h": "Nowe narzędzia: CrawlBeast i LogBeast",
-        "body": "<p>Warto też obserwować dwa mniejsze narzędzia od GetBeast. Oba są jeszcze rozwijane, więc ich zakres może się zmieniać.</p><ul><li><strong>CrawlBeast:</strong> crawler stron.</li><li><strong>LogBeast:</strong> analiza logów serwera. Według twórców działa w przeglądarce, bez wysyłania plików na zewnątrz, i rozpoznaje także boty AI.</li></ul><p>Logi zawierają adresy IP odwiedzających, więc narzędzie, które nie wysyła ich do chmury, ułatwia rozmowę z działem prawnym. Przed użyciem na dużym serwisie zrób test na małej próbce.</p>"
+        "h": "CrawlBeast i LogBeast: moje narzędzia w wersji beta",
+        "body": "<p><strong>Dla jasności: oba tworzę ja</strong>, więc nie oceniam ich obok pozostałych. Są w wersji beta, a ich zakres będzie się jeszcze zmieniał.</p><ul><li><strong>CrawlBeast:</strong> crawler stron.</li><li><strong>LogBeast:</strong> analiza logów serwera w przeglądarce, bez wysyłania plików na zewnątrz. Rozpoznaje także boty AI.</li></ul><p>Logi zawierają adresy IP odwiedzających, więc narzędzie, które nie wysyła ich do chmury, ułatwia rozmowę z działem prawnym. Jak przy każdej becie, zacznij od małej próbki. Chcesz potestować albo masz uwagi? <a href=\"/#kontakt\">Napisz do mnie</a>.</p>"
       },
       {
         "h": "Który wybrać",
@@ -104,8 +104,8 @@
         "body": "<p>A cloud platform built around data analysis.</p><ul><li><strong>Logs:</strong> recognises real search and AI bots by their official IP addresses.</li><li><strong>Segmentation:</strong> group pages by any metric and view every report with that split.</li><li><strong>Data blending:</strong> crawl, logs, Search Console, analytics and your own CSV files.</li><li><strong>Alerts:</strong> after each analysis, when a metric crosses the threshold you set.</li><li><strong>API:</strong> fetch results and control crawls from a script.</li></ul>"
       },
       {
-        "h": "New tools: CrawlBeast and LogBeast",
-        "body": "<p>Two smaller tools from GetBeast are also worth watching. Both are still being developed, so what they cover may change.</p><ul><li><strong>CrawlBeast:</strong> a website crawler.</li><li><strong>LogBeast:</strong> server log analysis. According to its makers it runs in the browser, without sending your files anywhere, and recognises AI bots too.</li></ul><p>Logs contain visitors’ IP addresses, so a tool that doesn’t upload them makes the conversation with your legal team easier. Try it on a small sample before using it on a large site.</p>"
+        "h": "CrawlBeast and LogBeast: my own tools, in beta",
+        "body": "<p><strong>To be clear: I’m building both of them</strong>, so I don’t rate them next to the others. They are in beta and what they cover will still change.</p><ul><li><strong>CrawlBeast:</strong> a website crawler.</li><li><strong>LogBeast:</strong> server log analysis in the browser, without sending your files anywhere. It recognises AI bots too.</li></ul><p>Logs contain visitors’ IP addresses, so a tool that doesn’t upload them makes the conversation with your legal team easier. As with any beta, start with a small sample. Want to test them or have feedback? <a href=\"/en/#contact\">Write to me</a>.</p>"
       },
       {
         "h": "Which one to choose",
