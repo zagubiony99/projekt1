@@ -8,6 +8,7 @@ import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 import AiDemo from './AiDemo.astro';
 import Portrait from './Portrait.astro';
+import Numbers from './Numbers.astro';
 import { site } from '../config';
 import { getDict, otherLang, type Lang } from '../i18n';
 import { services, ui } from '../data/services';
@@ -281,14 +282,7 @@ const extraLd = [
         <Portrait size={96} ring reveal class="me" />
         <p class="eyebrow" data-reveal>{u.proofTitle}</p>
         <p class="quote" id="proof-h" data-reveal>{s.proof}</p>
-        {!local && <dl class="mini" style={`--n:${t.stats.items.length}`}>
-          {t.stats.items.map((st, i) => (
-            <div data-reveal style={`--d:${i}`}>
-              <dt>{st.k}</dt>
-              <dd data-count>{st.v}</dd>
-            </div>
-          ))}
-        </dl>}
+        {!local && <div class="numbers"><Numbers lang={lang} align="center" /></div>}
       </div>
     </section>
 
@@ -706,29 +700,9 @@ const extraLd = [
     line-height: 1.15;
     text-wrap: balance;
   }
-  .mini {
-    display: grid;
-    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
-    gap: 24px;
+  .numbers {
     width: 100%;
-    margin-top: clamp(32px, 5vw, 56px);
-  }
-  .mini div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end; /* reversed column: this lines the numbers up at the top */
-    gap: 6px;
-  }
-  .mini dd {
-    font-size: clamp(2.125rem, 1.5rem + 1.3vw, 2.75rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .mini dt {
-    color: var(--muted);
-    font-size: 0.9375rem;
+    margin-top: clamp(20px, 5vw, 56px);
   }
 
   /* ---------- Own system (showcase) ---------- */
@@ -742,6 +716,7 @@ const extraLd = [
   .show-stats div {
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end;
     gap: 8px;
   }
   .show-stats dd {
@@ -1000,12 +975,15 @@ const extraLd = [
     .ocards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
     .pains, .gets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* an odd last number takes the whole row instead of sitting alone on the left */
-    .mini div:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .show-stats, .show-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .show-feature { grid-template-columns: 1fr; }
     .prices { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .proof .wrap { justify-items: start; text-align: left; }
+    .bridge { justify-content: flex-start; margin-top: 32px; text-align: left; }
+    .offer-head, .offer-foot { justify-items: start; text-align: left; }
+    .show-note, .show-stats { text-align: left; }
   }
   @media (max-width: 680px) {
     .pains, .gets, .fit, .steps, .ocards, .show-grid { grid-template-columns: 1fr; }

@@ -1,0 +1,74 @@
+---
+// The key numbers (home page, service pages, About): equal columns on wide screens,
+// a list with the number on the left and its meaning on the right on phones.
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang; size?: 'lg' | 'md'; align?: 'center' | 'left' }
+const { lang, size = 'md', align = 'left' } = Astro.props;
+const { items } = getDict(lang).stats;
+---
+
+<dl class:list={['nums', size, align]} style={`--n:${items.length}`}>
+  {items.map((s, i) => (
+    <div data-reveal style={`--d:${i}`}>
+      <dt>{s.k}</dt>
+      <dd data-count>{s.v}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .nums {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    text-align: left;
+  }
+  .nums.center { text-align: center; }
+  .nums div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end; /* reversed column: this lines the numbers up at the top */
+    gap: 10px;
+  }
+  dd {
+    font-size: clamp(2.125rem, 1.5rem + 1.3vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  dt {
+    max-width: 22ch;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .center dt { margin-inline: auto; }
+  .lg dd { font-size: clamp(2.5rem, 1.4rem + 2.3vw, 3.875rem); }
+  .lg dt { font-size: 1.0625rem; }
+  @media (max-width: 1100px) {
+    .nums { gap: 20px; }
+    .nums dd { font-size: 2rem; }
+    .nums dt { font-size: 0.9375rem; }
+  }
+  @media (max-width: 860px) {
+    .nums, .nums.center { display: block; text-align: left; }
+    .nums div {
+      display: grid;
+      grid-template-columns: 8.25rem minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding-block: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .nums div:first-child { padding-top: 0; border-top: 0; }
+    .nums div:last-child { padding-bottom: 0; }
+    .nums dd { grid-area: 1 / 1; }
+    .nums dt { grid-area: 1 / 2; max-width: none; margin: 0; font-size: 1rem; }
+  }
+  @media (max-width: 350px) {
+    .nums div { grid-template-columns: 7rem minmax(0, 1fr); }
+    .nums dd { font-size: 1.75rem; }
+  }
+</style>

@@ -109,6 +109,10 @@ const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/
     font-weight: 500;
     letter-spacing: -0.005em;
   }
+  @media (max-width: 720px) {
+    .ind { justify-items: start; }
+    .ind ul { justify-content: flex-start; }
+  }
   .head :global(.me) {
     margin-bottom: 14px;
   }
@@ -202,7 +206,6 @@ const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/
     line-height: 1;
     color: var(--ink);
     padding-bottom: 0.08em;
-    font-variant-numeric: tabular-nums;
   }
   .org {
     margin-top: 10px;
@@ -263,7 +266,6 @@ const big = (when: string) => when.replace(/^(\d{4})\s*—\s*(obecnie|present)$/
   .when {
     color: var(--muted);
     font-size: 0.9375rem;
-    font-variant-numeric: tabular-nums;
   }
   .jorg {
     margin-top: 2px;

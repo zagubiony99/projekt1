@@ -100,6 +100,11 @@ const c = t.compare;
     text-align: center;
   }
 
+  @media (max-width: 720px) {
+    .end { margin-top: 32px; text-align: left; }
+    .end .btn { width: 100%; }
+  }
+
   /* Scroll scene (JS + motion only): rows start undecided and resolve in the middle of the screen */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .me {

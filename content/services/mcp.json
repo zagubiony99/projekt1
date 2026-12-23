@@ -2,7 +2,7 @@
   "pl": {
     "name": "Aplikacje w ChatGPT (MCP)",
     "card": {
-      "desc": "Twoja oferta dostępna bezpośrednio w ChatGPT: aktualne produkty, ceny i rezerwacje zamiast samego linku w odpowiedzi. Planuję aplikację opartą na MCP, prowadzę projekt z programistami i przygotowuję zgłoszenie do OpenAI.",
+      "desc": "Twoje produkty, ceny i rezerwacje wprost w ChatGPT. Planuję aplikację opartą na MCP, prowadzę projekt z programistami i przygotowuję zgłoszenie do OpenAI.",
       "tags": [
         "Strategia",
         "Specyfikacja narzędzi MCP",
@@ -108,7 +108,7 @@
   "en": {
     "name": "ChatGPT apps (MCP)",
     "card": {
-      "desc": "Your offer available right inside ChatGPT: live products, prices and bookings instead of just a link in the answer. I plan an MCP-based app, run the project with your developers and prepare the submission to OpenAI.",
+      "desc": "Your products, prices and bookings right inside ChatGPT. I plan the MCP-based app, run the project with your developers and prepare the OpenAI submission.",
       "tags": [
         "Strategy",
         "MCP tool specification",

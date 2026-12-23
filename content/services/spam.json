@@ -2,7 +2,7 @@
   "pl": {
     "name": "Audyt linków i spamu",
     "card": {
-      "desc": "Sprawdzam, czy na Twojej stronie nie ma podrzuconych linków do kasyn, ukrytych podstron i śladów złośliwego kodu oraz czy nie szkodzą Ci toksyczne linki z zewnątrz.",
+      "desc": "Szukam podrzuconych linków do kasyn, ukrytych podstron i śladów złośliwego kodu. Sprawdzam też, czy nie szkodzą Ci toksyczne linki z zewnątrz.",
       "tags": [
         "Toksyczne linki",
         "Spam kasynowy",

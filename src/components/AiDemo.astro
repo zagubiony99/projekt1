@@ -28,6 +28,12 @@ for (const m of d.answer.matchAll(/\[(\d+)\]|[^ \t\n[]+/g)) {
     k++;
   }
 }
+// a word stays on one line with its citations and full stop
+const groups: Tok[][] = [];
+for (const x of toks) {
+  if (x.kind === 'w' || !groups.length) groups.push([x]);
+  else groups[groups.length - 1].push(x);
+}
 const A_END = A_START + k * A_WORD;
 const SRC = A_END + 150;
 const HL = SRC + d.sources.length * 140 + 350;
@@ -49,15 +55,13 @@ const HL = SRC + d.sources.length * 140 + 350;
     <div class="answer">
       <span class="think" aria-hidden="true" style={`--t:${THINK}ms`}>{d.think}</span>
       <p class="a">
-        {toks.map((x) =>
-          x.kind === 'c' ? (
-            <sup class:list={['cite', { you: x.you }]} style={`--t:${x.t}ms;--hl:${HL}ms`}>{x.v}</sup>
-          ) : x.kind === 'p' ? (
-            <span class="aw" style={`--t:${x.t}ms`}>{x.v}</span>
-          ) : (
-            <>{' '}<span class="aw" style={`--t:${x.t}ms`}>{x.v}</span></>
-          ),
-        )}
+        {groups.map((g) => (
+          <>{' '}<span class="g">{g.map((x) =>
+            x.kind === 'c'
+              ? <sup class:list={['cite', { you: x.you }]} style={`--t:${x.t}ms;--hl:${HL}ms`}>{x.v}</sup>
+              : <span class="aw" style={`--t:${x.t}ms`}>{x.v}</span>,
+          )}</span></>
+        ))}
       </p>
     </div>
 
@@ -77,6 +81,7 @@ const HL = SRC + d.sources.length * 140 + 350;
 </figure>
 
 <style>
+  .g { white-space: nowrap; }
   .demo {
     position: relative;
     width: min(100%, 860px);

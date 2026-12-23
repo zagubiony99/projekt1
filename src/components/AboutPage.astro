@@ -8,6 +8,7 @@ import Experience from './Experience.astro';
 import Contact from './Contact.astro';
 import GuideCards from './GuideCards.astro';
 import Engage from './Engage.astro';
+import Numbers from './Numbers.astro';
 import { site } from '../config';
 import { getDict, otherLang, type Lang } from '../i18n';
 import { about } from '../data/pages';
@@ -58,14 +59,7 @@ const extraLd = [
     <!-- Numbers -->
     <section class="section section--gray stats" aria-label={t.stats.label}>
       <div class="wrap wrap--wide">
-        <dl class="mini" style={`--n:${t.stats.items.length}`}>
-          {t.stats.items.map((st, i) => (
-            <div data-reveal style={`--d:${i}`}>
-              <dt>{st.k}</dt>
-              <dd data-count>{st.v}</dd>
-            </div>
-          ))}
-        </dl>
+        <Numbers lang={lang} />
       </div>
     </section>
 
@@ -148,28 +142,6 @@ const extraLd = [
     align-items: center;
     gap: 16px 32px;
   }
-  .mini {
-    display: grid;
-    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
-    gap: 24px;
-  }
-  .mini div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end; /* reversed column: this lines the numbers up at the top */
-    gap: 6px;
-  }
-  .mini dd {
-    font-size: clamp(2.125rem, 1.5rem + 1.3vw, 2.75rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .mini dt {
-    color: var(--muted);
-    font-size: 0.9375rem;
-  }
   .story .wrap {
     display: grid;
     justify-items: center;
@@ -236,9 +208,11 @@ const extraLd = [
     font-weight: 550;
   }
   @media (max-width: 1080px) {
-    .mini, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* an odd last number takes the whole row instead of sitting alone on the left */
-    .mini div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .story .wrap { justify-items: start; }
+    .story .h2 { text-align: left; }
   }
   @media (max-width: 680px) {
     .cards, .groups { grid-template-columns: 1fr; }

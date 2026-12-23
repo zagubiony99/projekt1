@@ -2,7 +2,7 @@
   "pl": {
     "name": "Planowanie treści",
     "card": {
-      "desc": "Plan treści oparty na tym, czego szukają Twoi klienci w Google i o co pytają AI. Tematy, struktura i briefy ułożone od tych, które przyniosą najwięcej ruchu i sprzedaży.",
+      "desc": "Plan treści oparty na tym, czego klienci szukają w Google i o co pytają AI. Tematy i briefy od tych, które przyniosą najwięcej ruchu i sprzedaży.",
       "tags": [
         "Analiza tematów",
         "Architektura treści",
@@ -102,7 +102,7 @@
   "en": {
     "name": "Content planning",
     "card": {
-      "desc": "A content plan built on what your customers search for in Google and ask AI. Topics, structure and briefs ordered by what will bring the most traffic and revenue.",
+      "desc": "A content plan built on what customers search for in Google and ask AI. Topics and briefs ordered by what will bring the most traffic and revenue.",
       "tags": [
         "Topic research",
         "Content architecture",
