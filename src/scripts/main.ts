@@ -38,12 +38,12 @@ try {
   const nav0 = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
   if (!location.hash && nav0?.type !== 'back_forward') {
     const top = backToPlace ?? (() => { if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); });
-    top();
-    window.addEventListener('load', top, { once: true });
-    // a late restore by the embedding page lands after load: undo it once, unless the visitor already scrolled
-    let touched = false;
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => (touched = true), { once: true, passive: true }));
-    setTimeout(() => { if (!touched) top(); }, 400);
+    // never pull back a visitor who already started scrolling, e.g. while images still load on a slow phone
+    // (data-touched is set by a small script in the page head, before this file arrives)
+    const reset = () => { if (!('touched' in document.documentElement.dataset)) top(); };
+    reset();
+    window.addEventListener('load', reset, { once: true });
+    setTimeout(reset, 400); // a late restore by the embedding page lands after load
   }
 } catch {}
 
