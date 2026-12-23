@@ -4,6 +4,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { markSvg } from './mark';
 
 const font = (name: string) => readFileSync(join(process.cwd(), 'node_modules/@fontsource/inter-tight/files', name));
 // The latin subset lacks Polish letters (ę, ł, ż…), so latin-ext is registered as a second family
@@ -18,12 +19,14 @@ const fonts = [
 // Same stops as --a1..--a4 in src/styles/global.css
 const A = ['#2f5bff', '#0096d6', '#00a87e', '#3a9e00'];
 
+const mark = { type: 'img', props: { src: `data:image/svg+xml;base64,${Buffer.from(markSvg()).toString('base64')}`, width: 56, height: 56, style: {} } };
+
 type Node = { type: string; props: Record<string, unknown> & { children?: unknown } };
 const h = (type: string, style: Record<string, unknown>, children?: unknown): Node => ({ type, props: { style, children } });
 
-export async function renderOg({ eyebrow, title, name, site }: { eyebrow: string; title: string; name: string; site: string }) {
+export async function renderOg({ eyebrow, title, accent, name, site }: { eyebrow: string; title: string; accent?: string; name: string; site: string }) {
   // long titles step down so they always fit in three lines
-  const size = title.length > 70 ? 54 : title.length > 46 ? 62 : 72;
+  const size = accent ? 104 : title.length > 70 ? 54 : title.length > 46 ? 62 : 72;
   const tree = h(
     'div',
     {
@@ -39,12 +42,13 @@ export async function renderOg({ eyebrow, title, name, site }: { eyebrow: string
     // content sits in an absolutely placed box: satori miscounts root padding with space-between
     h('div', { position: 'absolute', top: 64, left: 72, right: 72, bottom: 60, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }, [
       h('div', { display: 'flex', alignItems: 'center', gap: 16 }, [
-        h('div', { display: 'flex', alignItems: 'center', justifyContent: 'center', width: 52, height: 52, borderRadius: 13, backgroundColor: '#000', color: '#fff', fontSize: 22, fontWeight: 700, letterSpacing: -1 }, 'MZ'),
+        mark,
         h('div', { fontSize: 28, fontWeight: 700, letterSpacing: -0.6 }, name),
       ]),
       h('div', { display: 'flex', flexDirection: 'column', gap: 22 }, [
         h('div', { fontSize: 28, fontWeight: 500, color: '#6b665f' }, eyebrow),
-        h('div', { fontSize: size, fontWeight: 700, lineHeight: 1.05, letterSpacing: size * -0.035, maxWidth: 1000 }, title),
+        h('div', { fontSize: size, fontWeight: 700, lineHeight: 1.05, letterSpacing: size * -0.035, maxWidth: accent ? 1056 : 1000 }, title),
+        ...(accent ? [h('div', { fontSize: size, fontWeight: 700, lineHeight: 1.3, paddingRight: 8, letterSpacing: size * -0.035, marginTop: -32, marginBottom: -20, color: 'transparent', backgroundImage: `linear-gradient(90deg, ${A.join(', ')})`, backgroundClip: 'text' }, accent)] : []),
       ]),
       h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between' }, [
         h('div', { fontSize: 24, fontWeight: 500, color: '#6b665f' }, site),

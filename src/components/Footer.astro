@@ -1,5 +1,6 @@
 ---
 import { site } from '../config';
+import Mark from './Mark.astro';
 import { getDict, otherLang, type Lang } from '../i18n';
 import { services, ui } from '../data/services';
 import { guides, robotsTool, robotsGen, hreflangTool, mcpServer, aiReady } from '../data/pages';
@@ -41,7 +42,7 @@ const cols = [
 <footer class="foot">
   <div class="wrap wrap--wide">
     <div class="brand">
-      <p class="name">{site.name}<span>Technical SEO &amp; AI Search</span></p>
+      <p class="name"><Mark id="mz-foot" size={44} />{site.name}<span>Technical SEO &amp; AI Search</span></p>
       <p class="reach">
         <a href={`mailto:${site.email}`}>{site.email}</a>
         {site.linkedin && <a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>}
@@ -117,6 +118,11 @@ const cols = [
     letter-spacing: -0.035em;
     line-height: 1.1;
   }
+  .name :global(.mark) {
+    display: block;
+    margin-bottom: 18px;
+  }
+  .name :global(.mark rect) { fill: #2c2a28; }
   .name span {
     display: block;
     color: var(--dark-muted);

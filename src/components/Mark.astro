@@ -1,0 +1,16 @@
+---
+// The MZ mark, decorative: the name always stands next to it. `id` must be unique on the page.
+import { markPath, markStops, markWidth, tile } from '../lib/mark';
+interface Props { id: string; size?: number; class?: string }
+const { id, size = 30, class: cls } = Astro.props;
+---
+
+<svg class:list={['mark', cls]} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="9" y1="0" x2="55" y2="0">
+      {markStops.map(([o, c]) => <stop offset={o} stop-color={c} />)}
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill={tile} />
+  <path d={markPath} fill="none" stroke={`url(#${id})`} stroke-width={markWidth} stroke-linecap="round" stroke-linejoin="round" />
+</svg>

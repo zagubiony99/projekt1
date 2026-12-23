@@ -11,6 +11,7 @@ import { services, ui } from '../data/services';
 import { getImage } from 'astro:assets';
 import { photo } from '../lib/photo';
 import { pageRoutes } from '../data/routes';
+import { ogPath } from '../data/og';
 
 interface Props {
   lang: Lang;
@@ -36,7 +37,7 @@ const plPath = lang === 'pl' ? path : altPath;
 const canonical = new URL(path, site.url).href;
 const altUrl = new URL(altPath, site.url).href;
 const plUrl = new URL(plPath, site.url).href;
-const ogImage = new URL(Astro.props.ogImage ?? `/og-${lang}.png`, site.url).href;
+const ogImage = new URL(Astro.props.ogImage ?? ogPath(lang, 'home'), site.url).href;
 const personImage = photo
   ? new URL((await getImage({ src: photo, width: 800, height: 800, fit: 'cover', position: 'top', format: 'jpg' })).src, site.url).href
   : null;
@@ -63,7 +64,8 @@ const jsonLd = {
       name: `${site.name} — Technical SEO & AI Search`,
       url: `${site.url}/`,
       email: site.email,
-      image: new URL('/og-pl.png', site.url).href,
+      logo: new URL('/icon-512.png', site.url).href,
+      image: new URL(ogPath('pl', 'home'), site.url).href,
       // a consultancy without a public office: country-level address (required for this type)
       address: { '@type': 'PostalAddress', addressCountry: 'PL' },
       description: t.meta.description,
@@ -153,8 +155,10 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={t.guidesUi.metaTitle} href={`${pageRoutes.guides[lang]}rss.xml`} />
 

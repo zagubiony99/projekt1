@@ -3,12 +3,13 @@ import { services } from './services';
 import { about, guides, robotsTool, robotsGen, hreflangTool, mcpServer, aiReady } from './pages';
 
 // One share card per page: /og/<lang>/<key>.png (rendered by src/pages/og/[lang]/[key].png.ts).
-// The home page keeps its hand-made public/og-<lang>.png.
-export type OgCard = { lang: Lang; key: string; eyebrow: string; title: string };
+// `accent` is an optional second line of the title, in the gradient (the home page headline).
+export type OgCard = { lang: Lang; key: string; eyebrow: string; title: string; accent?: string };
 
 export const ogCards: OgCard[] = (['pl', 'en'] as const).flatMap((lang) => {
   const t = getDict(lang);
   return [
+    { lang, key: 'home', eyebrow: t.hero.pill, title: t.hero.titleA, accent: t.hero.titleB },
     ...services.map((s) => ({ lang, key: `service-${s.key}`, eyebrow: s[lang].eyebrow, title: s[lang].title })),
     ...guides.map((g) => ({ lang, key: `guide-${g.key}`, eyebrow: t.guidesUi.eyebrow, title: g[lang].title })),
     { lang, key: 'guides', eyebrow: t.guidesUi.eyebrow, title: t.guidesUi.title },

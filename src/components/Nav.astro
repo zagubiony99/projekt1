@@ -4,6 +4,7 @@ import { pageRoutes } from '../data/routes';
 import { services, ui } from '../data/services';
 import { aiReady } from '../data/pages';
 import { site } from '../config';
+import Mark from './Mark.astro';
 interface Props { lang: Lang; altHref?: string; contactHref?: string }
 const { lang } = Astro.props;
 const t = getDict(lang);
@@ -29,7 +30,7 @@ const here = Astro.url.pathname;
 
 <header class="nav" data-nav>
   <div class="wrap wrap--wide bar">
-    <a class="logo" href={t.path} aria-label={lang === 'pl' ? 'Maciej Zięciak — strona główna' : 'Maciej Zięciak — home'}>Maciej Zięciak</a>
+    <a class="logo" href={t.path} aria-label={lang === 'pl' ? 'Maciej Zięciak — strona główna' : 'Maciej Zięciak — home'}><Mark id="mz-nav" /><span>Maciej Zięciak</span></a>
     <div class="end">
       <nav class="links" aria-label={lang === 'pl' ? 'Menu główne' : 'Main'}>
         {links.map(([href, label]) => <a href={href} aria-current={here.startsWith(href) && !href.includes('#') ? 'page' : undefined}>{label}</a>)}
@@ -98,11 +99,17 @@ const here = Astro.url.pathname;
     height: 52px;
   }
   .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 1.3125rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     white-space: nowrap;
   }
+  .logo :global(.mark) { flex: none; }
+  /* a lighter tile, so the mark keeps its shape on the dark bar */
+  .nav.is-dark :global(.mark rect) { fill: #2c2a28; }
   .end {
     display: flex;
     align-items: center;
@@ -321,11 +328,18 @@ const here = Astro.url.pathname;
     .burger { display: block; }
     .end { gap: 12px; }
   }
+  /* narrow phones: a smaller name makes room for the mark */
+  @media (max-width: 380px) {
+    .bar { gap: 10px; }
+    .end { gap: 8px; }
+    .logo { gap: 8px; font-size: 1.125rem; }
+    .logo :global(.mark) { width: 26px; height: 26px; }
+  }
   /* the smallest phones (320px) */
-  @media (max-width: 350px) {
+  @media (max-width: 340px) {
     .bar { gap: 12px; }
     .end { gap: 6px; }
-    .logo { font-size: 1.125rem; }
+    .logo :global(.mark) { display: none; }
     .cta { padding-inline: 10px; }
   }
 </style>
