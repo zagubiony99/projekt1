@@ -40,6 +40,9 @@ export const guideRoutes = [
   { key: 'audit', service: 'audit', slug: { pl: 'audyt-techniczny-seo-checklista', en: 'technical-seo-audit-checklist' } },
   { key: 'migration', service: 'migration', slug: { pl: 'migracja-strony-checklista-seo', en: 'website-migration-seo-checklist' } },
   { key: 'release', service: 'webops', slug: { pl: 'seo-przed-wdrozeniem-checklista', en: 'pre-release-seo-checklist' } },
+  { key: 'crawlers', service: 'audit', slug: { pl: 'crawlery-seo-porownanie', en: 'seo-crawlers-compared' } },
+  { key: 'scripts', service: 'data', slug: { pl: 'skrypty-seo-python', en: 'python-seo-scripts' } },
+  { key: 'crawl-one-page', service: 'webops', slug: { pl: 'crawler-widzi-jedna-strone', en: 'crawler-finds-one-page' } },
   { key: 'hreflang', service: 'intl', slug: { pl: 'hreflang-najczestsze-bledy', en: 'hreflang-common-mistakes' } },
   { key: 'facets', service: 'ecom', slug: { pl: 'filtry-w-sklepie-seo', en: 'faceted-navigation-seo' } },
 ] as const;

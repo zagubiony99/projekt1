@@ -35,7 +35,7 @@
       },
       {
         "t": "Monitoring i alerty",
-        "d": "Regularne crawle, logi serwera i Search Console z powiadomieniem, gdy coś istotnego się zmieni."
+        "d": "Regularne crawle, logi serwera i Search Console z powiadomieniem, gdy coś istotnego się zmieni. Częstotliwość i odbiorcy alertów dopasowani do rynku i wielkości serwisu."
       },
       {
         "t": "Standardy i dokumentacja",
@@ -94,6 +94,10 @@
         "a": "Zwykle nie. Najpierw wykorzystuję to, co już macie (crawlery, Search Console, system zadań i wdrożeń), a nowe narzędzia dobieram tylko tam, gdzie naprawdę czegoś brakuje."
       },
       {
+        "q": "Nasz firewall blokuje crawlery. Da się to rozwiązać?",
+        "a": "Zwykle tak. Przygotowuję dla zespołu bezpieczeństwa konkretną prośbę: adresy IP, user agent, domeny, godziny i tempo crawla. Potem sprawdzam, czy crawl jest kompletny."
+      },
+      {
         "q": "Czy pracujesz z naszymi programistami i agencjami?",
         "a": "Tak, to sedno tej usługi. Ustalam z nimi zasady, przygotowuję wymagania i sprawdzam wdrożenia."
       }
@@ -135,7 +139,7 @@
       },
       {
         "t": "Monitoring and alerts",
-        "d": "Regular crawls, server logs and Search Console, with a notification when something important changes."
+        "d": "Regular crawls, server logs and Search Console, with a notification when something important changes. Crawl frequency and alert recipients match the market and the size of the site."
       },
       {
         "t": "Standards and documentation",
@@ -192,6 +196,10 @@
       {
         "q": "Do we need new tools?",
         "a": "Usually not. I start with what you already have (crawlers, Search Console, your ticketing and release tools) and add new tools only where something is genuinely missing."
+      },
+      {
+        "q": "Our firewall blocks crawlers. Can that be solved?",
+        "a": "Usually, yes. I prepare a specific request for your security team: IP addresses, user agent, domains, crawl times and speed. Then I check that the crawl is complete."
       },
       {
         "q": "Do you work with our developers and agencies?",
